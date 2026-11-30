@@ -1,0 +1,308 @@
+{
+ "project": "/home/user/Sarah/hf-endfinish-video",
+ "footage_duration": 64.92,
+ "watermark": "English Mastery with Sara",
+ "followers": 443,
+ "groups": [
+  {
+   "id": "w1",
+   "kind": "sent",
+   "key": [
+    "finish"
+   ],
+   "words": [
+    [
+     "finish",
+     10.85
+    ]
+   ],
+   "end": 11.35
+  },
+  {
+   "id": "f1",
+   "kind": "sent",
+   "key": [
+    "finished"
+   ],
+   "words": [
+    [
+     "I",
+     17.0
+    ],
+    [
+     "finished",
+     17.14
+    ],
+    [
+     "my",
+     17.58
+    ],
+    [
+     "homework.",
+     18.14
+    ]
+   ],
+   "end": 18.7
+  },
+  {
+   "id": "f2",
+   "kind": "recv",
+   "key": [
+    "finished"
+   ],
+   "words": [
+    [
+     "I",
+     19.25
+    ],
+    [
+     "finished",
+     19.53
+    ],
+    [
+     "my",
+     19.99
+    ],
+    [
+     "homework.",
+     20.33
+    ]
+   ],
+   "end": 20.9
+  },
+  {
+   "id": "f3",
+   "kind": "sent",
+   "key": [
+    "finished"
+   ],
+   "words": [
+    [
+     "I",
+     22.7
+    ],
+    [
+     "finished",
+     23.02
+    ],
+    [
+     "eating.",
+     24.0
+    ]
+   ],
+   "end": 24.45
+  },
+  {
+   "id": "w2",
+   "kind": "sent",
+   "key": [
+    "end"
+   ],
+   "words": [
+    [
+     "end",
+     26.85
+    ]
+   ],
+   "end": 27.6
+  },
+  {
+   "id": "e1",
+   "kind": "sent",
+   "key": [
+    "ended"
+   ],
+   "words": [
+    [
+     "The",
+     32.24
+    ],
+    [
+     "movie",
+     32.76
+    ],
+    [
+     "ended.",
+     33.18
+    ]
+   ],
+   "end": 33.75
+  },
+  {
+   "id": "e2",
+   "kind": "recv",
+   "key": [
+    "ended"
+   ],
+   "words": [
+    [
+     "The",
+     34.3
+    ],
+    [
+     "movie",
+     34.4
+    ],
+    [
+     "ended.",
+     34.76
+    ]
+   ],
+   "end": 35.1
+  },
+  {
+   "id": "e3",
+   "kind": "sent",
+   "key": [
+    "ended"
+   ],
+   "words": [
+    [
+     "The",
+     36.9
+    ],
+    [
+     "meeting",
+     36.98
+    ],
+    [
+     "ended",
+     37.3
+    ],
+    [
+     "at",
+     37.94
+    ],
+    [
+     "5",
+     38.3
+    ],
+    [
+     "p.m.",
+     38.72
+    ]
+   ],
+   "end": 39.25
+  },
+  {
+   "id": "e4",
+   "kind": "recv",
+   "key": [
+    "ended"
+   ],
+   "words": [
+    [
+     "The",
+     39.9
+    ],
+    [
+     "meeting",
+     40.0
+    ],
+    [
+     "ended",
+     40.3
+    ],
+    [
+     "at",
+     40.94
+    ],
+    [
+     "5",
+     41.42
+    ],
+    [
+     "p.m.",
+     41.74
+    ]
+   ],
+   "end": 42.3
+  },
+  {
+   "id": "w3",
+   "kind": "sent",
+   "key": [
+    "finish"
+   ],
+   "words": [
+    [
+     "finish",
+     47.75
+    ]
+   ],
+   "end": 48.3
+  },
+  {
+   "id": "e5",
+   "kind": "sent",
+   "key": [
+    "ended"
+   ],
+   "words": [
+    [
+     "The",
+     55.1
+    ],
+    [
+     "movie",
+     55.18
+    ],
+    [
+     "ended.",
+     55.52
+    ]
+   ],
+   "end": 56.0
+  }
+ ],
+ "replay": [
+  [
+   16.95,
+   18.75
+  ],
+  [
+   22.6,
+   24.5
+  ],
+  [
+   32.1,
+   33.8
+  ],
+  [
+   36.8,
+   39.3
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 10.6,
+   "end": 24.6,
+   "label": "FINISH",
+   "meaning": "you complete a task",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "02",
+   "start": 26.7,
+   "end": 42.5,
+   "label": "END",
+   "meaning": "something stops",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "03",
+   "start": 47.5,
+   "end": 56.2,
+   "label": "THE DIFFERENCE",
+   "meaning": "you finish \u00b7 it ends",
+   "color": "#ffb52e"
+  }
+ ],
+ "hook": {
+  "a": "END",
+  "b": "FINISH",
+  "question": "Which one do you use?",
+  "end": 6.6
+ }
+}

@@ -218,6 +218,28 @@ if sections:
 '''
     open(f"{P}/compositions/sections.html", "w").write(sec_doc)
 
+# Hook: kicker tag, big "A vs B" title, and a question - the first thing people see.
+hook = spec.get("hook")
+if hook:
+    hs, he = hook.get("start", 0.12), hook["end"]
+    a_word, b_word = hook["a"], hook["b"]
+    html.append(f'''    <div id="hook" class="clip" data-start="{hs}" data-duration="{round(he - hs, 3)}" data-track-index="4">
+      <div id="hk-kick"><span id="hk-kick-in">ENGLISH LESSON</span></div>
+      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w">{a_word}</span><span id="hk-vs">vs</span><span id="hk-b" class="hk-w">{b_word}</span></div>
+      <div id="hk-q">{hook["question"]}</div>
+    </div>''')
+    js += [
+        f'    tl.fromTo("#hk-kick-in", {{ opacity: 0, scale: 1.8, rotation: 10 }}, {{ opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in" }}, {hs});',
+        f'    tl.fromTo("#hk-a", {{ opacity: 0, x: -700, skewX: -14 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }}, {round(hs+0.2,3)});',
+        f'    tl.fromTo("#hk-b", {{ opacity: 0, x: 700, skewX: 14 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }}, {round(hs+0.45,3)});',
+        f'    tl.fromTo("#hk-vs", {{ opacity: 0, scale: 3, rotation: -20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }}, {round(hs+0.75,3)});',
+        f'    tl.fromTo("#hk-q", {{ opacity: 0, y: 50 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, {round(hs+1.1,3)});',
+        f'    tl.to("#hk-vs", {{ scale: 1.15, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }}, {round(hs+1.6,3)});',
+        f'    tl.to(["#hk-kick-in", "#hk-title", "#hk-q"], {{ opacity: 0, y: -80, scale: 0.9, duration: 0.2, ease: "power2.in", stagger: 0.04 }}, {round(he-0.3,3)});',
+    ]
+    sfx += [("hk-whoosh", "whoosh", round(hs, 3), 0.35), ("hk-pop-a", "pop", round(hs + 0.2, 3), 0.5),
+            ("hk-pop-b", "pop", round(hs + 0.45, 3), 0.5), ("hk-vs", "pop2", round(hs + 0.75, 3), 0.5)]
+
 # Replay title
 html.append(f'''    <div id="replay-tag" class="clip" data-start="{R0}" data-duration="{round(REND - R0,3)}" data-track-index="3">
       <div id="replay-in"><span id="replay-ic">↻</span> REPLAY · say it with me</div>
@@ -247,6 +269,13 @@ cap = f'''<template>
     .kara-row {{ position: absolute; left: 0; right: 0; top: 2440px; text-align: center; }}
     .kara {{ display: inline-block; max-width: 1840px; padding: 26px 56px; border-radius: 60px; background: rgba(11, 11, 11, 0.6); font-family: "Poppins", sans-serif; font-weight: 800; font-size: 84px; line-height: 1.3; }}
     .kw {{ display: inline-block; color: rgba(255, 255, 255, 0.45); }}
+    #hook {{ position: absolute; left: 0; right: 0; top: 0; height: 3840px; }}
+    #hk-kick {{ position: absolute; left: 0; right: 0; top: 1480px; text-align: center; }}
+    #hk-kick-in {{ display: inline-block; padding: 22px 64px; background: #ffd23f; color: #0b0b0b; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 74px; letter-spacing: 12px; line-height: 1; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }}
+    #hk-title {{ position: absolute; left: 0; right: 0; top: 1700px; text-align: center; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; }}
+    .hk-w {{ display: inline-block; font-size: 260px; letter-spacing: -6px; color: #ffffff; text-shadow: 0 16px 50px rgba(0, 0, 0, 0.6); }}
+    #hk-vs {{ display: inline-block; margin: 0 40px; font-family: "Playfair Display", serif; font-style: italic; font-size: 200px; background: linear-gradient(100deg, #ffd23f, #ff9f43 50%, #ff3d7f); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(0, 0, 0, 0.8)); }}
+    #hk-q {{ position: absolute; left: 0; right: 0; top: 2030px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 96px; line-height: 1.2; color: #ffd23f; text-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 8px 30px rgba(0, 0, 0, 0.7); }}
     #replay-tag {{ position: absolute; left: 0; right: 0; top: 0; height: 3840px; }}
     #replay-in {{
       position: absolute; left: 0; right: 0; top: 520px; margin: 0 auto; width: 1500px; padding: 34px 0; border-radius: 999px; text-align: center;
