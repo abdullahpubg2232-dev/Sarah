@@ -207,7 +207,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* contact */
 .contact{padding-block:clamp(70px,9vw,120px)}
-.c-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px;max-width:620px}
+.c-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px;max-width:900px}
 .c-card{position:relative;padding:28px;border-radius:24px;background:#16141c;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;display:block}
 .c-card:hover{transform:translateY(-6px);background:#1d1a26}
 .c-card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:26px}
@@ -405,7 +405,7 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
     </div>
     <div class="cta">
       <a class="btn btn-p fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">Follow Sara on Facebook</a>
-      <a class="btn btn-g" href="#contact">Ask a question</a>
+      <a class="btn btn-g" href="https://m.me/61594276726345" target="_blank" rel="noopener">Message Sara</a>
     </div>
   </div></div>
 </section>
@@ -415,9 +415,14 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
     <p class="kick">Contact</p>
     <h2 class="disp split">Say hi to <span class="ser">Sara.</span></h2>
     <div class="c-grid">
+      <a class="c-card" href="https://m.me/61594276726345" target="_blank" rel="noopener">
+        <div class="ic" style="background:linear-gradient(135deg,#0099ff,#a033ff 60%,#ff5280)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2v3.5l3.1-1.7c1.1.3 2.4.5 3.7.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></div>
+        <h3>Message Sara</h3><p>Ask a question or say hi. Send Sara a message on Facebook Messenger.</p><span class="num">Open Messenger</span>
+        <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
       <a class="c-card fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">
         <div class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6L17 8z"/></svg></div>
-        <h3>Facebook</h3><p>New lessons every week. Follow, comment, or send Sara a message on Facebook.</p><span class="num">English Mastery with Sara</span>
+        <h3>Facebook</h3><p>New lessons every week. Follow the page and comment on the lessons.</p><span class="num">English Mastery with Sara</span>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </a>
     </div>
