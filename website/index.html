@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>English Mastery with Sara</title>
+<meta name="description" content="Learn real English the easy way — short lessons from Sara in Darija and English." />
+<style>
+  /* ---------- Settings: change these ---------- */
+  /* Facebook page and contact number are set in the SITE object at the bottom of this file. */
+
+  @font-face { font-family: "M"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "P"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf"); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: "C"; src: url("assets/fonts/cairo.woff2"); font-weight: 900; }
+
+  :root {
+    --bg: #07090f;
+    --bg2: #0e1322;
+    --card: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.12);
+    --ink: #ffffff;
+    --muted: #a9afc0;
+    --gold: #ffd23f;
+    --orange: #ff9f43;
+    --pink: #ff3d7f;
+    --blue: #1877f2;
+    --green: #31a24c;
+    --grad: linear-gradient(100deg, #fff1c9 0%, #ffd23f 25%, #ff9f43 55%, #ff3d7f 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: "M", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .ar { font-family: "C", sans-serif; direction: rtl; }
+  .grad { background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
+  .serif { font-family: "P", serif; font-style: italic; font-weight: 800; }
+  @keyframes shimmer { to { background-position: 200% 0; } }
+
+  /* Scroll progress + cursor glow */
+  #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 100; background: var(--grad); }
+  #glow { position: fixed; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 0;
+    background: radial-gradient(circle, rgba(255, 61, 127, 0.16), rgba(255, 159, 67, 0.08) 40%, transparent 70%);
+    transform: translate(-50%, -50%); transition: opacity .3s; }
+
+  /* Nav */
+  nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(1100px, calc(100% - 32px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 999px;
+    background: rgba(14, 19, 34, 0.7); border: 1px solid var(--line); backdrop-filter: blur(14px); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
+  .navlinks { display: flex; gap: 6px; }
+  .navlinks a { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); transition: .25s; }
+  .navlinks a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+  /* Buttons with ripple */
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px;
+    font-weight: 800; font-size: 16px; border: 0; cursor: pointer; color: #fff; transition: transform .2s, box-shadow .2s; font-family: "M"; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(.96); }
+  .btn-hot { background: linear-gradient(100deg, #ff3d7f, #ff9f43); box-shadow: 0 14px 40px rgba(255, 61, 127, 0.35); }
+  .btn-fb { background: var(--blue); box-shadow: 0 14px 40px rgba(24, 119, 242, 0.35); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); }
+  .btn-wa { background: #25d366; box-shadow: 0 14px 40px rgba(37, 211, 102, 0.3); color: #06210f; }
+  .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255, 255, 255, 0.5); animation: ripple .6s ease-out; pointer-events: none; }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  /* Hero */
+  header { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 120px 16px 60px; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: float 14s ease-in-out infinite; }
+  .b1 { width: 520px; height: 520px; background: #ff3d7f; top: -120px; left: -140px; }
+  .b2 { width: 460px; height: 460px; background: #1877f2; bottom: -140px; right: -120px; animation-delay: -5s; }
+  .b3 { width: 340px; height: 340px; background: #ff9f43; top: 40%; left: 55%; animation-delay: -9s; opacity: .35; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(60px, -40px) scale(1.1); } 66% { transform: translate(-40px, 50px) scale(.95); } }
+  .floaty { position: absolute; font-weight: 900; color: rgba(255, 255, 255, 0.06); font-size: 64px; animation: drift 18s linear infinite; user-select: none; }
+  @keyframes drift { from { transform: translateY(40px) rotate(-8deg); } to { transform: translateY(-40px) rotate(8deg); } }
+  .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; width: min(1100px, 100%); }
+  .tag { display: inline-block; padding: 10px 22px; background: var(--gold); color: #0b0b0b; font-weight: 900; letter-spacing: 6px; font-size: 13px;
+    transform: rotate(-3deg); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); animation: slap .5s cubic-bezier(.2, 1.6, .4, 1) both .2s; }
+  @keyframes slap { from { transform: scale(2.2) rotate(10deg); opacity: 0; } to { transform: scale(1) rotate(-3deg); opacity: 1; } }
+  h1 { margin-top: 22px; font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; font-weight: 900; letter-spacing: -2px; }
+  .versus { margin-top: 18px; height: clamp(64px, 8vw, 96px); font-size: clamp(44px, 6vw, 76px); font-weight: 900; display: flex; gap: 18px; align-items: center; perspective: 600px; }
+  .versus span { display: inline-block; }
+  .versus .vs { font-family: "P"; font-style: italic; }
+  .versus.go .a { animation: inL .55s cubic-bezier(.2, 1, .3, 1) both; }
+  .versus.go .b { animation: inR .55s cubic-bezier(.2, 1, .3, 1) both .12s; }
+  .versus.go .vs { animation: vsPop .5s cubic-bezier(.2, 1.8, .4, 1) both .3s; }
+  @keyframes inL { from { transform: translateX(-80px) skewX(-14deg); opacity: 0; } }
+  @keyframes inR { from { transform: translateX(80px) skewX(14deg); opacity: 0; } }
+  @keyframes vsPop { from { transform: scale(3) rotate(-20deg); opacity: 0; } }
+  .lead { margin-top: 22px; font-size: 18px; color: var(--muted); line-height: 1.6; max-width: 520px; }
+  .lead-ar { margin-top: 10px; font-size: 26px; color: #fff; line-height: 1.6; }
+  .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .avatar-wrap { position: relative; width: min(420px, 80vw); aspect-ratio: 1; margin: auto; }
+  .ring { position: absolute; inset: 0; }
+  .ring circle { fill: none; stroke: url(#ringGrad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1240; stroke-dashoffset: 1240; animation: draw 1.6s cubic-bezier(.6, 0, .2, 1) forwards .4s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .avatar { position: absolute; inset: 22px; border-radius: 50%; object-fit: cover; width: calc(100% - 44px); height: calc(100% - 44px); box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    animation: popIn .8s cubic-bezier(.2, 1.4, .4, 1) both .2s; }
+  @keyframes popIn { from { transform: scale(.6); opacity: 0; } }
+  .online { position: absolute; right: 13%; bottom: 13%; width: 34px; height: 34px; border-radius: 50%; background: var(--green); border: 6px solid var(--bg); animation: popIn .5s both 1.6s; }
+  .chip { position: absolute; padding: 10px 16px; border-radius: 16px; background: rgba(14, 19, 34, 0.85); border: 1px solid var(--line); font-weight: 800; font-size: 14px;
+    backdrop-filter: blur(10px); animation: bob 4s ease-in-out infinite; white-space: nowrap; }
+  .chip.c1 { top: 6%; left: -8%; } .chip.c2 { bottom: 10%; left: -14%; animation-delay: -1.3s; } .chip.c3 { top: 30%; right: -12%; animation-delay: -2.6s; }
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+
+  /* Marquee */
+  .marquee { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); padding: 16px 0; transform: rotate(-1.5deg); margin: 10px -20px; }
+  .track { display: flex; gap: 46px; width: max-content; animation: scroll 32s linear infinite; font-weight: 800; font-size: 22px; white-space: nowrap; }
+  .track span:nth-child(odd) { color: var(--gold); } .track i { color: var(--pink); font-style: normal; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { position: relative; z-index: 2; padding: 100px 16px; }
+  .wrap { width: min(1100px, 100%); margin: auto; }
+  .eyebrow { color: var(--gold); font-weight: 900; letter-spacing: 6px; font-size: 13px; }
+  h2 { margin-top: 12px; font-size: clamp(32px, 4.6vw, 56px); font-weight: 900; letter-spacing: -1px; line-height: 1.08; }
+  .sub { margin-top: 12px; color: var(--muted); font-size: 17px; max-width: 620px; line-height: 1.6; }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s cubic-bezier(.2, 1, .3, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Feature cards */
+  .features { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { padding: 28px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); transition: transform .3s, border-color .3s; cursor: pointer; }
+  .feat:hover { transform: translateY(-6px); border-color: rgba(255, 210, 63, .5); }
+  .feat .num { font-size: 64px; font-weight: 900; line-height: 1; }
+  .feat h3 { margin-top: 14px; font-size: 22px; font-weight: 900; }
+  .feat p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
+  .feat .ar { margin-top: 10px; font-size: 20px; color: var(--gold); }
+  .feat.burst { animation: burst .5s; }
+  @keyframes burst { 40% { transform: scale(1.05) rotate(-1deg); } }
+
+  /* Lessons */
+  .lessons { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .lesson { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--bg2); cursor: pointer; border: 1px solid var(--line);
+    transform-style: preserve-3d; transition: transform .25s, box-shadow .25s; }
+  .lesson:hover { box-shadow: 0 30px 70px rgba(255, 61, 127, .25); }
+  .lesson video, .lesson img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lesson .meta { position: absolute; inset: auto 0 0 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); }
+  .lesson .badge { position: absolute; top: 12px; left: 12px; font-weight: 900; font-size: 30px; }
+  .lesson h4 { font-size: 19px; font-weight: 900; }
+  .lesson small { color: var(--muted); font-weight: 700; }
+  .play { position: absolute; top: 50%; left: 50%; width: 62px; height: 62px; margin: -31px; border-radius: 50%; background: rgba(255, 255, 255, .18);
+    backdrop-filter: blur(8px); display: grid; place-items: center; transition: transform .3s, opacity .3s; }
+  .lesson:hover .play { transform: scale(1.15); opacity: 0; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(3, 4, 8, .82); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .modal.open { opacity: 1; pointer-events: auto; }
+  .modal .box { width: min(380px, 88vw); border-radius: 28px; overflow: hidden; background: #000; transform: scale(.7) rotate(-4deg); transition: transform .45s cubic-bezier(.2, 1.5, .4, 1); box-shadow: 0 40px 120px rgba(0, 0, 0, .7); }
+  .modal.open .box { transform: none; }
+  .modal video { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+  .modal .cap { padding: 16px 18px 20px; background: var(--bg2); }
+  .modal .cap h4 { font-size: 20px; font-weight: 900; }
+  .modal .cap a { display: inline-block; margin-top: 10px; color: var(--gold); font-weight: 800; }
+  .close { position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .12); border: 0; color: #fff; font-size: 24px; cursor: pointer; }
+
+  /* Flip cards */
+  .flips { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .flip { perspective: 1000px; height: 210px; cursor: pointer; }
+  .flip .in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2, 1.2, .3, 1); transform-style: preserve-3d; }
+  .flip.on .in { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 24px; padding: 24px; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--line); }
+  .front { background: var(--card); }
+  .front b { font-size: 25px; font-weight: 900; line-height: 1.25; }
+  .front small { margin-top: 12px; color: var(--muted); font-weight: 700; }
+  .back { transform: rotateY(180deg); background: linear-gradient(135deg, #ff3d7f, #ff9f43); color: #fff; }
+  .back b { font-size: 20px; font-weight: 900; } .back p { margin-top: 8px; line-height: 1.5; font-weight: 600; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .stat { padding: 30px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+  .stat .n { font-size: clamp(46px, 6vw, 70px); font-weight: 900; }
+  .stat p { color: var(--muted); font-weight: 700; margin-top: 6px; }
+
+  /* Follow card */
+  .follow { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .fcard { position: relative; padding: 110px 30px 34px; border-radius: 36px; background: linear-gradient(160deg, rgba(58, 59, 60, .9), rgba(36, 37, 38, .9)); border: 1px solid var(--line);
+    text-align: center; margin-top: 90px; box-shadow: 0 40px 100px rgba(0, 0, 0, .5); }
+  .fcard .pic { position: absolute; top: -80px; left: 50%; width: 170px; height: 170px; margin-left: -85px; border-radius: 50%; padding: 6px; background: var(--blue); }
+  .fcard .pic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 5px solid #2e2f30; }
+  .fcard h3 { font-size: 26px; font-weight: 900; }
+  .fcard .meta { margin-top: 8px; color: #fff; font-weight: 700; }
+  .fcard .meta b { display: inline-block; min-width: 44px; transition: color .3s; }
+  .fcard small { display: block; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .frow { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  #followBtn { min-width: 170px; justify-content: center; }
+  #followBtn.done { background: #3a3b3c; box-shadow: none; }
+  .spark { position: absolute; width: 8px; height: 26px; border-radius: 4px; pointer-events: none; animation: spark .6s ease-out forwards; }
+  @keyframes spark { from { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scaleY(1); } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scaleY(.3); } }
+  .toast { position: fixed; top: 24px; left: 50%; z-index: 300; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 20px; background: #fff; color: #0b0b0b;
+    font-weight: 800; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); transform: translate(-50%, -150%); transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast i { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-style: normal; }
+
+  /* Contact */
+  .contact { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .phone { margin-top: 18px; font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  footer { position: relative; z-index: 2; padding: 40px 16px 60px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); }
+  footer b { color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero, .follow { grid-template-columns: 1fr; text-align: center; }
+    .hero .ctas, .contact { justify-content: center; }
+    .lead { margin-inline: auto; }
+    .versus { justify-content: center; }
+    .avatar-wrap { order: -1; width: min(300px, 72vw); }
+    .features, .stats { grid-template-columns: 1fr; }
+    .lessons { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .lesson h4 { font-size: 15px; }
+    .lesson small { font-size: 11px; }
+    .lesson .meta { padding: 40px 10px 10px; }
+    .flip { height: 180px; }
+    .navlinks { display: none; }
+    .chip { display: none; }
+    section { padding: 76px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow"></div>
+
+<nav>
+  <a class="brand" href="#top"><img src="assets/pfp.jpg" alt="Sara" />English Mastery with Sara</a>
+  <div class="navlinks"><a href="#learn">Learn</a><a href="#lessons">Lessons</a><a href="#phrases">Phrases</a><a href="#follow">Contact</a></div>
+  <a class="btn btn-fb fb-link" href="#" target="_blank" rel="noopener" style="padding: 10px 18px; font-size: 14px">Follow</a>
+</nav>
+
+<header id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="floaty" style="top: 18%; left: 6%">Hello</span>
+  <span class="floaty" style="top: 70%; left: 10%; animation-delay: -6s">I'm fine</span>
+  <span class="floaty" style="top: 22%; right: 8%; animation-delay: -3s">please?</span>
+  <span class="floaty" style="bottom: 12%; right: 30%; animation-delay: -10s">thank you</span>
+
+  <div class="hero">
+    <div>
+      <span class="tag">ENGLISH LESSON</span>
+      <h1>Speak English<br /><span class="grad serif">with confidence.</span></h1>
+      <div class="versus go" id="versus"><span class="a">SAY</span><span class="vs grad">vs</span><span class="b">TELL</span></div>
+      <p class="lead">Short, real-life English lessons from Sara — explained simply, with no complicated rules. New phrases you can use today.</p>
+      <p class="lead-ar ar">بغيتي تتعلم الإنجليزية بصح بلا فلسفة ولا قواعد معقدة؟</p>
+      <div class="ctas">
+        <a class="btn btn-hot" href="#lessons">▶ Watch lessons</a>
+        <a class="btn btn-fb fb-link" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <svg class="ring" viewBox="0 0 420 420"><defs><linearGradient id="ringGrad" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f" /><stop offset=".5" stop-color="#ff9f43" /><stop offset="1" stop-color="#ff3d7f" /></linearGradient></defs>
+        <circle cx="210" cy="210" r="197" transform="rotate(-90 210 210)" /></svg>
+      <img class="avatar" src="assets/pfp.jpg" alt="Sara, English teacher" />
+      <span class="online"></span>
+      <span class="chip c1">🗣️ Speaking</span>
+      <span class="chip c2">📚 Easy grammar</span>
+      <span class="chip c3">💬 Darija + English</span>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section id="learn">
+  <div class="wrap">
+    <p class="eyebrow reveal">WHAT YOU'LL LEARN</p>
+    <h2 class="reveal">Small steps make <span class="grad serif">big progress.</span></h2>
+    <div class="features">
+      <div class="feat reveal"><div class="num grad">01</div><h3>Speaking</h3><p>Real phrases for cafés, shops, restaurants and the street.</p><p class="ar">هضر بلا خوف</p></div>
+      <div class="feat reveal"><div class="num grad">02</div><h3>Easy grammar</h3><p>"A vs B" lessons: say vs tell, borrow vs lend, end vs finish.</p><p class="ar">Grammar بطريقة سهلة</p></div>
+      <div class="feat reveal"><div class="num grad">03</div><h3>Daily practice</h3><p>Repeat after Sara, then use it in the comments to remember.</p><p class="ar">كل نهار شي حاجة جديدة</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <p class="eyebrow reveal">LATEST LESSONS</p>
+    <h2 class="reveal">Tap a lesson to <span class="grad serif">watch it.</span></h2>
+    <p class="sub reveal">Previews of Sara's newest videos. Watch the full lessons on Facebook.</p>
+    <div class="lessons" id="lessonGrid"></div>
+  </div>
+</section>
+
+<section id="phrases">
+  <div class="wrap">
+    <p class="eyebrow reveal">TAP TO FLIP</p>
+    <h2 class="reveal">Phrases you can <span class="grad serif">use today.</span></h2>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="n grad" data-count="443">0</div><p>followers on Facebook</p></div>
+      <div class="stat reveal"><div class="n grad" data-count="7">0</div><p>featured lessons on this site</p></div>
+      <div class="stat reveal"><div class="n grad" data-count="100" data-suffix="%">0</div><p>free to watch</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap follow">
+    <div class="reveal">
+      <p class="eyebrow">FOLLOW FOR MORE</p>
+      <h2>Learn English <span class="grad serif">the easy way.</span></h2>
+      <p class="sub">Follow Sara for new lessons, or send a message to ask a question.</p>
+      <p class="ar" style="font-size: 24px; margin-top: 12px">تابعني باش متفوتكش الدروس الجاية</p>
+      <div class="contact">
+        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-ghost" id="callBtn" href="#">📞 Call</a>
+        <a class="btn btn-fb fb-link" href="#" target="_blank" rel="noopener">Facebook page</a>
+      </div>
+      <p class="phone" id="phoneText"></p>
+      <p class="note" id="phoneNote"></p>
+    </div>
+    <div class="fcard reveal">
+      <div class="pic"><img src="assets/pfp.jpg" alt="Sara" /></div>
+      <h3>English Mastery with Sara</h3>
+      <p class="meta"><b id="fcount">443</b> followers · 24 following</p>
+      <small>Digital creator · Casablanca, Morocco</small>
+      <div class="frow">
+        <button class="btn btn-fb" id="followBtn">＋ Follow</button>
+        <a class="btn btn-ghost fb-link" href="#" target="_blank" rel="noopener">💬 Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> <b>English Mastery with Sara</b> · Learn English the easy way</footer>
+
+<div class="modal" id="modal">
+  <button class="close" id="closeModal" aria-label="Close">✕</button>
+  <div class="box"><video id="mvideo" playsinline muted loop></video><div class="cap"><h4 id="mtitle"></h4><a class="fb-link" href="#" target="_blank" rel="noopener">Watch the full lesson on Facebook →</a></div></div>
+</div>
+<div class="toast" id="toast"><i>✓</i><div>You're now following<br /><small style="color: #65676b">English Mastery with Sara</small></div></div>
+
+<script>
+  /* ---------- Edit these ---------- */
+  const SITE = {
+    facebook: "https://www.facebook.com/profile.php?id=61594276726345",
+    phone: "+212600000000",          // DEMO number — replace with Sara's real number
+    phoneLabel: "+212 600 000 000",
+    phoneIsDemo: true,
+    followers: 443,
+  };
+  const LESSONS = [
+    { id: "endfinish", n: "01", title: "End vs Finish", sub: "I finished my homework" },
+    { id: "saytell", n: "02", title: "Say vs Tell", sub: "Tell me the truth" },
+    { id: "borrow", n: "03", title: "Borrow vs Lend", sub: "Can I borrow your pen?" },
+    { id: "restaurant", n: "04", title: "At the restaurant", sub: "Can I see the menu, please?" },
+    { id: "directions", n: "05", title: "Asking for directions", sub: "Is it far from here?" },
+    { id: "doing", n: "06", title: "What are you doing?", sub: "I'm reading · verb + ING" },
+    { id: "fine", n: "07", title: "3 ways to say I'm fine", sub: "I'm doing good" },
+  ];
+  const PHRASES = [
+    ["Can I see the menu, please?", "At a restaurant", "Use it as soon as you sit down. Polite and natural."],
+    ["Could you repeat that, please?", "When someone talks fast", "Much better than just saying \"What?\""],
+    ["I'm just looking, thank you.", "In a shop", "A polite way to say you don't need help."],
+    ["Can I borrow your pen?", "Borrow = take", "You take something for a while."],
+    ["I will lend you my pen.", "Lend = give", "You give something for a while."],
+    ["Is it far from here?", "Asking for directions", "Ask how far a place is."],
+  ];
+  const PAIRS = [["SAY", "TELL"], ["END", "FINISH"], ["BORROW", "LEND"], ["ANGRY", "FURIOUS"]];
+  const TICKER = ["Can I have a coffee, please?", "I'm just looking", "Maybe later", "I'm doing good", "I'm chilling", "Turn on the light", "Excuse me, how do I get to the station?", "I didn't catch that"];
+
+  /* ---------- Wire up links ---------- */
+  document.querySelectorAll(".fb-link").forEach((a) => (a.href = SITE.facebook));
+  const digits = SITE.phone.replace(/[^0-9]/g, "");
+  document.getElementById("waBtn").href = "https://wa.me/" + digits;
+  document.getElementById("callBtn").href = "tel:" + SITE.phone;
+  document.getElementById("phoneText").textContent = "📱 " + SITE.phoneLabel;
+  if (SITE.phoneIsDemo) document.getElementById("phoneNote").textContent = "Demo number — will be replaced with the real one.";
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- Hero: cycling A vs B ---------- */
+  const vs = document.getElementById("versus");
+  let pi = 0;
+  setInterval(() => {
+    pi = (pi + 1) % PAIRS.length;
+    vs.classList.remove("go");
+    vs.querySelector(".a").textContent = PAIRS[pi][0];
+    vs.querySelector(".b").textContent = PAIRS[pi][1];
+    void vs.offsetWidth;
+    vs.classList.add("go");
+  }, 2600);
+
+  /* ---------- Marquee ---------- */
+  const track = document.getElementById("track");
+  const items = TICKER.map((t) => `<span>${t}</span><i>✦</i>`).join("");
+  track.innerHTML = items + items;
+
+  /* ---------- Lessons ---------- */
+  const grid = document.getElementById("lessonGrid");
+  LESSONS.forEach((l) => {
+    const el = document.createElement("div");
+    el.className = "lesson reveal";
+    el.innerHTML = `<video src="assets/clips/${l.id}.mp4" poster="assets/clips/${l.id}.jpg" muted loop playsinline preload="none"></video>
+      <span class="play">▶</span>
+      <div class="meta"><small class="grad" style="font-weight:900;letter-spacing:3px">LESSON ${l.n}</small><h4>${l.title}</h4><small>${l.sub}</small></div>`;
+    const v = el.querySelector("video");
+    el.addEventListener("mouseenter", () => v.play().catch(() => {}));
+    el.addEventListener("mouseleave", () => v.pause());
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
+    });
+    el.addEventListener("mouseleave", () => (el.style.transform = ""));
+    el.addEventListener("click", () => openModal(l));
+    grid.appendChild(el);
+  });
+  // Autoplay previews on phones when the card is on screen.
+  if (matchMedia("(hover: none)").matches) {
+    const vo = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target.querySelector("video");
+      e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+    }), { threshold: 0.6 });
+    grid.querySelectorAll(".lesson").forEach((el) => vo.observe(el));
+  }
+
+  /* ---------- Modal ---------- */
+  const modal = document.getElementById("modal"), mv = document.getElementById("mvideo");
+  function openModal(l) {
+    mv.src = `assets/clips/${l.id}.mp4`;
+    mv.poster = `assets/clips/${l.id}.jpg`;
+    document.getElementById("mtitle").textContent = l.title;
+    modal.classList.add("open");
+    mv.play().catch(() => {});
+  }
+  function closeModal() { modal.classList.remove("open"); mv.pause(); }
+  document.getElementById("closeModal").onclick = closeModal;
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  addEventListener("keydown", (e) => e.key === "Escape" && closeModal());
+
+  /* ---------- Flip cards ---------- */
+  const flips = document.getElementById("flips");
+  PHRASES.forEach(([p, when, tip]) => {
+    const f = document.createElement("div");
+    f.className = "flip reveal";
+    f.innerHTML = `<div class="in"><div class="face front"><b>${p}</b><small>Tap to see when to use it ↻</small></div>
+      <div class="face back"><b>${when}</b><p>${tip}</p></div></div>`;
+    f.onclick = () => f.classList.toggle("on");
+    flips.appendChild(f);
+  });
+
+  /* ---------- Feature card click burst ---------- */
+  document.querySelectorAll(".feat").forEach((c) => c.addEventListener("click", () => {
+    c.classList.remove("burst"); void c.offsetWidth; c.classList.add("burst");
+  }));
+
+  /* ---------- Ripple on every button ---------- */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".btn");
+    if (!b) return;
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    const rp = document.createElement("span");
+    rp.className = "ripple";
+    rp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    b.appendChild(rp);
+    setTimeout(() => rp.remove(), 650);
+  });
+
+  /* ---------- Follow button: burst, count +1, toast ---------- */
+  const fb = document.getElementById("followBtn"), fc = document.getElementById("fcount"), toast = document.getElementById("toast");
+  fb.addEventListener("click", (e) => {
+    const on = !fb.classList.contains("done");
+    fb.classList.toggle("done", on);
+    fb.textContent = on ? "✓ Following" : "＋ Follow";
+    fc.textContent = on ? SITE.followers + 1 : SITE.followers;
+    fc.style.color = on ? "#ffd23f" : "";
+    if (on) {
+      const r = fb.getBoundingClientRect(), card = fb.closest(".fcard").getBoundingClientRect();
+      for (let k = 0; k < 12; k++) {
+        const a = (k / 12) * Math.PI * 2, sp = document.createElement("span");
+        sp.className = "spark";
+        sp.style.cssText = `left:${r.left - card.left + r.width / 2}px;top:${r.top - card.top + r.height / 2}px;background:${k % 2 ? "#ffd23f" : "#fff"};--r:${(a * 180) / Math.PI + 90}deg;--x:${Math.cos(a) * 120}px;--y:${Math.sin(a) * 70}px`;
+        fb.closest(".fcard").appendChild(sp);
+        setTimeout(() => sp.remove(), 700);
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+      setTimeout(() => window.open(SITE.facebook, "_blank", "noopener"), 900);
+    }
+  });
+
+  /* ---------- Scroll reveal, counters, progress, glow ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+    const n = e.target.querySelector("[data-count]");
+    if (n) countUp(n);
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + "s"; io.observe(el); });
+  function countUp(el) {
+    const to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * e) + suf + (p === 1 && !suf ? "+" : "");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const prog = document.getElementById("progress");
+  addEventListener("scroll", () => { prog.style.width = (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + "%"; }, { passive: true });
+  const glow = document.getElementById("glow");
+  if (matchMedia("(hover: hover)").matches) addEventListener("mousemove", (e) => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+  else glow.style.display = "none";
+</script>
+</body>
+</html>
