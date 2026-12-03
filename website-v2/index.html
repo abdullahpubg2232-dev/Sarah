@@ -29,7 +29,7 @@ h2.disp{font-size:clamp(44px,7vw,104px)}
 .btn:active{transform:scale(.96)}
 .btn-p{background:var(--terra);color:#1a0b05}
 .btn-p:hover{background:#ff7d57}
-.btn-g{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.btn-g{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .btn-g:hover{background:rgba(255,255,255,.2)}
 .btn svg{width:18px;height:18px;flex:none}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
@@ -46,7 +46,7 @@ html.nojs #intro,html.ready #intro{display:none}
 
 /* nav */
 nav{position:fixed;z-index:50;top:calc(12px + env(safe-area-inset-top,0px));left:max(3vw,12px);right:max(3vw,12px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;transition:background .4s,box-shadow .4s}
-nav.solid{background:rgba(11,10,15,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+nav.solid{background:rgba(11,10,15,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
 .logo{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .logo b{font:italic 400 30px/1 "Instrument Serif",serif}
 .logo span{font-size:12px;font-weight:800;color:var(--mute)}
@@ -116,7 +116,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .chap h3 .ser{color:var(--terra)}
 .chap p{font-size:18px;color:#e9e3dc;max-width:480px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-weight:600;font-size:15px}
+.chip{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-weight:600;font-size:15px}
 .chip b{color:var(--mint);font-weight:800}
 .film-prog{position:absolute;z-index:3;right:max(5vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:14px}
 .film-prog i{width:4px;height:54px;border-radius:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
@@ -160,7 +160,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .card .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--mint)}
 .card h3{font:400 28px/1 "Anton",sans-serif;text-transform:uppercase;margin:8px 0 6px}
 .card p{font-size:14px;color:#ddd5cc}
-.card .pl{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .25s,transform .25s}
+.card .pl{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .25s,transform .25s}
 .card:hover .pl{background:var(--terra);transform:scale(1.1)}
 
 /* quiz */
@@ -196,7 +196,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .premiere-in{position:relative;z-index:4;padding-block:90px}
 .premiere h2{font-size:clamp(54px,9vw,150px)}
 .premiere h2 .ser{color:var(--terra)}
-.fol{display:inline-flex;align-items:center;gap:18px;margin:28px 0 30px;padding:14px 26px 14px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.fol{display:inline-flex;align-items:center;gap:18px;margin:28px 0 30px;padding:14px 26px 14px 14px;border-radius:999px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .fol img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--terra)}
 .fol .t{text-align:left;font-size:14px;color:var(--mute)}
 .fol .t b{display:block;font-size:17px;color:var(--ink)}
@@ -233,7 +233,7 @@ footer{border-top:1px solid var(--line);padding-block:70px 40px;text-align:cente
 
 /* modal */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;margin:auto}
-dialog::backdrop{background:rgba(5,4,8,.86);backdrop-filter:blur(8px)}
+dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .mbox{display:grid;grid-template-columns:auto minmax(0,320px);gap:28px;align-items:center;padding:20px}
 .mbox video{height:min(78svh,700px);aspect-ratio:9/16;border-radius:18px;object-fit:cover;background:#000}
 .mbox h3{font:400 44px/1 "Anton",sans-serif;text-transform:uppercase;margin:10px 0 12px}
