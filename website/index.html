@@ -56,7 +56,7 @@
   .btn-hot { background: linear-gradient(100deg, #ff3d7f, #ff9f43); box-shadow: 0 14px 40px rgba(255, 61, 127, 0.35); }
   .btn-fb { background: var(--blue); box-shadow: 0 14px 40px rgba(24, 119, 242, 0.35); }
   .btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); }
-  .btn-wa { background: #25d366; box-shadow: 0 14px 40px rgba(37, 211, 102, 0.3); color: #06210f; }
+  .btn-ms { background: linear-gradient(135deg, #0099ff, #a033ff 60%, #ff5280); box-shadow: 0 14px 40px rgba(160, 51, 255, 0.35); color: #fff; }
   .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255, 255, 255, 0.5); animation: ripple .6s ease-out; pointer-events: none; }
   @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
@@ -262,8 +262,8 @@
   .roll i { display: block; font-style: normal; height: 1.2em; }
   .roll i:last-child { color: var(--gold); }
 
-  .btn-wa::before { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid #25d366; animation: ring 1.8s ease-out infinite; }
-  .btn-wa { overflow: visible; }
+  .btn-ms::before { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid #a033ff; animation: ring 1.8s ease-out infinite; }
+  .btn-ms { overflow: visible; }
   @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
   .fcard { animation: floaty 6s ease-in-out infinite; }
   @keyframes floaty { 50% { transform: translateY(-10px); } }
@@ -453,12 +453,9 @@
       <p class="sub">Follow Sara for new lessons, or send a message to ask a question.</p>
       <p class="ar" style="font-size: 24px; margin-top: 12px">تابعني باش متفوتكش الدروس الجاية</p>
       <div class="contact">
-        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-        <a class="btn btn-ghost" id="callBtn" href="#">📞 Call</a>
+        <a class="btn btn-ms" href="https://m.me/61594276726345" target="_blank" rel="noopener">💬 Message Sara</a>
         <a class="btn btn-fb fb-link" href="#" target="_blank" rel="noopener">Facebook page</a>
       </div>
-      <p class="phone" id="phoneText"></p>
-      <p class="note" id="phoneNote"></p>
     </div>
     <div class="fcard reveal">
       <div class="pic"><img src="assets/pfp.jpg" alt="Sara" /></div>
@@ -485,9 +482,6 @@
   /* ---------- Edit these ---------- */
   const SITE = {
     facebook: "https://www.facebook.com/profile.php?id=61594276726345",
-    phone: "+212774349622",
-    phoneLabel: "+212 774 349 622",
-    phoneIsDemo: false,
     followers: 443,
   };
   const LESSONS = [
@@ -512,11 +506,6 @@
 
   /* ---------- Wire up links ---------- */
   document.querySelectorAll(".fb-link").forEach((a) => (a.href = SITE.facebook));
-  const digits = SITE.phone.replace(/[^0-9]/g, "");
-  document.getElementById("waBtn").href = "https://wa.me/" + digits;
-  document.getElementById("callBtn").href = "tel:" + SITE.phone;
-  document.getElementById("phoneText").textContent = "📱 " + SITE.phoneLabel;
-  if (SITE.phoneIsDemo) document.getElementById("phoneNote").textContent = "Demo number — will be replaced with the real one.";
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   /* ---------- Hero: cycling A vs B ---------- */
