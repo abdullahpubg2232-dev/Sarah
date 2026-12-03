@@ -3,7 +3,7 @@
 <meta name="description" content="Short, cinematic English lessons from Sara in Morocco." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&family=Cairo:wght@600;700&display=swap" rel="stylesheet" />
 <style>
 /* VOICE occasion: a film premiere for a teacher's short lessons
    IDEA the site behaves like a movie: leader countdown, viewfinder, scenes, a film-strip reel, end credits
@@ -245,6 +245,19 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
 .cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--terra);box-shadow:none}
 @media (pointer:fine){.cur{opacity:1}}
 
+.dj{font-family:"Cairo",sans-serif;direction:rtl;font-weight:600;width:fit-content;max-width:100%;text-transform:none;letter-spacing:0}
+.h-dj{font-family:"Aref Ruqaa","Cairo",serif;direction:rtl;font-weight:700;width:fit-content;max-width:100%;font-size:clamp(26px,3.2vw,42px);line-height:1.45;margin-top:10px;color:var(--sand)}
+.wall .h-dj{color:#c2410c}
+.wall-head p.h-dj,.chap p.h-dj{font-size:clamp(26px,3.2vw,42px);max-width:none}
+.chap .h-dj{color:var(--sand);margin:-4px 0 14px}
+.chap .dj{font-size:17px;color:#f2ece4;margin-top:8px;line-height:1.7}
+.chip .dj{display:block;font-size:14px;color:var(--mint);margin-top:3px}
+.pol figcaption .dj{display:block;font:700 15px/1.35 "Cairo",sans-serif;color:#8a5a3c;margin:4px auto 0}
+.card .dj{display:block;font-size:15px;color:var(--terra);margin:0 0 4px}
+.why .dj{display:block;margin-top:8px;color:var(--ink);font-size:16px;line-height:1.7}
+.lead.dj,.c-card .dj{margin-top:10px;font-size:17px;line-height:1.7}
+.mbox .dj{font-size:20px;color:var(--terra);margin:-4px 0 12px}
+.fol .t .dj{font-size:13px;color:var(--mute);margin-top:2px}
 @media (max-width:900px){
  .links{display:none}
  .logo span{display:none}
@@ -336,20 +349,24 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
       <div class="chap on">
         <p class="scene">SCENE 1 · CHEFCHAOUEN, MOROCCO</p>
         <h3 class="disp">It starts with <span class="ser">Salam.</span></h3>
+        <p class="h-dj">كلشي كيبدا بـ سلام</p>
         <p>Sara teaches from Morocco, in Darija and English. One short video, one useful phrase, no boring grammar.</p>
-        <div class="chips"><span class="chip">Salam <b>→</b> Hello</span><span class="chip">Labas? <b>→</b> How are you?</span></div>
+        <p class="dj">سارة كتقري من المغرب بالدارجة والإنجليزية. فيديو قصير، جملة مفيدة، بلا قواعد معقدة.</p>
+        <div class="chips"><span class="chip">Salam <b>→</b> Hello<span class="dj">سلام</span></span><span class="chip">Labas? <b>→</b> How are you?<span class="dj">لاباس؟ كي داير؟</span></span></div>
       </div>
       <div class="chap">
         <p class="scene">SCENE 2 · THE CAFÉ</p>
         <h3 class="disp">Order like a <span class="ser">local.</span></h3>
+        <p class="h-dj">طلب فالقهوة بلا خوف</p>
         <p>Real sentences for real places. Say them once in the video, then say them at the counter.</p>
-        <div class="chips"><span class="chip">Can I have a coffee, please?</span><span class="chip">What do you recommend?</span><span class="chip">Can I see the menu, please?</span></div>
+        <div class="chips"><span class="chip">Can I have a coffee, please?<span class="dj">عافاك، بغيت واحد القهوة</span></span><span class="chip">What do you recommend?<span class="dj">شنو كتنصحني؟</span></span><span class="chip">Can I see the menu, please?<span class="dj">عافاك، نقدر نشوف المينيو؟</span></span></div>
       </div>
       <div class="chap">
         <p class="scene">SCENE 3 · LONDON, OR ANYWHERE</p>
         <h3 class="disp">Then take it <span class="ser">anywhere.</span></h3>
+        <p class="h-dj">ومن بعد، ديها معاك فين ما مشيتي</p>
         <p>London, Dubai, New York. The words travel with you.</p>
-        <div class="chips"><span class="chip">Excuse me, how do I get to the train station?</span><span class="chip">Is it far from here?</span></div>
+        <div class="chips"><span class="chip">Excuse me, how do I get to the train station?<span class="dj">سمح ليا، كيفاش نمشي للمحطة ديال التران؟</span></span><span class="chip">Is it far from here?<span class="dj">واش بعيدة من هنا؟</span></span></div>
       </div>
     </div></div>
     <div class="film-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -359,8 +376,8 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
 <section class="wall gut" id="wall">
   <div class="wrap">
     <div class="wall-head">
-      <div><p class="kick">Behind the lessons</p><h2 class="disp split">Morocco, London <span class="ser">&amp; Sara.</span></h2></div>
-      <p>Moments from the lessons and the places they take you. Drag the photos around the table.</p>
+      <div><p class="kick">Behind the lessons</p><h2 class="disp split">Morocco, London <span class="ser">&amp; Sara.</span></h2><p class="h-dj">المغرب، لندن وسارة</p></div>
+      <p>Moments from the lessons and the places they take you. Drag the photos around the table.<span class="dj" style="display:block;margin-top:8px">صور من الدروس ومن البلايص. جر التصاور بالماوس.</span></p>
     </div>
     <div class="board" id="board"></div>
   </div>
@@ -368,7 +385,7 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
 
 <section class="reel" id="lessons">
   <div class="gut"><div class="wrap reel-head">
-    <div><p class="kick">The lesson reel</p><h2 class="disp split">11 lessons. <span class="ser">Tap to watch.</span></h2></div>
+    <div><p class="kick">The lesson reel</p><h2 class="disp split">11 lessons. <span class="ser">Tap to watch.</span></h2><p class="h-dj">11 درس. كليكي باش تشوف</p></div>
     <div class="arrows"><button class="arw" id="prev" aria-label="Previous lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arw" id="next" aria-label="Next lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div></div>
   <div class="strip"><div class="track" id="track" tabindex="0" aria-label="Lessons"></div></div>
@@ -380,7 +397,9 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
     <div>
       <p class="kick">Pop quiz</p>
       <h2 class="disp split">Which one <span class="ser">fits?</span></h2>
+      <p class="h-dj">أشمن وحدة صحيحة؟</p>
       <p class="lead">Eight quick questions from Sara's lessons. Pick the word that completes the sentence.</p>
+      <p class="lead dj">8 أسئلة من دروس سارة. ختار الكلمة اللي كتكمل الجملة.</p>
     </div>
     <div class="qcard" id="qcard">
       <div class="qtop"><div class="dots" id="dots"></div><div class="score">Score <b id="score">0</b>/8</div></div>
@@ -398,9 +417,10 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
   <div class="premiere-in gut"><div class="wrap">
     <p class="kick" style="justify-content:center">Coming soon</p>
     <h2 class="disp split">New lesson <span class="ser">every week.</span></h2>
+    <p class="h-dj" style="margin-inline:auto">كل سيمانة درس جديد</p>
     <div class="fol">
       <img src="media/photos/pfp.jpg" alt="Sara" />
-      <div class="t"><b>English Mastery with Sara</b>Followers on Facebook</div>
+      <div class="t"><b>English Mastery with Sara</b>Followers on Facebook<span class="dj" style="display:block">متابع على فيسبوك</span></div>
       <span class="odo" id="odo" aria-label="444 followers"></span>
     </div>
     <div class="cta">
@@ -414,15 +434,16 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
   <div class="wrap">
     <p class="kick">Contact</p>
     <h2 class="disp split">Say hi to <span class="ser">Sara.</span></h2>
+    <p class="h-dj" style="color:var(--mint)">سلم على سارة</p>
     <div class="c-grid">
       <a class="c-card" href="https://m.me/61594276726345" target="_blank" rel="noopener">
         <div class="ic" style="background:linear-gradient(135deg,#0099ff,#a033ff 60%,#ff5280)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2v3.5l3.1-1.7c1.1.3 2.4.5 3.7.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></div>
-        <h3>Message Sara</h3><p>Ask a question or say hi. Send Sara a message on Facebook Messenger.</p><span class="num">Open Messenger</span>
+        <h3>Message Sara</h3><p>Ask a question or say hi. Send Sara a message on Facebook Messenger.</p><p class="dj">صيفط ميساج لسارة وسول اللي بغيتي.</p><span class="num">Open Messenger</span>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </a>
       <a class="c-card fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">
         <div class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6L17 8z"/></svg></div>
-        <h3>Facebook</h3><p>New lessons every week. Follow the page and comment on the lessons.</p><span class="num">English Mastery with Sara</span>
+        <h3>Facebook</h3><p>New lessons every week. Follow the page and comment on the lessons.</p><p class="dj">تابع الصفحة باش ما يفوتك حتى درس.</p><span class="num">English Mastery with Sara</span>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </a>
     </div>
@@ -441,8 +462,8 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
   <button class="mclose" id="mclose" aria-label="Close">×</button>
   <div class="mbox">
     <video id="mvid" muted loop playsinline autoplay></video>
-    <div><p class="kick" id="mno"></p><h3 id="mtitle"></h3><p id="msub"></p>
-      <a class="btn btn-p fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">Watch the full lesson on Facebook</a></div>
+    <div><p class="kick" id="mno"></p><h3 id="mtitle"></h3><p class="dj" id="mdj"></p><p id="msub"></p>
+      <a class="btn btn-p fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">Watch the full lesson on Facebook</a><p class="dj" style="margin-top:12px;color:var(--mute)">شوف الدرس كامل على فيسبوك</p></div>
   </div>
 </dialog>
 
@@ -460,39 +481,39 @@ const hasG = typeof gsap !== "undefined";
 const fine = matchMedia("(pointer: fine)").matches;
 
 const LESSONS = [
-  ["fine", "3 ways to say I'm fine", "I'm doing good. I'm chilling."],
-  ["fast", "When English is too fast", "Could you repeat that, please?"],
-  ["cafe", "At the café", "Can I have a coffee, please?"],
-  ["endfinish", "End vs Finish", "I finished my homework."],
-  ["saytell", "Say vs Tell", "Tell me the truth."],
-  ["borrow", "Borrow vs Lend", "Can I borrow your pen?"],
-  ["restaurant", "At the restaurant", "Can I see the menu, please?"],
-  ["directions", "Asking for directions", "Is it far from here?"],
-  ["no", "Polite ways to say no", "I'm just looking, thank you."],
-  ["light", "Turn on, turn off", "Turn on the light."],
-  ["doing", "What are you doing?", "I'm reading. I'm watching."],
+  ["fine", "3 ways to say I'm fine", "I'm doing good. I'm chilling.", "3 طرق باش تقول أنا بخير"],
+  ["fast", "When English is too fast", "Could you repeat that, please?", "ملي كيهضرو معاك بالزربة"],
+  ["cafe", "At the café", "Can I have a coffee, please?", "فالقهوة"],
+  ["endfinish", "End vs Finish", "I finished my homework.", "الفرق بين End و Finish"],
+  ["saytell", "Say vs Tell", "Tell me the truth.", "الفرق بين Say و Tell"],
+  ["borrow", "Borrow vs Lend", "Can I borrow your pen?", "الفرق بين Borrow و Lend"],
+  ["restaurant", "At the restaurant", "Can I see the menu, please?", "فالمطعم"],
+  ["directions", "Asking for directions", "Is it far from here?", "كيفاش تسول على الطريق"],
+  ["no", "Polite ways to say no", "I'm just looking, thank you.", "كيفاش تقول لا بأدب"],
+  ["light", "Turn on, turn off", "Turn on the light.", "شعل وطفي الضو"],
+  ["doing", "What are you doing?", "I'm reading. I'm watching.", "شنو كدير دابا؟"],
 ];
 const PHOTOS = [
-  ["sara-fine-45", "I'm doing good!", 0, 2, -5],
-  ["place-4079", "Big Ben, London", 20, 7, 4, 1],
-  ["sara-fast-45", "Repeat that?", 40, 0, 3],
-  ["place-26823", "Chefchaouen blue", 60, 6, -4, 1],
-  ["sara-cafe-70", "A coffee, please", 80, 2, 5],
-  ["sara-saytell-20", "Tell me the truth", 2, 50, 4],
-  ["place-4150", "The London Eye", 20, 57, -6, 1],
-  ["sara-no-45", "No, thank you", 40, 49, -3],
-  ["place-4263", "Red bus, rainy day", 59, 58, 5, 1],
-  ["place-41859", "Latte o'clock", 79, 55, -4, 1],
+  ["sara-fine-45", "I'm doing good!", 0, 2, -5, 0, "أنا بخير"],
+  ["place-4079", "Big Ben, London", 20, 7, 4, 1, "بيغ بين، لندن"],
+  ["sara-fast-45", "Repeat that?", 40, 0, 3, 0, "عاود عافاك؟"],
+  ["place-26823", "Chefchaouen blue", 60, 6, -4, 1, "شفشاون الزرقا"],
+  ["sara-cafe-70", "A coffee, please", 80, 2, 5, 0, "قهوة عافاك"],
+  ["sara-saytell-20", "Tell me the truth", 2, 50, 4, 0, "قول ليا الصراحة"],
+  ["place-4150", "The London Eye", 20, 57, -6, 1, "عين لندن"],
+  ["sara-no-45", "No, thank you", 40, 49, -3, 0, "لا، شكرا"],
+  ["place-4263", "Red bus, rainy day", 59, 58, 5, 1, "طوبيس حمر ونهار ديال الشتا"],
+  ["place-41859", "Latte o'clock", 79, 55, -4, 1, "وقت القهوة"],
 ];
 const QUIZ = [
-  ["I ___ my homework.", "finished", "ended", "Finish is for a task you complete."],
-  ["The movie ___ at 9 p.m.", "ended", "finished", "End is for something that stops: a movie, a meeting."],
-  ["Can I ___ your pen?", "borrow", "lend", "Borrow means you take it for a while."],
-  ["I will ___ you my pen.", "lend", "borrow", "Lend means you give it for a while."],
-  ["___ me the truth.", "Tell", "Say", "Tell is followed by a person: tell me, tell her."],
-  ["She ___, \"You're pretty.\"", "said", "told", "Say is used for the exact words someone speaks."],
-  ["___ the light, please.", "Turn on", "Open", "In English we turn on a light. We don't open it."],
-  ["Could you ___ that, please?", "repeat", "again", "Could you repeat that, please? is the polite way to say What?"],
+  ["I ___ my homework.", "finished", "ended", "Finish is for a task you complete.", "Finish كنستعملوها ملي كتكمل شي خدمة."],
+  ["The movie ___ at 9 p.m.", "ended", "finished", "End is for something that stops: a movie, a meeting.", "End كنستعملوها ملي شي حاجة كتسالا: فيلم، اجتماع."],
+  ["Can I ___ your pen?", "borrow", "lend", "Borrow means you take it for a while.", "Borrow يعني كتاخد شي حاجة لشوية ديال الوقت."],
+  ["I will ___ you my pen.", "lend", "borrow", "Lend means you give it for a while.", "Lend يعني كتعطي شي حاجة لشوية ديال الوقت."],
+  ["___ me the truth.", "Tell", "Say", "Tell is followed by a person: tell me, tell her.", "Tell كيجي موراها شخص: tell me, tell her."],
+  ["She ___, \"You're pretty.\"", "said", "told", "Say is used for the exact words someone speaks.", "Say كنستعملوها ملي كنعاودو الكلام كيف تقال."],
+  ["___ the light, please.", "Turn on", "Open", "In English we turn on a light. We don't open it.", "بالإنجليزية كنقولو turn on the light، ماشي open."],
+  ["Could you ___ that, please?", "repeat", "again", "Could you repeat that, please? is the polite way to say What?", "هادي هي الطريقة المؤدبة باش تقول What?"],
 ];
 const PHRASES = ["Could you repeat that, please?", "I'm just looking, thank you", "Can I borrow your pen?", "Turn on the light", "Tell me the truth", "Is it far from here?", "What do you recommend?", "I'm doing good"];
 
@@ -507,15 +528,15 @@ try {
 /* marquees */
 const row = (list, alt) => list.map((p, i) => `<span class="${(i + alt) % 2 ? "o" : ""}">${p}</span>`).join("");
 $("#mq1").innerHTML = row(PHRASES, 0).repeat(2);
-$("#mq2").innerHTML = row(["Salam", "Learn English", "Speak with confidence", "Darija + English", "Free every week", "Salam", "Learn English", "Speak with confidence"], 1).repeat(2);
+$("#mq2").innerHTML = row(["Salam · سلام", "Learn English", "تعلم الإنجليزية", "Speak with confidence", "هضر بلا خوف", "Darija + English", "Free every week", "كل سيمانة درس جديد"], 1).repeat(2);
 
 /* polaroids */
-$("#board").innerHTML = PHOTOS.map(([f, cap, l, t, r, land]) =>
-  `<figure class="pol${land ? " land" : ""}" style="left:${l}%;top:${t}%;--r:${r}deg;transform:rotate(${r}deg)"><span class="tape"></span><img src="media/photos/${f}.jpg" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("");
+$("#board").innerHTML = PHOTOS.map(([f, cap, l, t, r, land, dj]) =>
+  `<figure class="pol${land ? " land" : ""}" style="left:${l}%;top:${t}%;--r:${r}deg;transform:rotate(${r}deg)"><span class="tape"></span><img src="media/photos/${f}.jpg" alt="${cap}" loading="lazy" /><figcaption>${cap}<span class="dj">${dj}</span></figcaption></figure>`).join("");
 
 /* lessons */
-$("#track").innerHTML = LESSONS.map(([id, t, s], i) =>
-  `<button class="card" data-i="${i}" data-cur="Play"><img src="media/lessons/${id}.jpg" alt="" loading="lazy" /><video muted loop playsinline preload="none" data-src="media/lessons/${id}.mp4"></video><span class="pl"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="meta"><span class="no">No. ${String(i + 1).padStart(2, "0")}</span><h3>${t}</h3><p>${s}</p></span></button>`).join("");
+$("#track").innerHTML = LESSONS.map(([id, t, s, dj], i) =>
+  `<button class="card" data-i="${i}" data-cur="Play"><img src="media/lessons/${id}.jpg" alt="" loading="lazy" /><video muted loop playsinline preload="none" data-src="media/lessons/${id}.mp4"></video><span class="pl"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="meta"><span class="no">No. ${String(i + 1).padStart(2, "0")}</span><h3>${t}</h3><span class="dj">${dj}</span><p>${s}</p></span></button>`).join("");
 const load = v => { if (v && !v.src && v.dataset.src) v.src = v.dataset.src; return v; };
 const play = v => { load(v); const p = v.play(); if (p) p.catch(() => {}); };
 $$(".card").forEach(c => {
@@ -536,9 +557,9 @@ track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.prevent
 /* modal */
 const modal = $("#modal"), mvid = $("#mvid");
 function openLesson(i) {
-  const [id, t, s] = LESSONS[i];
+  const [id, t, s, dj] = LESSONS[i];
   $("#mno").textContent = "Lesson " + String(i + 1).padStart(2, "0");
-  $("#mtitle").textContent = t; $("#msub").textContent = "“" + s + "”";
+  $("#mtitle").textContent = t; $("#mdj").textContent = dj; $("#msub").textContent = "“" + s + "”";
   mvid.poster = `media/lessons/${id}.jpg`; mvid.src = `media/lessons/${id}.mp4`;
   if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
   const p = mvid.play(); if (p) p.catch(() => {});
@@ -592,7 +613,7 @@ new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(pv) : pv.
 new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(hv) : hv.pause())).observe(hv);
 
 /* credits */
-const CRED = [["STARRING", "Sara"], ["LESSONS", "End vs Finish · Say vs Tell"], ["", "Borrow vs Lend · Turn on the light"], ["", "At the café · At the restaurant"], ["LANGUAGES", "English & Darija"], ["FILMED IN", "Morocco"], ["FOLLOWERS", SITE.followers + " and counting"], ["STOCK FOOTAGE", "Mixkit"], ["THANK YOU", "for learning with Sara"]];
+const CRED = [["STARRING", "Sara"], ["LESSONS", "End vs Finish · Say vs Tell"], ["", "Borrow vs Lend · Turn on the light"], ["", "At the café · At the restaurant"], ["LANGUAGES", "English & Darija"], ["FILMED IN", "Morocco"], ["FOLLOWERS", SITE.followers + " and counting"], ["STOCK FOOTAGE", "Mixkit"], ["THANK YOU", "for learning with Sara"], ["", "شكرا حيت كتعلم مع سارة"]];
 const dl = "<dl>" + CRED.map(([a, b]) => `<div>${a ? `<dt>${a}</dt>` : ""}<dd>${b}</dd></div>`).join("") + "</dl>";
 $("#roll").innerHTML = dl + dl;
 
@@ -605,7 +626,7 @@ function showQ() {
   answered = false; $("#qnext").hidden = true; $("#why").textContent = "";
   if (qi >= QUIZ.length) {
     $("#qsent").textContent = score === 8 ? "Perfect score!" : score >= 5 ? "Nice work!" : "Keep practising!";
-    $("#opts").innerHTML = ""; $("#why").innerHTML = `You got <b>${score} of 8</b>. ${score === 8 ? "Sara would be proud." : "Watch the lessons and try again."}`;
+    $("#opts").innerHTML = ""; $("#why").innerHTML = `You got <b>${score} of 8</b>. ${score === 8 ? "Sara would be proud." : "Watch the lessons and try again."}<span class="dj">${score === 8 ? "ممتاز! سارة غادي تكون فرحانة بيك." : "شوف الدروس وعاود جرب."}</span>`;
     const b = $("#qnext"); b.hidden = false; b.textContent = "Play again"; drawDots(); if (score >= 6) confetti(); return;
   }
   const [s, a, b] = QUIZ[qi], opts = qi % 2 ? [b, a] : [a, b];
@@ -617,13 +638,13 @@ function showQ() {
 }
 function answer(btn) {
   if (answered) return; answered = true;
-  const [, a, , why] = QUIZ[qi], ok = btn.textContent === a;
+  const [, a, , why, wdj] = QUIZ[qi], ok = btn.textContent === a;
   res[qi] = ok; if (ok) score++;
   $("#score").textContent = score;
   $$(".opt").forEach(o => { if (o.textContent === a) o.classList.add("right"); });
   if (!ok) btn.classList.add("wrong");
   $(".blank").textContent = a;
-  $("#why").innerHTML = `<b>${ok ? "Correct." : "Not quite."}</b> ${why}`;
+  $("#why").innerHTML = `<b>${ok ? "Correct." : "Not quite."}</b> ${why}<span class="dj">${ok ? "صحيح! " : "ماشي هي هادي. "}${wdj}</span>`;
   const n = $("#qnext"); n.hidden = false; n.textContent = qi === QUIZ.length - 1 ? "See my score" : "Next question";
   if (ok) confetti(btn);
   drawDots();
