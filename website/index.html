@@ -1,9 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>English Mastery with Sara</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
 <meta name="description" content="Learn real English the easy way — short lessons from Sara in Darija and English." />
 <style>
   /* ---------- Settings: change these ---------- */
@@ -43,7 +39,7 @@
     transform: translate(-50%, -50%); transition: opacity .3s; }
 
   /* Nav */
-  nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(1100px, calc(100% - 32px));
+  nav { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 50; width: min(1100px, calc(100% - 32px));
     display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 999px;
     background: rgba(14, 19, 34, 0.7); border: 1px solid var(--line); backdrop-filter: blur(14px); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; white-space: nowrap; }
@@ -80,7 +76,7 @@
   .tag .live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; }
   .tag .live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #2ecc71; animation: ring 1.8s ease-out infinite; }
   @keyframes tagIn { from { opacity: 0; transform: translateY(-14px); filter: blur(6px); } }
-  [data-theme="light"] .tag { background: rgba(0, 0, 0, .04); border-color: rgba(232, 89, 12, .4); }
+  [data-sara-theme="light"] .tag { background: rgba(0, 0, 0, .04); border-color: rgba(232, 89, 12, .4); }
   h1 { margin-top: 22px; font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; font-weight: 900; letter-spacing: -2px; }
   .versus { margin-top: 18px; height: clamp(64px, 8vw, 96px); font-size: clamp(44px, 6vw, 76px); font-weight: 900; display: flex; gap: 18px; align-items: center; perspective: 600px; }
   .versus span { display: inline-block; }
@@ -214,7 +210,7 @@
   #intro .line { height: 4px; width: 0; margin: 18px auto 0; border-radius: 4px; background: var(--grad); animation: grow .8s cubic-bezier(.6, 0, .2, 1) forwards 1s; }
   @keyframes letter { to { opacity: 1; transform: none; } }
   @keyframes grow { to { width: 100%; } }
-  body.loading { overflow: hidden; }
+  html.loading body { overflow: hidden; }
 
   .hw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
   .hw > span { display: inline-block; transform: translateY(105%); filter: blur(6px); transition: transform .8s cubic-bezier(.2, 1, .3, 1), filter .8s; }
@@ -299,38 +295,38 @@
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
   /* Light */
-  [data-theme="light"] { --bg: #fbf7f1; --bg2: #ffffff; --card: rgba(11, 11, 11, .04); --line: rgba(11, 11, 11, .1); --ink: #0b0b0b; --muted: #5b6170;
+  [data-sara-theme="light"] { --bg: #fbf7f1; --bg2: #ffffff; --card: rgba(11, 11, 11, .04); --line: rgba(11, 11, 11, .1); --ink: #0b0b0b; --muted: #5b6170;
     --grad: linear-gradient(100deg, #ff9f43 0%, #ff3d7f 45%, #7b2ff7 100%); }
-  [data-theme="light"] body { background: var(--bg); color: var(--ink); }
-  [data-theme="light"] nav { background: rgba(255, 255, 255, .8); }
-  [data-theme="light"] .navlinks a:hover, [data-theme="light"] .navlinks a.active { color: var(--ink); background: rgba(0, 0, 0, .05); }
-  [data-theme="light"] .lead-ar, [data-theme="light"] .fcard .meta, [data-theme="light"] footer b, [data-theme="light"] .btn-ghost, [data-theme="light"] #themeBtn { color: var(--ink); }
-  [data-theme="light"] .btn-ghost { background: rgba(0, 0, 0, .05); }
-  [data-theme="light"] .chip { background: rgba(255, 255, 255, .92); color: var(--ink); }
-  [data-theme="light"] .floaty { color: rgba(0, 0, 0, .05); }
-  [data-theme="light"] .blob { opacity: .28; }
-  [data-theme="light"] .marquee { background: rgba(0, 0, 0, .03); }
-  [data-theme="light"] .track span:nth-child(odd) { color: #e8590c; }
-  [data-theme="light"] .fcard { background: #ffffff; box-shadow: 0 30px 80px rgba(0, 0, 0, .12); }
-  [data-theme="light"] .fcard .pic img { border-color: #fff; }
-  [data-theme="light"] #followBtn.done { background: #e4e6eb; color: #0b0b0b; }
-  [data-theme="light"] .scroll-cue { border-color: rgba(0, 0, 0, .3); }
-  [data-theme="light"] #intro { background: var(--bg); }
-  [data-theme="light"] .eyebrow, [data-theme="light"] .feat .ar { color: #d9480f; }
-  [data-theme="light"] #glow { background: radial-gradient(circle, rgba(255, 61, 127, .10), transparent 70%); }
+  [data-sara-theme="light"] body { background: var(--bg); color: var(--ink); }
+  [data-sara-theme="light"] nav { background: rgba(255, 255, 255, .8); }
+  [data-sara-theme="light"] .navlinks a:hover, [data-sara-theme="light"] .navlinks a.active { color: var(--ink); background: rgba(0, 0, 0, .05); }
+  [data-sara-theme="light"] .lead-ar, [data-sara-theme="light"] .fcard .meta, [data-sara-theme="light"] footer b, [data-sara-theme="light"] .btn-ghost, [data-sara-theme="light"] #themeBtn { color: var(--ink); }
+  [data-sara-theme="light"] .btn-ghost { background: rgba(0, 0, 0, .05); }
+  [data-sara-theme="light"] .chip { background: rgba(255, 255, 255, .92); color: var(--ink); }
+  [data-sara-theme="light"] .floaty { color: rgba(0, 0, 0, .05); }
+  [data-sara-theme="light"] .blob { opacity: .28; }
+  [data-sara-theme="light"] .marquee { background: rgba(0, 0, 0, .03); }
+  [data-sara-theme="light"] .track span:nth-child(odd) { color: #e8590c; }
+  [data-sara-theme="light"] .fcard { background: #ffffff; box-shadow: 0 30px 80px rgba(0, 0, 0, .12); }
+  [data-sara-theme="light"] .fcard .pic img { border-color: #fff; }
+  [data-sara-theme="light"] #followBtn.done { background: #e4e6eb; color: #0b0b0b; }
+  [data-sara-theme="light"] .scroll-cue { border-color: rgba(0, 0, 0, .3); }
+  [data-sara-theme="light"] #intro { background: var(--bg); }
+  [data-sara-theme="light"] .eyebrow, [data-sara-theme="light"] .feat .ar { color: #d9480f; }
+  [data-sara-theme="light"] #glow { background: radial-gradient(circle, rgba(255, 61, 127, .10), transparent 70%); }
 
   /* Morocco */
-  [data-theme="morocco"] { --bg: #120306; --bg2: #200609; --gold: #f2c14e; --pink: #c1272d;
+  [data-sara-theme="morocco"] { --bg: #120306; --bg2: #200609; --gold: #f2c14e; --pink: #c1272d;
     --grad: linear-gradient(100deg, #fff1c9 0%, #f2c14e 30%, #2fbf71 65%, #c1272d 100%); }
-  [data-theme="morocco"] body { background: var(--bg); }
-  [data-theme="morocco"] .b1 { background: #c1272d; }
-  [data-theme="morocco"] .b2 { background: #0a7d3b; }
-  [data-theme="morocco"] .b3 { background: #f2c14e; }
-  [data-theme="morocco"] .btn-hot { background: linear-gradient(100deg, #c1272d, #e0a800); box-shadow: 0 14px 40px rgba(193, 39, 45, .4); }
-  [data-theme="morocco"] nav { background: rgba(32, 6, 9, .75); }
-  [data-theme="morocco"] .back { background-image: linear-gradient(135deg, #c1272d, #0a7d3b, #f2c14e, #c1272d); }
-  [data-theme="morocco"] .marquee.two { background: rgba(10, 125, 59, .1); }
-  [data-theme="morocco"] .track i { color: #2fbf71; }
+  [data-sara-theme="morocco"] body { background: var(--bg); }
+  [data-sara-theme="morocco"] .b1 { background: #c1272d; }
+  [data-sara-theme="morocco"] .b2 { background: #0a7d3b; }
+  [data-sara-theme="morocco"] .b3 { background: #f2c14e; }
+  [data-sara-theme="morocco"] .btn-hot { background: linear-gradient(100deg, #c1272d, #e0a800); box-shadow: 0 14px 40px rgba(193, 39, 45, .4); }
+  [data-sara-theme="morocco"] nav { background: rgba(32, 6, 9, .75); }
+  [data-sara-theme="morocco"] .back { background-image: linear-gradient(135deg, #c1272d, #0a7d3b, #f2c14e, #c1272d); }
+  [data-sara-theme="morocco"] .marquee.two { background: rgba(10, 125, 59, .1); }
+  [data-sara-theme="morocco"] .track i { color: #2fbf71; }
 
   @media (max-width: 860px) {
     .hero, .follow { grid-template-columns: 1fr; text-align: center; }
@@ -355,8 +351,7 @@
     .reveal { opacity: 1; transform: none; }
   }
 </style>
-</head>
-<body class="loading">
+<script>document.documentElement.classList.add("js", "loading");</script>
 <div id="intro"><div><div class="name" id="introName">English Mastery with Sara</div><div class="line"></div></div></div>
 <div id="progress"></div>
 <div id="streak"></div>
@@ -632,7 +627,6 @@
       }
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2200);
-      setTimeout(() => window.open(SITE.facebook, "_blank", "noopener"), 900);
     }
   });
 
@@ -663,7 +657,7 @@
   iname.innerHTML = [...iname.textContent].map((c, i) => `<span style="animation-delay:${i * 0.035}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
   setTimeout(() => {
     document.getElementById("intro").classList.add("up");
-    document.body.classList.remove("loading");
+    document.documentElement.classList.remove("loading");
     document.querySelector(".split-hero").classList.add("hero-ready");
     document.querySelectorAll(".split-hero .hw > span").forEach((s, i) => (s.style.transitionDelay = 0.15 + i * 0.12 + "s"));
   }, reduce ? 0 : 1900);
@@ -749,7 +743,7 @@
   let ti = 0;
   try { ti = Math.max(0, THEMES.findIndex((t) => t[0] === localStorage.getItem("sara-theme"))); } catch (e) {}
   function applyTheme(i) {
-    document.documentElement.setAttribute("data-theme", THEMES[i][0]);
+    document.documentElement.setAttribute("data-sara-theme", THEMES[i][0]);
     tbtn.textContent = THEMES[i][1];
     try { localStorage.setItem("sara-theme", THEMES[i][0]); } catch (e) {}
   }
@@ -776,5 +770,3 @@
   if (matchMedia("(hover: hover)").matches) addEventListener("mousemove", (e) => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
   else glow.style.display = "none";
 </script>
-</body>
-</html>
