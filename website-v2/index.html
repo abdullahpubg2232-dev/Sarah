@@ -207,7 +207,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* contact */
 .contact{padding-block:clamp(70px,9vw,120px)}
-.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px;max-width:620px}
 .c-card{position:relative;padding:28px;border-radius:24px;background:#16141c;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;display:block}
 .c-card:hover{transform:translateY(-6px);background:#1d1a26}
 .c-card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:26px}
@@ -415,19 +415,9 @@ dialog::backdrop{background:rgba(5,4,8,.86);-webkit-backdrop-filter:blur(8px);ba
     <p class="kick">Contact</p>
     <h2 class="disp split">Say hi to <span class="ser">Sara.</span></h2>
     <div class="c-grid">
-      <a class="c-card" href="https://wa.me/212774349622" target="_blank" rel="noopener">
-        <div class="ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.8 11.8 0 0 1-4.7-4.2c-.4-.5-1.1-1.6-1.1-2.9s.7-2 .9-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 8 8 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.6 2.6 0 0 1-.2 1.2z"/></svg></div>
-        <h3>WhatsApp</h3><p>Send a message or a voice note.</p><span class="num">+212 774 349 622</span>
-        <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
-      <a class="c-card" href="tel:+212774349622">
-        <div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.3 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg></div>
-        <h3>Call</h3><p>Call Sara directly.</p><span class="num">+212 774 349 622</span>
-        <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
       <a class="c-card fb" href="https://www.facebook.com/profile.php?id=61594276726345" target="_blank" rel="noopener">
         <div class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6L17 8z"/></svg></div>
-        <h3>Facebook</h3><p>New lessons every week. Follow and comment.</p><span class="num">English Mastery with Sara</span>
+        <h3>Facebook</h3><p>New lessons every week. Follow, comment, or send Sara a message on Facebook.</p><span class="num">English Mastery with Sara</span>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </a>
     </div>
