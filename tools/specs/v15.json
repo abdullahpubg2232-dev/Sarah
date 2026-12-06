@@ -1,0 +1,324 @@
+{
+ "project": "/home/user/Sarah/hf-lookseewatch-video",
+ "footage_duration": 56.45,
+ "watermark": "English Mastery with Sara",
+ "followers": 444,
+ "hook": {
+  "a": "LOOK",
+  "b": "SEE",
+  "c": "WATCH",
+  "question": "Which one do you use?",
+  "end": 4.95
+ },
+ "groups": [
+  {
+   "id": "w1",
+   "kind": "sent",
+   "key": [
+    "Look"
+   ],
+   "words": [
+    [
+     "Look",
+     5.2
+    ]
+   ],
+   "end": 5.85
+  },
+  {
+   "id": "w2",
+   "kind": "sent",
+   "key": [
+    "See"
+   ],
+   "words": [
+    [
+     "See",
+     6.3
+    ]
+   ],
+   "end": 6.95
+  },
+  {
+   "id": "w3",
+   "kind": "sent",
+   "key": [
+    "Watch"
+   ],
+   "words": [
+    [
+     "Watch",
+     7.2
+    ]
+   ],
+   "end": 7.85
+  },
+  {
+   "id": "s1",
+   "kind": "sent",
+   "key": [
+    "see"
+   ],
+   "words": [
+    [
+     "I",
+     13.95
+    ],
+    [
+     "can",
+     14.21
+    ],
+    [
+     "see",
+     14.47
+    ],
+    [
+     "a",
+     14.79
+    ],
+    [
+     "bird.",
+     14.99
+    ]
+   ],
+   "end": 15.9
+  },
+  {
+   "id": "l0",
+   "kind": "sent",
+   "key": [
+    "Look"
+   ],
+   "words": [
+    [
+     "Look",
+     17.25
+    ]
+   ],
+   "end": 17.85
+  },
+  {
+   "id": "l1",
+   "kind": "sent",
+   "key": [
+    "Look"
+   ],
+   "words": [
+    [
+     "Look",
+     23.3
+    ],
+    [
+     "at",
+     23.74
+    ],
+    [
+     "me.",
+     24.12
+    ]
+   ],
+   "end": 24.6
+  },
+  {
+   "id": "l2",
+   "kind": "sent",
+   "key": [
+    "Look"
+   ],
+   "words": [
+    [
+     "Look",
+     24.72
+    ],
+    [
+     "at",
+     24.92
+    ],
+    [
+     "the",
+     25.14
+    ],
+    [
+     "window.",
+     25.3
+    ]
+   ],
+   "end": 26.1
+  },
+  {
+   "id": "v0",
+   "kind": "sent",
+   "key": [
+    "Watch"
+   ],
+   "words": [
+    [
+     "Watch",
+     27.9
+    ]
+   ],
+   "end": 28.6
+  },
+  {
+   "id": "v1",
+   "kind": "sent",
+   "key": [
+    "watch"
+   ],
+   "words": [
+    [
+     "I",
+     32.0
+    ],
+    [
+     "watch",
+     32.15
+    ],
+    [
+     "TV.",
+     32.46
+    ]
+   ],
+   "end": 33.35
+  },
+  {
+   "id": "v2",
+   "kind": "sent",
+   "key": [
+    "watch"
+   ],
+   "words": [
+    [
+     "I",
+     33.65
+    ],
+    [
+     "watch",
+     33.84
+    ],
+    [
+     "football.",
+     34.18
+    ]
+   ],
+   "end": 35.0
+  },
+  {
+   "id": "q1",
+   "kind": "sent",
+   "label": "QUIZ \u00b7 fill the gap",
+   "key": [
+    "___"
+   ],
+   "words": [
+    [
+     "I",
+     43.0
+    ],
+    [
+     "___",
+     43.55
+    ],
+    [
+     "TV",
+     44.15
+    ],
+    [
+     "every",
+     45.3
+    ],
+    [
+     "evening?",
+     45.74
+    ]
+   ],
+   "end": 51.3
+  },
+  {
+   "id": "a1",
+   "kind": "sent",
+   "key": [
+    "watch"
+   ],
+   "words": [
+    [
+     "I",
+     51.45
+    ],
+    [
+     "watch",
+     51.55
+    ],
+    [
+     "TV",
+     51.8
+    ],
+    [
+     "every",
+     51.95
+    ],
+    [
+     "evening.",
+     52.1
+    ]
+   ],
+   "end": 53.0
+  }
+ ],
+ "replay": [
+  [
+   13.85,
+   15.5
+  ],
+  [
+   23.2,
+   24.65
+  ],
+  [
+   24.66,
+   25.95
+  ],
+  [
+   31.9,
+   33.4
+  ],
+  [
+   33.55,
+   35.0
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 9.2,
+   "end": 15.95,
+   "label": "SEE",
+   "meaning": "with your eyes, no effort",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 17.1,
+   "end": 26.15,
+   "label": "LOOK",
+   "meaning": "you focus on it",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 27.7,
+   "end": 35.1,
+   "label": "WATCH",
+   "meaning": "it moves or changes",
+   "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 42.8,
+   "end": 53.05,
+   "label": "QUIZ",
+   "meaning": "which word fits?",
+   "color": "#ff3d7f"
+  }
+ ]
+}
