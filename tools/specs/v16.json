@@ -103,7 +103,7 @@
    "start": 28.0,
    "end": 35.0,
    "label": "REMEMBER",
-   "meaning": "you can be with people and feel lonely",
+   "meaning": "with people, still lonely",
    "color": "#ffb52e"
   },
   {
@@ -111,7 +111,7 @@
    "start": 37.4,
    "end": 43.0,
    "label": "QUIZ",
-   "meaning": "say it in English in the comments",
+   "meaning": "answer in the comments",
    "color": "#ff3d7f"
   }
  ],

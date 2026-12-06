@@ -195,7 +195,7 @@
    "start": 12.6,
    "end": 26.0,
    "label": "MISS",
-   "meaning": "you feel sad they're not here \u00b7 you don't catch it",
+   "meaning": "feel it's gone \u00b7 don't catch it",
    "color": "#4da3ff"
   },
   {
@@ -219,7 +219,7 @@
    "start": 50.7,
    "end": 58.2,
    "label": "QUIZ",
-   "meaning": "write it in English in the comments",
+   "meaning": "write it in English below",
    "color": "#ff3d7f"
   }
  ],

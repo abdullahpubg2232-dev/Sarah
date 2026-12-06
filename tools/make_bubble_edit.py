@@ -224,11 +224,14 @@ if hook:
     hs, he = hook.get("start", 0.12), hook["end"]
     a_word, b_word = hook["a"], hook["b"]
     c_word = hook.get("c")
+    n_chars = len(a_word) + len(b_word)
+    hk_fs = min(260, int(260 * 8 / n_chars)) if n_chars > 8 else 260
+    hk_st = f' style="font-size: {hk_fs}px"' if hk_fs != 260 else ""
     c_html = (f'\n      <div id="hk-l2" data-layout-allow-overlap><span id="hk-vs2">vs</span><span id="hk-c" class="hk-w">{c_word}</span></div>' if c_word else "")
     q_style = ' style="top: 2330px"' if c_word else ""
     html.append(f'''    <div id="hook" class="clip" data-start="{hs}" data-duration="{round(he - hs, 3)}" data-track-index="4">
       <div id="hk-kick"><span id="hk-kick-in">ENGLISH LESSON</span></div>
-      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w">{a_word}</span><span id="hk-vs">vs</span><span id="hk-b" class="hk-w">{b_word}</span></div>{c_html}
+      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w"{hk_st}>{a_word}</span><span id="hk-vs">vs</span><span id="hk-b" class="hk-w"{hk_st}>{b_word}</span></div>{c_html}
       <div id="hk-q"{q_style}>{hook["question"]}</div>
     </div>''')
     js += [
