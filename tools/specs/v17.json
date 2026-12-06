@@ -1,0 +1,228 @@
+{
+ "project": "/home/user/Sarah/hf-misslose-video",
+ "footage_duration": 60.65,
+ "hook": {
+  "a": "MISS",
+  "b": "LOSE",
+  "question": "Which one do you use?",
+  "end": 5.0
+ },
+ "groups": [
+  {
+   "id": "m1",
+   "kind": "sent",
+   "key": [
+    "missed"
+   ],
+   "words": [
+    [
+     "I",
+     18.4
+    ],
+    [
+     "missed",
+     18.56
+    ],
+    [
+     "the",
+     19.0
+    ],
+    [
+     "bus.",
+     19.32
+    ]
+   ],
+   "end": 19.95
+  },
+  {
+   "id": "m2",
+   "kind": "sent",
+   "key": [
+    "miss"
+   ],
+   "words": [
+    [
+     "I",
+     21.9
+    ],
+    [
+     "miss",
+     21.96
+    ],
+    [
+     "you.",
+     22.2
+    ]
+   ],
+   "end": 22.85
+  },
+  {
+   "id": "m3",
+   "kind": "sent",
+   "key": [
+    "miss"
+   ],
+   "words": [
+    [
+     "I",
+     24.5
+    ],
+    [
+     "miss",
+     24.76
+    ],
+    [
+     "you.",
+     25.2
+    ]
+   ],
+   "end": 25.95
+  },
+  {
+   "id": "l0",
+   "kind": "sent",
+   "key": [
+    "lose"
+   ],
+   "words": [
+    [
+     "lose",
+     26.48
+    ]
+   ],
+   "end": 27.1
+  },
+  {
+   "id": "l1",
+   "kind": "sent",
+   "key": [
+    "lost"
+   ],
+   "words": [
+    [
+     "I",
+     33.28
+    ],
+    [
+     "lost",
+     33.46
+    ],
+    [
+     "my",
+     33.76
+    ],
+    [
+     "keys.",
+     34.02
+    ]
+   ],
+   "end": 34.65
+  },
+  {
+   "id": "l2",
+   "kind": "sent",
+   "key": [
+    "lose"
+   ],
+   "words": [
+    [
+     "I",
+     36.35
+    ],
+    [
+     "don't",
+     36.46
+    ],
+    [
+     "want",
+     36.8
+    ],
+    [
+     "to",
+     36.98
+    ],
+    [
+     "lose",
+     37.22
+    ],
+    [
+     "my",
+     37.46
+    ],
+    [
+     "phone.",
+     37.72
+    ]
+   ],
+   "end": 38.45
+  },
+  {
+   "id": "l3",
+   "kind": "sent",
+   "key": [
+    "lose"
+   ],
+   "words": [
+    [
+     "lose",
+     45.1
+    ]
+   ],
+   "end": 45.75
+  }
+ ],
+ "replay": [
+  [
+   18.3,
+   19.95
+  ],
+  [
+   21.85,
+   22.85
+  ],
+  [
+   33.2,
+   34.65
+  ],
+  [
+   36.25,
+   38.45
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 12.6,
+   "end": 26.0,
+   "label": "MISS",
+   "meaning": "you feel sad they're not here \u00b7 you don't catch it",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 26.3,
+   "end": 38.5,
+   "label": "LOSE",
+   "meaning": "you can't find it anymore",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 42.6,
+   "end": 50.4,
+   "label": "REMEMBER",
+   "meaning": "miss a person \u00b7 lose a thing",
+   "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 50.7,
+   "end": 58.2,
+   "label": "QUIZ",
+   "meaning": "write it in English in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}

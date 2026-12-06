@@ -1,0 +1,120 @@
+{
+ "project": "/home/user/Sarah/hf-alonelonely-video",
+ "footage_duration": 48.3,
+ "hook": {
+  "a": "ALONE",
+  "b": "LONELY",
+  "question": "Do you know the difference?",
+  "end": 5.6
+ },
+ "groups": [
+  {
+   "id": "a1",
+   "kind": "sent",
+   "key": [
+    "alone"
+   ],
+   "words": [
+    [
+     "live",
+     11.22
+    ],
+    [
+     "alone.",
+     11.4
+    ]
+   ],
+   "end": 12.0
+  },
+  {
+   "id": "a2",
+   "kind": "sent",
+   "key": [
+    "alone"
+   ],
+   "words": [
+    [
+     "I",
+     13.85
+    ],
+    [
+     "like",
+     14.0
+    ],
+    [
+     "being",
+     14.3
+    ],
+    [
+     "alone.",
+     14.7
+    ]
+   ],
+   "end": 15.6
+  },
+  {
+   "id": "n1",
+   "kind": "sent",
+   "key": [
+    "Lonely"
+   ],
+   "words": [
+    [
+     "Lonely",
+     17.75
+    ]
+   ],
+   "end": 18.5
+  }
+ ],
+ "replay": [
+  [
+   11.1,
+   12.0
+  ],
+  [
+   13.75,
+   15.6
+  ],
+  [
+   17.6,
+   18.5
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 6.0,
+   "end": 15.65,
+   "label": "ALONE",
+   "meaning": "no one is with you",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 17.5,
+   "end": 27.6,
+   "label": "LONELY",
+   "meaning": "you feel sad, all alone",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 28.0,
+   "end": 35.0,
+   "label": "REMEMBER",
+   "meaning": "you can be with people and feel lonely",
+   "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 37.4,
+   "end": 43.0,
+   "label": "QUIZ",
+   "meaning": "say it in English in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}

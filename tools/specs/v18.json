@@ -1,0 +1,270 @@
+{
+ "project": "/home/user/Sarah/hf-makedo-video",
+ "footage_duration": 57.2,
+ "hook": {
+  "a": "MAKE",
+  "b": "DO",
+  "question": "Do you know the difference?",
+  "end": 4.6
+ },
+ "groups": [
+  {
+   "id": "k1",
+   "kind": "sent",
+   "key": [
+    "make"
+   ],
+   "words": [
+    [
+     "I",
+     11.95
+    ],
+    [
+     "make",
+     12.14
+    ],
+    [
+     "coffee.",
+     12.44
+    ]
+   ],
+   "end": 13.05
+  },
+  {
+   "id": "k2",
+   "kind": "sent",
+   "key": [
+    "made"
+   ],
+   "words": [
+    [
+     "I",
+     14.4
+    ],
+    [
+     "made",
+     14.66
+    ],
+    [
+     "a",
+     15.4
+    ],
+    [
+     "cake.",
+     15.9
+    ]
+   ],
+   "end": 16.45
+  },
+  {
+   "id": "k3",
+   "kind": "sent",
+   "key": [
+    "made"
+   ],
+   "words": [
+    [
+     "I",
+     18.05
+    ],
+    [
+     "made",
+     18.18
+    ],
+    [
+     "a",
+     18.36
+    ],
+    [
+     "cake.",
+     18.54
+    ]
+   ],
+   "end": 19.2
+  },
+  {
+   "id": "k4",
+   "kind": "sent",
+   "key": [
+    "makes"
+   ],
+   "words": [
+    [
+     "She",
+     20.7
+    ],
+    [
+     "makes",
+     20.98
+    ],
+    [
+     "videos.",
+     21.46
+    ]
+   ],
+   "end": 22.15
+  },
+  {
+   "id": "k5",
+   "kind": "sent",
+   "key": [
+    "makes"
+   ],
+   "words": [
+    [
+     "Sara",
+     22.24
+    ],
+    [
+     "makes",
+     22.5
+    ],
+    [
+     "videos.",
+     22.92
+    ]
+   ],
+   "end": 23.65
+  },
+  {
+   "id": "d1",
+   "kind": "sent",
+   "key": [
+    "do"
+   ],
+   "words": [
+    [
+     "I",
+     32.94
+    ],
+    [
+     "do",
+     33.04
+    ],
+    [
+     "my",
+     33.26
+    ],
+    [
+     "homework.",
+     33.46
+    ]
+   ],
+   "end": 34.15
+  },
+  {
+   "id": "d2",
+   "kind": "sent",
+   "key": [
+    "do"
+   ],
+   "words": [
+    [
+     "I",
+     35.8
+    ],
+    [
+     "do",
+     36.02
+    ],
+    [
+     "the",
+     36.24
+    ],
+    [
+     "cleaning.",
+     36.44
+    ]
+   ],
+   "end": 37.1
+  },
+  {
+   "id": "d3",
+   "kind": "sent",
+   "key": [
+    "do"
+   ],
+   "words": [
+    [
+     "I",
+     38.3
+    ],
+    [
+     "do",
+     38.52
+    ],
+    [
+     "my",
+     38.8
+    ],
+    [
+     "job.",
+     39.06
+    ]
+   ],
+   "end": 39.8
+  }
+ ],
+ "replay": [
+  [
+   11.85,
+   13.05
+  ],
+  [
+   17.95,
+   19.2
+  ],
+  [
+   22.2,
+   23.65
+  ],
+  [
+   32.85,
+   34.15
+  ],
+  [
+   35.7,
+   37.1
+  ],
+  [
+   38.2,
+   39.8
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 4.9,
+   "end": 23.7,
+   "label": "MAKE",
+   "meaning": "you create something new",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 27.0,
+   "end": 39.85,
+   "label": "DO",
+   "meaning": "tasks, work and activities",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 41.5,
+   "end": 46.2,
+   "label": "REMEMBER",
+   "meaning": "make = create \u00b7 do = a task",
+   "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 46.6,
+   "end": 56.4,
+   "label": "CHALLENGE",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}
