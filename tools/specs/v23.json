@@ -1,0 +1,158 @@
+{
+ "project": "/home/user/Sarah/hf-didntmean-video",
+ "footage_duration": 31.3,
+ "hook": {
+  "a": "I DIDN'T MEAN TO",
+  "question": "How do you say it in English?",
+  "end": 6.4
+ },
+ "groups": [
+  {
+   "id": "s1",
+   "kind": "sent",
+   "key": [
+    "mean",
+    "to"
+   ],
+   "words": [
+    [
+     "Sorry,",
+     6.57
+    ],
+    [
+     "I",
+     7.41
+    ],
+    [
+     "didn't",
+     7.57
+    ],
+    [
+     "mean",
+     7.89
+    ],
+    [
+     "to.",
+     8.03
+    ]
+   ],
+   "end": 8.65
+  },
+  {
+   "id": "s2",
+   "kind": "sent",
+   "key": [
+    "mean",
+    "to"
+   ],
+   "words": [
+    [
+     "I",
+     13.5
+    ],
+    [
+     "didn't",
+     13.72
+    ],
+    [
+     "mean",
+     14.06
+    ],
+    [
+     "to",
+     14.38
+    ],
+    [
+     "hurt",
+     14.88
+    ],
+    [
+     "you.",
+     15.14
+    ]
+   ],
+   "end": 15.75
+  },
+  {
+   "id": "s3",
+   "kind": "sent",
+   "key": [
+    "mean",
+    "to"
+   ],
+   "words": [
+    [
+     "Sorry,",
+     19.15
+    ],
+    [
+     "I",
+     19.69
+    ],
+    [
+     "didn't",
+     19.77
+    ],
+    [
+     "mean",
+     20.11
+    ],
+    [
+     "to",
+     20.29
+    ],
+    [
+     "hurt",
+     20.51
+    ],
+    [
+     "you.",
+     20.69
+    ]
+   ],
+   "end": 21.35
+  }
+ ],
+ "replay": [
+  [
+   6.5,
+   8.65
+  ],
+  [
+   13.45,
+   15.75
+  ],
+  [
+   19.1,
+   21.35
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 6.4,
+   "end": 15.8,
+   "label": "I DIDN'T MEAN TO",
+   "meaning": "it was not on purpose",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 18.9,
+   "end": 22.6,
+   "label": "HURT",
+   "meaning": "to cause pain",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 23.1,
+   "end": 31.2,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}
