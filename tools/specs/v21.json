@@ -1,0 +1,187 @@
+{
+ "project": "/home/user/Sarah/hf-afford-video",
+ "footage_duration": 29.6,
+ "hook": {
+  "a": "CAN'T AFFORD",
+  "question": "Too expensive? Say it in English!",
+  "end": 5.4
+ },
+ "groups": [
+  {
+   "id": "c1",
+   "kind": "sent",
+   "key": [
+    "like"
+   ],
+   "words": [
+    [
+     "I",
+     5.6
+    ],
+    [
+     "like",
+     5.96
+    ],
+    [
+     "this",
+     6.38
+    ],
+    [
+     "car.",
+     6.76
+    ]
+   ],
+   "end": 7.4
+  },
+  {
+   "id": "c2",
+   "kind": "sent",
+   "key": [
+    "like"
+   ],
+   "words": [
+    [
+     "I",
+     8.96
+    ],
+    [
+     "like",
+     9.1
+    ],
+    [
+     "this",
+     9.52
+    ],
+    [
+     "car.",
+     9.78
+    ]
+   ],
+   "end": 10.45
+  },
+  {
+   "id": "e1",
+   "kind": "sent",
+   "key": [
+    "expensive"
+   ],
+   "words": [
+    [
+     "But",
+     14.05
+    ],
+    [
+     "it's",
+     14.27
+    ],
+    [
+     "expensive.",
+     14.47
+    ]
+   ],
+   "end": 15.25
+  },
+  {
+   "id": "a1",
+   "kind": "sent",
+   "key": [
+    "afford"
+   ],
+   "words": [
+    [
+     "I",
+     16.64
+    ],
+    [
+     "can't",
+     17.4
+    ],
+    [
+     "afford",
+     17.84
+    ],
+    [
+     "this",
+     18.34
+    ],
+    [
+     "car.",
+     18.84
+    ]
+   ],
+   "end": 19.4
+  },
+  {
+   "id": "a2",
+   "kind": "sent",
+   "key": [
+    "afford"
+   ],
+   "words": [
+    [
+     "I",
+     21.4
+    ],
+    [
+     "can't",
+     21.46
+    ],
+    [
+     "afford",
+     21.86
+    ],
+    [
+     "this",
+     22.08
+    ],
+    [
+     "car.",
+     22.32
+    ]
+   ],
+   "end": 23.4
+  }
+ ],
+ "replay": [
+  [
+   5.5,
+   7.45
+  ],
+  [
+   13.95,
+   15.25
+  ],
+  [
+   16.55,
+   19.4
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 5.5,
+   "end": 15.3,
+   "label": "I LIKE IT\u2026",
+   "meaning": "but it's too expensive",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 15.6,
+   "end": 23.45,
+   "label": "CAN'T AFFORD",
+   "meaning": "not enough money for it",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 24.5,
+   "end": 29.55,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}

@@ -1,0 +1,151 @@
+{
+ "project": "/home/user/Sarah/hf-usedto-video",
+ "footage_duration": 32.1,
+ "hook": {
+  "a": "I USED TO",
+  "b": "I'M USED TO",
+  "question": "Do you know the difference?",
+  "end": 3.3
+ },
+ "groups": [
+  {
+   "id": "p1",
+   "kind": "sent",
+   "key": [
+    "used",
+    "to"
+   ],
+   "words": [
+    [
+     "I",
+     7.95
+    ],
+    [
+     "used",
+     8.35
+    ],
+    [
+     "to",
+     8.81
+    ],
+    [
+     "wake",
+     9.03
+    ],
+    [
+     "up",
+     9.19
+    ],
+    [
+     "late.",
+     9.37
+    ]
+   ],
+   "end": 10.05
+  },
+  {
+   "id": "n1",
+   "kind": "sent",
+   "key": [
+    "I'm",
+    "waking"
+   ],
+   "words": [
+    [
+     "I'm",
+     12.5
+    ],
+    [
+     "used",
+     12.82
+    ],
+    [
+     "to",
+     13.2
+    ],
+    [
+     "waking",
+     13.84
+    ],
+    [
+     "up.",
+     14.12
+    ]
+   ],
+   "end": 14.65
+  },
+  {
+   "id": "n2",
+   "kind": "sent",
+   "key": [
+    "I'm",
+    "waking"
+   ],
+   "words": [
+    [
+     "I'm",
+     18.6
+    ],
+    [
+     "used",
+     18.98
+    ],
+    [
+     "to",
+     19.46
+    ],
+    [
+     "waking",
+     20.02
+    ],
+    [
+     "up",
+     20.26
+    ],
+    [
+     "early.",
+     20.75
+    ]
+   ],
+   "end": 21.35
+  }
+ ],
+ "replay": [
+  [
+   7.85,
+   10.05
+  ],
+  [
+   18.5,
+   21.35
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 3.4,
+   "end": 10.1,
+   "label": "I USED TO",
+   "meaning": "a habit in the past",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 11.4,
+   "end": 24.5,
+   "label": "I'M USED TO",
+   "meaning": "normal for me now",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 25.0,
+   "end": 32.05,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}

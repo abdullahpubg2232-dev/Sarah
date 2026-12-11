@@ -1,0 +1,258 @@
+{
+ "project": "/home/user/Sarah/hf-runout-video",
+ "footage_duration": 34.15,
+ "hook": {
+  "a": "RUN OUT",
+  "question": "Your phone died\u2026 how do you say it?",
+  "end": 3.7
+ },
+ "groups": [
+  {
+   "id": "r1",
+   "kind": "sent",
+   "key": [
+    "ran",
+    "out"
+   ],
+   "words": [
+    [
+     "My",
+     3.8
+    ],
+    [
+     "battery",
+     4.1
+    ],
+    [
+     "ran",
+     4.64
+    ],
+    [
+     "out.",
+     5.22
+    ]
+   ],
+   "end": 5.85
+  },
+  {
+   "id": "r2",
+   "kind": "sent",
+   "key": [
+    "ran",
+    "out"
+   ],
+   "words": [
+    [
+     "My",
+     6.1
+    ],
+    [
+     "battery",
+     6.8
+    ],
+    [
+     "ran",
+     7.34
+    ],
+    [
+     "out.",
+     7.8
+    ]
+   ],
+   "end": 8.4
+  },
+  {
+   "id": "m1",
+   "kind": "sent",
+   "key": [
+    "out",
+    "of"
+   ],
+   "words": [
+    [
+     "I'm",
+     12.29
+    ],
+    [
+     "out",
+     12.51
+    ],
+    [
+     "of",
+     12.83
+    ],
+    [
+     "money.",
+     13.11
+    ]
+   ],
+   "end": 13.75
+  },
+  {
+   "id": "m2",
+   "kind": "sent",
+   "key": [
+    "out",
+    "of"
+   ],
+   "words": [
+    [
+     "I'm",
+     13.95
+    ],
+    [
+     "out",
+     14.27
+    ],
+    [
+     "of",
+     14.61
+    ],
+    [
+     "money.",
+     15.05
+    ]
+   ],
+   "end": 15.75
+  },
+  {
+   "id": "k1",
+   "kind": "sent",
+   "key": [
+    "run",
+    "out"
+   ],
+   "words": [
+    [
+     "I",
+     18.93
+    ],
+    [
+     "have",
+     19.57
+    ],
+    [
+     "run",
+     19.85
+    ],
+    [
+     "out",
+     20.17
+    ],
+    [
+     "of",
+     20.77
+    ],
+    [
+     "milk.",
+     21.15
+    ]
+   ],
+   "end": 21.75
+  },
+  {
+   "id": "k2",
+   "kind": "sent",
+   "key": [
+    "run",
+    "out"
+   ],
+   "words": [
+    [
+     "I",
+     22.05
+    ],
+    [
+     "have",
+     22.39
+    ],
+    [
+     "run",
+     23.15
+    ],
+    [
+     "out",
+     23.65
+    ],
+    [
+     "of",
+     24.37
+    ],
+    [
+     "milk.",
+     24.87
+    ]
+   ],
+   "end": 25.5
+  },
+  {
+   "id": "x1",
+   "kind": "sent",
+   "key": [
+    "Run",
+    "out"
+   ],
+   "words": [
+    [
+     "Run",
+     26.78
+    ],
+    [
+     "out",
+     27.2
+    ]
+   ],
+   "end": 27.8
+  }
+ ],
+ "replay": [
+  [
+   3.7,
+   5.85
+  ],
+  [
+   12.2,
+   13.75
+  ],
+  [
+   18.85,
+   21.75
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 3.6,
+   "end": 8.45,
+   "label": "RAN OUT",
+   "meaning": "my battery is finished",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 9.8,
+   "end": 15.8,
+   "label": "OUT OF",
+   "meaning": "I have no money left",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 15.9,
+   "end": 25.55,
+   "label": "RUN OUT OF",
+   "meaning": "nothing left of it",
+   "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 29.6,
+   "end": 34.1,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 473
+}

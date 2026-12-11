@@ -222,31 +222,34 @@ if sections:
 hook = spec.get("hook")
 if hook:
     hs, he = hook.get("start", 0.12), hook["end"]
-    a_word, b_word = hook["a"], hook["b"]
+    a_word, b_word = hook["a"], hook.get("b")
     c_word = hook.get("c")
-    n_chars = len(a_word) + len(b_word)
+    n_chars = len(a_word) + len(b_word or "")
     hk_fs = min(260, int(260 * 8 / n_chars)) if n_chars > 8 else 260
     hk_st = f' style="font-size: {hk_fs}px"' if hk_fs != 260 else ""
     c_html = (f'\n      <div id="hk-l2" data-layout-allow-overlap><span id="hk-vs2">vs</span><span id="hk-c" class="hk-w">{c_word}</span></div>' if c_word else "")
     q_style = ' style="top: 2330px"' if c_word else ""
+    b_html = f'<span id="hk-vs">vs</span><span id="hk-b" class="hk-w"{hk_st}>{b_word}</span>' if b_word else ""
     html.append(f'''    <div id="hook" class="clip" data-start="{hs}" data-duration="{round(he - hs, 3)}" data-track-index="4">
       <div id="hk-kick"><span id="hk-kick-in">ENGLISH LESSON</span></div>
-      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w"{hk_st}>{a_word}</span><span id="hk-vs">vs</span><span id="hk-b" class="hk-w"{hk_st}>{b_word}</span></div>{c_html}
+      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w"{hk_st}>{a_word}</span>{b_html}</div>{c_html}
       <div id="hk-q"{q_style}>{hook["question"]}</div>
     </div>''')
     js += [
         f'    tl.fromTo("#hk-kick-in", {{ opacity: 0, scale: 1.8, rotation: 10 }}, {{ opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in" }}, {hs});',
         f'    tl.fromTo("#hk-a", {{ opacity: 0, x: -700, skewX: -14 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }}, {round(hs+0.2,3)});',
-        f'    tl.fromTo("#hk-b", {{ opacity: 0, x: 700, skewX: 14 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }}, {round(hs+0.45,3)});',
-        f'    tl.fromTo("#hk-vs", {{ opacity: 0, scale: 3, rotation: -20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }}, {round(hs+0.75,3)});',
+        *([f'    tl.fromTo("#hk-b", {{ opacity: 0, x: 700, skewX: 14 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }}, {round(hs+0.45,3)});',
+           f'    tl.fromTo("#hk-vs", {{ opacity: 0, scale: 3, rotation: -20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }}, {round(hs+0.75,3)});'] if b_word else
+          [f'    tl.to("#hk-a", {{ scale: 1.08, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }}, {round(hs+0.7,3)});']),
         *([f'    tl.fromTo("#hk-c", {{ opacity: 0, y: 260, scale: 1.4 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "expo.out" }}, {round(hs+1.0,3)});',
            f'    tl.fromTo("#hk-vs2", {{ opacity: 0, scale: 3, rotation: 20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }}, {round(hs+1.2,3)});'] if c_word else []),
         f'    tl.fromTo("#hk-q", {{ opacity: 0, y: 50 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, {round(hs+(1.5 if c_word else 1.1),3)});',
-        f'    tl.to("#hk-vs", {{ scale: 1.15, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }}, {round(hs+1.6,3)});',
+        *([f'    tl.to("#hk-vs", {{ scale: 1.15, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }}, {round(hs+1.6,3)});'] if b_word else []),
         f'    tl.to(["#hk-kick-in", "#hk-title", "#hk-q"{', "#hk-l2"' if c_word else ''}], {{ opacity: 0, y: -80, scale: 0.9, duration: 0.2, ease: "power2.in", stagger: 0.04 }}, {round(he-0.3,3)});',
     ]
-    sfx += [("hk-whoosh", "whoosh", round(hs, 3), 0.35), ("hk-pop-a", "pop", round(hs + 0.2, 3), 0.5),
-            ("hk-pop-b", "pop", round(hs + 0.45, 3), 0.5), ("hk-vs", "pop2", round(hs + 0.75, 3), 0.5)]
+    sfx += [("hk-whoosh", "whoosh", round(hs, 3), 0.35), ("hk-pop-a", "pop", round(hs + 0.2, 3), 0.5)]
+    if b_word:
+        sfx += [("hk-pop-b", "pop", round(hs + 0.45, 3), 0.5), ("hk-vs", "pop2", round(hs + 0.75, 3), 0.5)]
     if c_word:
         sfx += [("hk-pop-c", "pop", round(hs + 1.0, 3), 0.5), ("hk-vs2", "pop2", round(hs + 1.2, 3), 0.45)]
 
