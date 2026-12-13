@@ -1,0 +1,108 @@
+{
+ "project": "/home/user/Sarah/hf-full-video",
+ "footage_duration": 21.85,
+ "hook": {
+  "a": "I'M FULL",
+  "question": "Ate too much? Say it in English!",
+  "end": 8.7
+ },
+ "groups": [
+  {
+   "id": "n1",
+   "kind": "sent",
+   "key": [
+    "No",
+    "more"
+   ],
+   "words": [
+    [
+     "No",
+     8.9
+    ],
+    [
+     "more",
+     9.2
+    ],
+    [
+     "food.",
+     9.55
+    ]
+   ],
+   "end": 10.0
+  },
+  {
+   "id": "f1",
+   "kind": "sent",
+   "key": [
+    "full"
+   ],
+   "words": [
+    [
+     "I'm",
+     10.0
+    ],
+    [
+     "full.",
+     10.5
+    ]
+   ],
+   "end": 10.95
+  },
+  {
+   "id": "f2",
+   "kind": "sent",
+   "key": [
+    "full"
+   ],
+   "words": [
+    [
+     "I'm",
+     12.4
+    ],
+    [
+     "full.",
+     12.77
+    ]
+   ],
+   "end": 13.35
+  }
+ ],
+ "replay": [
+  [
+   8.8,
+   10.0
+  ],
+  [
+   9.98,
+   10.95
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 8.7,
+   "end": 10.0,
+   "label": "NO MORE FOOD",
+   "meaning": "stop, I don't want more",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 10.0,
+   "end": 13.4,
+   "label": "I'M FULL",
+   "meaning": "I ate enough",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 13.4,
+   "end": 19.9,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 486
+}
