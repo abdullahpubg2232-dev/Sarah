@@ -1,0 +1,89 @@
+{
+ "project": "/home/user/Sarah/hf-forgot-video",
+ "footage_duration": 16.45,
+ "hook": {
+  "a": "I FORGOT",
+  "question": "Lost your keys? Say it in English!",
+  "end": 4.1
+ },
+ "groups": [
+  {
+   "id": "k1",
+   "kind": "sent",
+   "key": [
+    "forgot"
+   ],
+   "words": [
+    [
+     "I",
+     4.2
+    ],
+    [
+     "forgot",
+     4.5
+    ],
+    [
+     "my",
+     4.74
+    ],
+    [
+     "keys.",
+     5.06
+    ]
+   ],
+   "end": 5.65
+  },
+  {
+   "id": "k2",
+   "kind": "sent",
+   "key": [
+    "forgot"
+   ],
+   "words": [
+    [
+     "I",
+     5.8
+    ],
+    [
+     "forgot",
+     6.2
+    ],
+    [
+     "my",
+     6.64
+    ],
+    [
+     "keys.",
+     7.04
+    ]
+   ],
+   "end": 7.65
+  }
+ ],
+ "replay": [
+  [
+   5.75,
+   7.65
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 4.1,
+   "end": 7.7,
+   "label": "I FORGOT",
+   "meaning": "past of forget",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 7.75,
+   "end": 12.0,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 486
+}

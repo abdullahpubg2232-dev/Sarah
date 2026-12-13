@@ -1,0 +1,125 @@
+{
+ "project": "/home/user/Sarah/hf-getit-video",
+ "footage_duration": 26.1,
+ "hook": {
+  "a": "NOW I GET IT",
+  "question": "Finally understood? Say it in English!",
+  "end": 9.1
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "kind": "sent",
+   "key": [
+    "get",
+    "it"
+   ],
+   "words": [
+    [
+     "Now",
+     9.28
+    ],
+    [
+     "I",
+     9.44
+    ],
+    [
+     "get",
+     9.64
+    ],
+    [
+     "it.",
+     9.86
+    ]
+   ],
+   "end": 10.25
+  },
+  {
+   "id": "g2",
+   "kind": "sent",
+   "key": [
+    "get",
+    "it"
+   ],
+   "words": [
+    [
+     "Now",
+     10.34
+    ],
+    [
+     "I",
+     10.58
+    ],
+    [
+     "get",
+     10.88
+    ],
+    [
+     "it.",
+     11.08
+    ]
+   ],
+   "end": 11.45
+  },
+  {
+   "id": "g3",
+   "kind": "sent",
+   "key": [
+    "understand"
+   ],
+   "words": [
+    [
+     "Now",
+     13.0
+    ],
+    [
+     "I",
+     13.3
+    ],
+    [
+     "understand.",
+     13.52
+    ]
+   ],
+   "end": 14.1
+  }
+ ],
+ "replay": [
+  [
+   9.2,
+   10.25
+  ],
+  [
+   12.9,
+   14.1
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 9.1,
+   "end": 11.5,
+   "label": "NOW I GET IT",
+   "meaning": "I finally understand",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 11.5,
+   "end": 14.15,
+   "label": "OR SAY",
+   "meaning": "now I understand",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 14.4,
+   "end": 17.6,
+   "label": "REMEMBER",
+   "meaning": "both mean the same",
+   "color": "#ffb52e"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 486
+}
