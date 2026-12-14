@@ -1,6 +1,6 @@
 {
  "project": "/home/user/Sarah/hf-backhurts-video",
- "footage_duration": 9.95,
+ "footage_duration": 19.35,
  "hook": {
   "a": "MY BACK HURTS",
   "question": "How do you say it in English?",
@@ -47,12 +47,64 @@
     ]
    ],
    "end": 6.6
+  },
+  {
+   "id": "a1",
+   "kind": "sent",
+   "key": [
+    "hurts"
+   ],
+   "words": [
+    [
+     "My",
+     9.87
+    ],
+    [
+     "arm",
+     10.11
+    ],
+    [
+     "hurts.",
+     10.43
+    ]
+   ],
+   "end": 10.95
+  },
+  {
+   "id": "h1",
+   "kind": "sent",
+   "key": [
+    "hurts"
+   ],
+   "words": [
+    [
+     "My",
+     12.0
+    ],
+    [
+     "hand",
+     12.18
+    ],
+    [
+     "hurts.",
+     12.52
+    ]
+   ],
+   "end": 13.05
   }
  ],
  "replay": [
   [
    3.7,
    5.25
+  ],
+  [
+   9.8,
+   10.95
+  ],
+  [
+   11.95,
+   13.05
   ]
  ],
  "sections": [
@@ -75,10 +127,18 @@
   {
    "num": "03",
    "start": 7.6,
-   "end": 9.9,
+   "end": 9.8,
    "label": "HURT",
    "meaning": "to feel pain",
    "color": "#ffb52e"
+  },
+  {
+   "num": "04",
+   "start": 9.85,
+   "end": 15.0,
+   "label": "MORE EXAMPLES",
+   "meaning": "body part + hurts",
+   "color": "#ff3d7f"
   }
  ],
  "watermark": "English Mastery with Sara",

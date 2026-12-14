@@ -25,11 +25,18 @@
         <div class="sc-mean">the back of your body</div>
       </div>
     </div>
-    <div id="sc2" class="clip sc" data-start="7.6" data-duration="2.3" data-track-index="2">
+    <div id="sc2" class="clip sc" data-start="7.6" data-duration="2.2" data-track-index="2">
       <div id="sc2-num" class="sc-num" data-layout-allow-overlap><span class="sc-num-o">03</span><span class="sc-num-f" data-layout-allow-occlusion>03</span></div>
       <div id="sc2-card" class="sc-card" style="--accent: #ffb52e">
         <div class="sc-lab">HURT</div>
         <div class="sc-mean">to feel pain</div>
+      </div>
+    </div>
+    <div id="sc3" class="clip sc" data-start="9.85" data-duration="5.15" data-track-index="0">
+      <div id="sc3-num" class="sc-num" data-layout-allow-overlap><span class="sc-num-o">04</span><span class="sc-num-f" data-layout-allow-occlusion>04</span></div>
+      <div id="sc3-card" class="sc-card" style="--accent: #ff3d7f">
+        <div class="sc-lab">MORE EXAMPLES</div>
+        <div class="sc-mean">body part + hurts</div>
       </div>
     </div>
   </div>
@@ -43,7 +50,10 @@
     tl.to(["#sc1-num", "#sc1-card"], { opacity: 0, x: -200, duration: 0.18, ease: "power2.in" }, 6.45);
     tl.fromTo("#sc2-num", { opacity: 0, x: -520, skewX: -18, scaleX: 1.5 }, { opacity: 1, x: 0, skewX: 0, scaleX: 1, duration: 0.42, ease: "expo.out" }, 7.6);
     tl.fromTo("#sc2-card", { opacity: 0, x: 900, rotationY: -35, transformPerspective: 1600 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.5, ease: "back.out(1.4)" }, 7.72);
-    tl.to(["#sc2-num", "#sc2-card"], { opacity: 0, x: -200, duration: 0.18, ease: "power2.in" }, 9.7);
+    tl.to(["#sc2-num", "#sc2-card"], { opacity: 0, x: -200, duration: 0.18, ease: "power2.in" }, 9.6);
+    tl.fromTo("#sc3-num", { opacity: 0, x: -520, skewX: -18, scaleX: 1.5 }, { opacity: 1, x: 0, skewX: 0, scaleX: 1, duration: 0.42, ease: "expo.out" }, 9.85);
+    tl.fromTo("#sc3-card", { opacity: 0, x: 900, rotationY: -35, transformPerspective: 1600 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.5, ease: "back.out(1.4)" }, 9.97);
+    tl.to(["#sc3-num", "#sc3-card"], { opacity: 0, x: -200, duration: 0.18, ease: "power2.in" }, 14.8);
     window.__timelines["sections"] = tl;
   </script>
 </template>
