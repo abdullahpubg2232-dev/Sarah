@@ -1,0 +1,122 @@
+{
+ "project": "/home/user/Sarah/hf-rightback-video",
+ "footage_duration": 19.75,
+ "hook": {
+  "a": "I'LL BE RIGHT BACK",
+  "question": "Leaving for a minute? Say it in English!",
+  "end": 7.0
+ },
+ "groups": [
+  {
+   "id": "r1",
+   "kind": "sent",
+   "key": [
+    "right",
+    "back"
+   ],
+   "words": [
+    [
+     "I'll",
+     7.18
+    ],
+    [
+     "be",
+     7.62
+    ],
+    [
+     "right",
+     7.74
+    ],
+    [
+     "back.",
+     7.92
+    ]
+   ],
+   "end": 8.3
+  },
+  {
+   "id": "r2",
+   "kind": "sent",
+   "key": [
+    "right",
+    "back"
+   ],
+   "words": [
+    [
+     "I'll",
+     8.4
+    ],
+    [
+     "be",
+     8.76
+    ],
+    [
+     "right",
+     8.84
+    ],
+    [
+     "back.",
+     9.0
+    ]
+   ],
+   "end": 9.45
+  },
+  {
+   "id": "r3",
+   "kind": "sent",
+   "key": [
+    "right",
+    "back"
+   ],
+   "words": [
+    [
+     "I'll",
+     11.1
+    ],
+    [
+     "be",
+     11.38
+    ],
+    [
+     "right",
+     11.44
+    ],
+    [
+     "back.",
+     11.58
+    ]
+   ],
+   "end": 12.05
+  }
+ ],
+ "replay": [
+  [
+   7.1,
+   8.3
+  ],
+  [
+   8.35,
+   9.45
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 7.0,
+   "end": 12.95,
+   "label": "I'LL BE RIGHT BACK",
+   "meaning": "I'm coming back soon",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 13.3,
+   "end": 19.7,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 486
+}

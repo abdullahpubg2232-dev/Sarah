@@ -1,0 +1,155 @@
+{
+ "project": "/home/user/Sarah/hf-whathappened-video",
+ "footage_duration": 23.75,
+ "hook": {
+  "a": "WHAT HAPPENED?",
+  "question": "Your friend looks sad? Ask in English!",
+  "end": 7.0
+ },
+ "groups": [
+  {
+   "id": "w1",
+   "kind": "sent",
+   "key": [
+    "happened"
+   ],
+   "words": [
+    [
+     "What",
+     7.2
+    ],
+    [
+     "happened?",
+     7.6
+    ]
+   ],
+   "end": 8.1
+  },
+  {
+   "id": "w2",
+   "kind": "sent",
+   "key": [
+    "happened"
+   ],
+   "words": [
+    [
+     "What",
+     8.2
+    ],
+    [
+     "happened?",
+     8.36
+    ]
+   ],
+   "end": 8.85
+  },
+  {
+   "id": "w3",
+   "kind": "sent",
+   "key": [
+    "happened"
+   ],
+   "words": [
+    [
+     "What",
+     8.92
+    ],
+    [
+     "happened?",
+     9.26
+    ]
+   ],
+   "end": 9.9
+  },
+  {
+   "id": "s1",
+   "kind": "sent",
+   "key": [
+    "sad"
+   ],
+   "words": [
+    [
+     "Why",
+     12.7
+    ],
+    [
+     "are",
+     13.12
+    ],
+    [
+     "you",
+     13.32
+    ],
+    [
+     "sad?",
+     13.48
+    ]
+   ],
+   "end": 14.2
+  },
+  {
+   "id": "s2",
+   "kind": "sent",
+   "key": [
+    "sad"
+   ],
+   "words": [
+    [
+     "Why",
+     15.5
+    ],
+    [
+     "are",
+     15.78
+    ],
+    [
+     "you",
+     16.0
+    ],
+    [
+     "sad?",
+     16.16
+    ]
+   ],
+   "end": 16.85
+  }
+ ],
+ "replay": [
+  [
+   7.1,
+   8.1
+  ],
+  [
+   12.6,
+   14.2
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 7.0,
+   "end": 9.95,
+   "label": "WHAT HAPPENED?",
+   "meaning": "ask about a problem",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 10.2,
+   "end": 16.9,
+   "label": "WHY ARE YOU SAD?",
+   "meaning": "ask how they feel",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 17.0,
+   "end": 23.7,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 486
+}
