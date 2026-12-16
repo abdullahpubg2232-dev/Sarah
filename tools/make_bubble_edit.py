@@ -162,9 +162,16 @@ def style_g(g, rep):
     js.append(f'    tl.to("#{gid}-in", {{ opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }}, {round(end-0.19,3)});')
     return s, html, js
 
+KAR = spec.get("caption_style") == "karaoke"
 html, js, sfx = [], [], []
-for g in groups + rgroups:
-    if g["kind"] == "fast" or g.get("strike"):
+for g, is_rep in [(g, False) for g in groups] + [(g, True) for g in rgroups]:
+    if KAR:
+        s, h, j = style_b(g) if (is_rep or g.get("big")) else style_a(g)
+        gid, gend = g["id"], g["end"] + 0.25
+        h = h[: h.rfind("    </div>")] + f'      <div id="{gid}-tag" class="ltag"><span>ENGLISH</span></div>\n    </div>'
+        j.append(f'    tl.fromTo("#{gid}-tag", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }}, {round(s,3)});')
+        j.append(f'    tl.to("#{gid}-tag", {{ opacity: 0, duration: 0.15, ease: "power2.in" }}, {round(gend-0.19,3)});')
+    elif g["kind"] == "fast" or g.get("strike"):
         s, h, j = style_a(g)
     else:
         s, h, j = style_g(g, g["kind"] == "recv")
@@ -270,6 +277,8 @@ cap = f'''<template>
     .cap-in.fast {{ top: 1900px; }}
     .cap-in.fast .cline {{ font-size: 104px; font-weight: 800; line-height: 1.3; }}
     .cw {{ position: relative; display: inline-block; margin: 0 6px; }}
+    .ltag {{ position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }}
+    .ltag span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: #ffd23f; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }}
     .pill {{ position: absolute; left: -24px; right: -24px; top: 14px; bottom: 6px; border-radius: 34px; background: #ffd23f; }}
     .pill.key {{ background: linear-gradient(135deg, #ffe066, #ff9f1c); }}
     .ct {{ position: relative; color: #ffffff; text-shadow: 0 8px 34px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.5); }}
@@ -342,6 +351,7 @@ rvid = "\n".join(
 punches = ",\n        ".join(f"[{g['words'][0][1]}, 1.045]" for g in groups if g["kind"] == "sent")
 sec_host = ""
 streak_js = ""
+vig_html = (f'      <div id="vignette" class="clip" data-start="0" data-duration="{round(REND,3)}" data-track-index="14" data-layout-ignore></div>' if spec.get("caption_style") == "karaoke" else "")
 wm = spec.get("watermark")
 wm_html = (f'      <div id="watermark" class="clip" data-layout-ignore data-start="0" data-duration="{round(REND,3)}" data-track-index="3">{wm}</div>' if wm else "")
 if sections:
@@ -371,6 +381,7 @@ idx = f'''<!doctype html>
         font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: 3px; line-height: 1.2;
         color: rgba(255, 255, 255, 0.42); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
       }}
+      #vignette {{ position: absolute; inset: 0; z-index: 3; background: radial-gradient(ellipse 70% 58% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }}
       #replay-shade {{ position: absolute; inset: 0; z-index: 2; box-shadow: inset 0 0 0 26px #ff3d7f; }}
       #shade {{
         position: absolute; inset: 0; z-index: 2;
@@ -389,6 +400,7 @@ idx = f'''<!doctype html>
       </div>
       <div id="shade" class="clip" data-start="0" data-duration="{round(REND,3)}" data-track-index="1"></div>
       <div id="replay-shade" class="clip" data-start="{R0}" data-duration="{round(REND-R0,3)}" data-track-index="4"></div>
+{vig_html}
 {sec_host}
 {wm_html}
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{round(REND,3)}" data-track-index="5" data-track-kind="captions" data-width="2160" data-height="3840" style="z-index: 7"></div>

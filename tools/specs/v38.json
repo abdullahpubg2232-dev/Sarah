@@ -3,7 +3,7 @@
  "footage_duration": 26.15,
  "hook": {
   "a": "I'M NOT SURE",
-  "question": "Not sure you can come? Say it in English!",
+  "question": "Not sure? Say it in English!",
   "end": 6.7
  },
  "groups": [
@@ -59,7 +59,8 @@
      9.19
     ]
    ],
-   "end": 10.0
+   "end": 10.0,
+   "big": true
   },
   {
    "id": "n1",
@@ -105,7 +106,8 @@
      13.21
     ]
    ],
-   "end": 13.9
+   "end": 13.9,
+   "big": true
   }
  ],
  "replay": [
@@ -145,5 +147,6 @@
   }
  ],
  "watermark": "English Mastery with Sara",
- "followers": 494
+ "followers": 494,
+ "caption_style": "karaoke"
 }
