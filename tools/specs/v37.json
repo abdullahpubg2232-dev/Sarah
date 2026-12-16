@@ -1,0 +1,186 @@
+{
+ "project": "/home/user/Sarah/hf-travel-video",
+ "footage_duration": 40.0,
+ "hook": {
+  "a": "TRAVEL ENGLISH",
+  "question": "3 phrases you need abroad \u2708\ufe0f",
+  "end": 7.5
+ },
+ "groups": [
+  {
+   "id": "x1",
+   "kind": "sent",
+   "key": [
+    "Excuse",
+    "me"
+   ],
+   "words": [
+    [
+     "Excuse",
+     7.6
+    ],
+    [
+     "me,",
+     8.04
+    ]
+   ],
+   "end": 9.3
+  },
+  {
+   "id": "r1",
+   "kind": "sent",
+   "key": [
+    "restroom"
+   ],
+   "words": [
+    [
+     "Where",
+     9.4
+    ],
+    [
+     "is",
+     9.64
+    ],
+    [
+     "the",
+     9.8
+    ],
+    [
+     "restroom?",
+     9.98
+    ]
+   ],
+   "end": 10.85
+  },
+  {
+   "id": "x2",
+   "kind": "sent",
+   "key": [
+    "Excuse",
+    "me"
+   ],
+   "words": [
+    [
+     "Excuse",
+     16.26
+    ],
+    [
+     "me,",
+     16.6
+    ]
+   ],
+   "end": 17.45
+  },
+  {
+   "id": "c1",
+   "kind": "sent",
+   "key": [
+    "check"
+   ],
+   "words": [
+    [
+     "Could",
+     17.55
+    ],
+    [
+     "I",
+     17.75
+    ],
+    [
+     "get",
+     17.91
+    ],
+    [
+     "the",
+     18.11
+    ],
+    [
+     "check,",
+     18.29
+    ],
+    [
+     "please?",
+     18.57
+    ]
+   ],
+   "end": 19.35
+  },
+  {
+   "id": "t1",
+   "kind": "sent",
+   "key": [
+    "train",
+    "station"
+   ],
+   "words": [
+    [
+     "Where",
+     27.85
+    ],
+    [
+     "is",
+     28.09
+    ],
+    [
+     "the",
+     28.21
+    ],
+    [
+     "train",
+     28.37
+    ],
+    [
+     "station,",
+     28.61
+    ],
+    [
+     "please?",
+     29.39
+    ]
+   ],
+   "end": 30.05
+  }
+ ],
+ "replay": [
+  [
+   9.35,
+   10.85
+  ],
+  [
+   17.5,
+   19.35
+  ],
+  [
+   27.8,
+   30.05
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 7.5,
+   "end": 10.9,
+   "label": "RESTROOM",
+   "meaning": "find the toilet",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 11.1,
+   "end": 19.4,
+   "label": "RESTAURANT",
+   "meaning": "ask for the bill",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 21.0,
+   "end": 30.1,
+   "label": "TRAIN STATION",
+   "meaning": "ask the way",
+   "color": "#ffb52e"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 494
+}

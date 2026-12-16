@@ -1,0 +1,149 @@
+{
+ "project": "/home/user/Sarah/hf-notsure-video",
+ "footage_duration": 26.15,
+ "hook": {
+  "a": "I'M NOT SURE",
+  "question": "Not sure you can come? Say it in English!",
+  "end": 6.7
+ },
+ "groups": [
+  {
+   "id": "q1",
+   "kind": "sent",
+   "key": [
+    "coming",
+    "tomorrow"
+   ],
+   "words": [
+    [
+     "Are",
+     6.8
+    ],
+    [
+     "you",
+     7.04
+    ],
+    [
+     "coming",
+     7.16
+    ],
+    [
+     "tomorrow?",
+     7.44
+    ]
+   ],
+   "end": 8.3
+  },
+  {
+   "id": "q2",
+   "kind": "sent",
+   "key": [
+    "coming",
+    "tomorrow"
+   ],
+   "words": [
+    [
+     "Are",
+     8.55
+    ],
+    [
+     "you",
+     8.79
+    ],
+    [
+     "coming",
+     8.95
+    ],
+    [
+     "tomorrow?",
+     9.19
+    ]
+   ],
+   "end": 10.0
+  },
+  {
+   "id": "n1",
+   "kind": "sent",
+   "key": [
+    "not",
+    "sure"
+   ],
+   "words": [
+    [
+     "I'm",
+     11.64
+    ],
+    [
+     "not",
+     11.86
+    ],
+    [
+     "sure.",
+     12.04
+    ]
+   ],
+   "end": 12.6
+  },
+  {
+   "id": "n2",
+   "kind": "sent",
+   "key": [
+    "not",
+    "sure"
+   ],
+   "words": [
+    [
+     "I'm",
+     12.85
+    ],
+    [
+     "not",
+     13.05
+    ],
+    [
+     "sure.",
+     13.21
+    ]
+   ],
+   "end": 13.9
+  }
+ ],
+ "replay": [
+  [
+   6.75,
+   8.3
+  ],
+  [
+   11.55,
+   12.6
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 6.7,
+   "end": 10.05,
+   "label": "THE QUESTION",
+   "meaning": "are you coming tomorrow?",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 10.5,
+   "end": 14.0,
+   "label": "I'M NOT SURE",
+   "meaning": "maybe, I don't know yet",
+   "color": "#2ecc71"
+  },
+  {
+   "num": "03",
+   "start": 15.2,
+   "end": 19.6,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#ff3d7f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 494
+}
