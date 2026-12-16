@@ -186,12 +186,10 @@ for g, is_rep in [(g, False) for g in groups] + [(g, True) for g in rgroups]:
 for i, at in enumerate(spec.get("arabic_titles", [])):
     a0, a1 = at["start"], at["end"]
     html.append(f'''    <div id="at{i}" class="clip" data-start="{a0}" data-duration="{round(a1 - a0, 3)}" data-track-index="3">
-      <div class="ar-tag"><span id="at{i}-tag">ARABIC</span></div>
-      <div class="ar-box-row"><span id="at{i}-box" class="ar-box" dir="rtl">{at["text"]}</span></div>
+      <div class="ar-head" data-layout-allow-overlap><span id="at{i}-box" class="ar-h" dir="rtl">{at["text"]}</span><div id="at{i}-tag" class="ar-line"></div></div>
     </div>''')
-    js += [f'    tl.fromTo("#at{i}-tag", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, {a0});',
-           f'    tl.fromTo("#at{i}-box", {{ opacity: 0, scale: 0.4, rotation: -4 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }}, {round(a0+0.04,3)});',
-           f'    tl.to("#at{i}-box", {{ y: -14, duration: {round(max(0.4,(a1-a0-0.6)/2),3)}, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {round(a0+0.4,3)});',
+    js += [f'    tl.fromTo("#at{i}-box", {{ opacity: 0, y: -120, scale: 0.8 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }}, {a0});',
+           f'    tl.fromTo("#at{i}-tag", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.35, ease: "power3.out" }}, {round(a0+0.25,3)});',
            f'    tl.to(["#at{i}-tag", "#at{i}-box"], {{ opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }}, {round(a1-0.2,3)});']
     sfx.append((f"at{i}", "pop2", round(a0 + 0.04, 3), 0.45))
 for i, ct in enumerate(spec.get("cta", [])):
@@ -347,8 +345,11 @@ cap = f'''<template>
     #hk2-box {{ position: relative; display: inline-block; overflow: hidden; padding: 34px 70px 38px; border-radius: 48px; background: #ffd23f; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }}
     #hk2-t {{ position: relative; display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -2px; color: #141018; }}
     #hk2-shine {{ position: absolute; top: -40px; bottom: -40px; left: 50%; width: 260px; margin-left: -130px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); }}
-    .ar-tag {{ position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }}
-    .ar-tag span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(20, 16, 24, 0.85); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; }}
+    .ar-head {{ position: absolute; left: 0; right: 0; top: 230px; text-align: center; }}
+    .ar-h {{ display: inline-block; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.35; color: #ffffff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 14px 40px rgba(0, 0, 0, 0.65); }}
+    .ar-line {{ width: 520px; height: 18px; margin: 4px auto 0; border-radius: 9px; background: #ffd23f; transform-origin: 50% 50%; }}
+    .ar-tag-old {{ display: none; }}
+    .ar-tag-old span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(20, 16, 24, 0.85); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; }}
     .ar-box-row {{ position: absolute; left: 0; right: 0; top: 1950px; text-align: center; }}
     .ar-box {{ display: inline-block; padding: 18px 64px 36px; border-radius: 40px; background: #ffd23f; color: #141018; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 170px; line-height: 1.3; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }}
     .ct-row {{ position: absolute; left: 0; right: 0; top: 2380px; text-align: center; }}

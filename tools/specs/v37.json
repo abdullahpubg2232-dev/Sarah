@@ -9,6 +9,40 @@
  },
  "groups": [
   {
+   "id": "x0",
+   "kind": "sent",
+   "key": [
+    "restroom"
+   ],
+   "words": [
+    [
+     "Excuse",
+     4.85
+    ],
+    [
+     "me,",
+     5.34
+    ],
+    [
+     "where",
+     5.86
+    ],
+    [
+     "is",
+     6.08
+    ],
+    [
+     "the",
+     6.22
+    ],
+    [
+     "restroom?",
+     6.36
+    ]
+   ],
+   "end": 7.05
+  },
+  {
    "id": "x1",
    "kind": "sent",
    "key": [
@@ -25,7 +59,8 @@
      8.04
     ]
    ],
-   "end": 9.3
+   "end": 9.3,
+   "big": true
   },
   {
    "id": "r1",
@@ -51,7 +86,8 @@
      9.98
     ]
    ],
-   "end": 10.85
+   "end": 10.85,
+   "big": true
   },
   {
    "id": "x2",
@@ -159,7 +195,7 @@
  "sections": [
   {
    "num": "01",
-   "start": 7.5,
+   "start": 4.75,
    "end": 10.9,
    "label": "RESTROOM",
    "meaning": "find the toilet",
@@ -167,7 +203,7 @@
   },
   {
    "num": "02",
-   "start": 11.1,
+   "start": 16.2,
    "end": 19.4,
    "label": "RESTAURANT",
    "meaning": "ask for the bill",
@@ -175,7 +211,7 @@
   },
   {
    "num": "03",
-   "start": 21.0,
+   "start": 27.8,
    "end": 30.1,
    "label": "TRAIN STATION",
    "meaning": "ask the way",
@@ -188,7 +224,7 @@
  "arabic_titles": [
   {
    "start": 1.6,
-   "end": 7.45,
+   "end": 4.75,
    "text": "أين الحمام؟"
   },
   {
