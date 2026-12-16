@@ -1,0 +1,110 @@
+{
+ "project": "/home/user/Sarah/hf-shopowner-video",
+ "footage_duration": 28.4,
+ "caption_style": "karaoke",
+ "hook": {
+  "a": "THE OWNER OF THE SHOP",
+  "question": "Who runs the shop? Say it in English!",
+  "end": 5.3
+ },
+ "groups": [
+  {
+   "id": "o1",
+   "kind": "sent",
+   "key": [
+    "owner",
+    "shop"
+   ],
+   "words": [
+    [
+     "The",
+     5.5
+    ],
+    [
+     "owner",
+     5.7
+    ],
+    [
+     "of",
+     6.08
+    ],
+    [
+     "the",
+     6.36
+    ],
+    [
+     "shop.",
+     6.52
+    ]
+   ],
+   "end": 7.1
+  },
+  {
+   "id": "f1",
+   "kind": "sent",
+   "key": [
+    "free"
+   ],
+   "words": [
+    [
+     "For",
+     14.94
+    ],
+    [
+     "free!",
+     15.24
+    ]
+   ],
+   "end": 15.65
+  },
+  {
+   "id": "f2",
+   "kind": "sent",
+   "key": [
+    "free"
+   ],
+   "words": [
+    [
+     "For",
+     15.95
+    ],
+    [
+     "free.",
+     16.22
+    ]
+   ],
+   "end": 16.85,
+   "big": true
+  }
+ ],
+ "replay": [
+  [
+   5.4,
+   7.1
+  ],
+  [
+   14.85,
+   15.65
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 5.3,
+   "end": 7.15,
+   "label": "THE OWNER OF THE SHOP",
+   "meaning": "the person who owns it",
+   "color": "#4da3ff"
+  },
+  {
+   "num": "02",
+   "start": 12.8,
+   "end": 16.9,
+   "label": "FOR FREE",
+   "meaning": "it costs nothing",
+   "color": "#2ecc71"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 494
+}
