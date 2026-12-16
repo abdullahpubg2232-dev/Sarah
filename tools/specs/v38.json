@@ -4,8 +4,9 @@
  "hook": {
   "a": "I'M NOT SURE",
   "question": "Not sure? Say it in English!",
-  "end": 1.6,
-  "fast": true
+  "end": 3.1,
+  "fast": true,
+  "start": 1.5
  },
  "groups": [
   {
@@ -33,7 +34,8 @@
      7.44
     ]
    ],
-   "end": 8.3
+   "end": 8.3,
+   "emoji": "📅"
   },
   {
    "id": "q2",
@@ -61,7 +63,8 @@
     ]
    ],
    "end": 10.0,
-   "big": true
+   "big": true,
+   "emoji": "📅"
   },
   {
    "id": "n1",
@@ -84,7 +87,8 @@
      12.04
     ]
    ],
-   "end": 12.6
+   "end": 12.6,
+   "emoji": "🤷‍♀️"
   },
   {
    "id": "n2",
@@ -108,7 +112,8 @@
     ]
    ],
    "end": 13.9,
-   "big": true
+   "big": true,
+   "emoji": "🤷‍♀️"
   }
  ],
  "replay": [
@@ -152,12 +157,26 @@
  "caption_style": "karaoke",
  "arabic_titles": [
   {
-   "start": 1.6,
+   "start": 3.1,
    "end": 6.65,
-   "text": "لست متأكدا"
+   "text": ""
+  },
+  {
+   "start": 9.95,
+   "end": 11.55,
+   "text": ""
+  },
+  {
+   "start": 14.0,
+   "end": 20.4,
+   "text": ""
   }
  ],
  "cta": [
   20.5
- ]
+ ],
+ "salam": {
+  "start": 0.12,
+  "end": 1.45
+ }
 }

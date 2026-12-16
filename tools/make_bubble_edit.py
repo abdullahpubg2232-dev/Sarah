@@ -171,6 +171,11 @@ for g, is_rep in [(g, False) for g in groups] + [(g, True) for g in rgroups]:
         h = h[: h.rfind("    </div>")] + f'      <div id="{gid}-tag" class="ltag"><span>ENGLISH</span></div>\n    </div>'
         j.append(f'    tl.fromTo("#{gid}-tag", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }}, {round(s,3)});')
         j.append(f'    tl.to("#{gid}-tag", {{ opacity: 0, duration: 0.15, ease: "power2.in" }}, {round(gend-0.19,3)});')
+        if g.get("emoji"):
+            h = h[: h.rfind("    </div>")] + f'      <div class="cemo-row" data-layout-allow-overlap><span id="{gid}-emo" class="cemo">{g["emoji"]}</span></div>\n    </div>'
+            j.append(f'    tl.fromTo("#{gid}-emo", {{ opacity: 0, scale: 0, rotation: -25, y: 60 }}, {{ opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }}, {round(s+0.05,3)});')
+            j.append(f'    tl.to("#{gid}-emo", {{ rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }}, {round(s+0.45,3)});')
+            j.append(f'    tl.to("#{gid}-emo", {{ opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }}, {round(gend-0.19,3)});')
     elif g["kind"] == "fast" or g.get("strike"):
         s, h, j = style_a(g)
     else:
@@ -183,15 +188,25 @@ for g, is_rep in [(g, False) for g in groups] + [(g, True) for g in rgroups]:
             sfx.append((g["id"] + "-key", "pop2" if g["kind"] == "recv" else "pop", round(t - 0.02, 3), 0.45))
             break
 
+sl = spec.get("salam")
+if sl:
+    s0, s1 = sl["start"], sl["end"]
+    html.append(f'''    <div id="salam" class="clip" data-start="{s0}" data-duration="{round(s1 - s0, 3)}" data-track-index="3">
+      <div class="lang-top"><span id="sl-tag" class="lang-ar">ARABIC</span></div>
+      <div class="ar-box-row" data-layout-allow-overlap><span id="sl-box" class="ar-box" dir="rtl">سلام</span><div id="sl-sub" class="sl-sub">SALAM</div></div>
+    </div>''')
+    js += [f'    tl.fromTo("#sl-tag", {{ opacity: 0, y: -40 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }}, {s0});',
+           f'    tl.fromTo("#sl-box", {{ opacity: 0, scale: 0.3, rotation: -6 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.6)" }}, {round(s0+0.03,3)});',
+           f'    tl.fromTo("#sl-sub", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {round(s0+0.2,3)});',
+           f'    tl.to(["#sl-tag", "#sl-box", "#sl-sub"], {{ opacity: 0, scale: 0.85, duration: 0.16, ease: "power2.in" }}, {round(s1-0.18,3)});']
+    sfx.append(("salam", "pop", round(s0 + 0.03, 3), 0.5))
 for i, at in enumerate(spec.get("arabic_titles", [])):
     a0, a1 = at["start"], at["end"]
     html.append(f'''    <div id="at{i}" class="clip" data-start="{a0}" data-duration="{round(a1 - a0, 3)}" data-track-index="3">
-      <div class="ar-head" data-layout-allow-overlap><span id="at{i}-box" class="ar-h" dir="rtl">{at["text"]}</span><div id="at{i}-tag" class="ar-line"></div></div>
+      <div class="lang-top"><span id="at{i}-box" class="lang-ar">ARABIC</span></div>
     </div>''')
-    js += [f'    tl.fromTo("#at{i}-box", {{ opacity: 0, y: -120, scale: 0.8 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }}, {a0});',
-           f'    tl.fromTo("#at{i}-tag", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.35, ease: "power3.out" }}, {round(a0+0.25,3)});',
-           f'    tl.to(["#at{i}-tag", "#at{i}-box"], {{ opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }}, {round(a1-0.2,3)});']
-    sfx.append((f"at{i}", "pop2", round(a0 + 0.04, 3), 0.45))
+    js += [f'    tl.fromTo("#at{i}-box", {{ opacity: 0, y: -40, scale: 0.7 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }}, {a0});',
+           f'    tl.to("#at{i}-box", {{ opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }}, {round(a1-0.17,3)});']
 for i, ct in enumerate(spec.get("cta", [])):
     c0 = round(ct - 0.1, 3)
     hearts = "".join(f'<span id="ct{i}-h{k}" class="ct-heart" data-layout-ignore>❤</span>' for k in range(6))
@@ -360,7 +375,12 @@ cap = f'''<template>
     .ct-f2 {{ position: absolute; left: 0; right: 0; top: 30px; text-align: center; opacity: 0; }}
     .ct-heart {{ position: absolute; left: 50%; top: 40px; margin-left: -40px; font-size: 90px; color: #ff3d7f; opacity: 0; }}
     .ct-hand {{ position: absolute; left: 50%; top: 120px; margin-left: -70px; font-size: 170px; opacity: 0; }}
-    .ltag {{ position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }}
+    .sl-sub {{ margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 56px; letter-spacing: 14px; color: #ffffff; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6); }}
+    .cemo-row {{ position: absolute; left: 0; right: 0; top: 1800px; text-align: center; }}
+    .cemo {{ display: inline-block; font-size: 190px; line-height: 1; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45)); }}
+    .lang-top {{ position: absolute; left: 0; right: 0; top: 190px; text-align: center; }}
+    .lang-ar {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(20, 16, 24, 0.82); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }}
+    .ltag {{ position: absolute; left: 0; right: 0; top: 190px; text-align: center; }}
     .ltag span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: #ffd23f; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }}
     .pill {{ position: absolute; left: -24px; right: -24px; top: 14px; bottom: 6px; border-radius: 34px; background: #ffd23f; }}
     .pill.key {{ background: linear-gradient(135deg, #ffe066, #ff9f1c); }}
