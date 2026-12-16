@@ -7,6 +7,26 @@
     .cap-in.fast { top: 1900px; }
     .cap-in.fast .cline { font-size: 104px; font-weight: 800; line-height: 1.3; }
     .cw { position: relative; display: inline-block; margin: 0 6px; }
+    @font-face { font-family: "Cairo"; src: url("assets/fonts/cairo-900.woff2") format("woff2"); font-weight: 900; }
+    #hk2-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    #hk2-tag { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; }
+    #hk2-tag-in { display: inline-block; padding: 20px 60px; border-radius: 999px; background: #141018; color: #ffd23f; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; letter-spacing: 12px; line-height: 1; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+    #hk2-title { position: absolute; left: 0; right: 0; top: 1730px; text-align: center; white-space: nowrap; }
+    #hk2-box { position: relative; display: inline-block; overflow: hidden; padding: 34px 70px 38px; border-radius: 48px; background: #ffd23f; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+    #hk2-t { position: relative; display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -2px; color: #141018; }
+    #hk2-shine { position: absolute; top: -40px; bottom: -40px; left: 50%; width: 260px; margin-left: -130px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); }
+    .ar-tag { position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }
+    .ar-tag span { display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(20, 16, 24, 0.85); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; }
+    .ar-box-row { position: absolute; left: 0; right: 0; top: 1950px; text-align: center; }
+    .ar-box { display: inline-block; padding: 18px 64px 36px; border-radius: 40px; background: #ffd23f; color: #141018; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 170px; line-height: 1.3; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .ct-row { position: absolute; left: 0; right: 0; top: 2380px; text-align: center; }
+    .ct-card { display: inline-block; padding: 34px 40px; border-radius: 60px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+    .ct-btn { position: relative; display: inline-block; margin: 0 18px; padding: 30px 64px; border-radius: 40px; background: #e7ecf3; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 92px; line-height: 1; vertical-align: middle; }
+    .ct-ic { display: inline-block; }
+    .ct-fol { min-width: 620px; text-align: center; }
+    .ct-f2 { position: absolute; left: 0; right: 0; top: 30px; text-align: center; opacity: 0; }
+    .ct-heart { position: absolute; left: 50%; top: 40px; margin-left: -40px; font-size: 90px; color: #ff3d7f; opacity: 0; }
+    .ct-hand { position: absolute; left: 50%; top: 120px; margin-left: -70px; font-size: 170px; opacity: 0; }
     .ltag { position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }
     .ltag span { display: inline-block; padding: 14px 44px; border-radius: 999px; background: #ffd23f; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
     .pill { position: absolute; left: -24px; right: -24px; top: 14px; bottom: 6px; border-radius: 34px; background: #ffd23f; }
@@ -97,10 +117,29 @@
       </div>
       <div id="r2t1-tag" class="ltag"><span>ENGLISH</span></div>
     </div>
-    <div id="hook" class="clip" data-start="0.12" data-duration="7.38" data-track-index="4">
-      <div id="hk-kick"><span id="hk-kick-in">ENGLISH LESSON</span></div>
-      <div id="hk-title" data-layout-allow-overlap><span id="hk-a" class="hk-w" style="font-size: 148px">TRAVEL ENGLISH</span></div>
-      <div id="hk-q">3 phrases you need abroad ✈️</div>
+    <div id="at0" class="clip" data-start="1.6" data-duration="5.85" data-track-index="3">
+      <div class="ar-tag"><span id="at0-tag">ARABIC</span></div>
+      <div class="ar-box-row"><span id="at0-box" class="ar-box" dir="rtl">أين الحمام؟</span></div>
+    </div>
+    <div id="at1" class="clip" data-start="11.1" data-duration="5.05" data-track-index="3">
+      <div class="ar-tag"><span id="at1-tag">ARABIC</span></div>
+      <div class="ar-box-row"><span id="at1-box" class="ar-box" dir="rtl">الحساب من فضلك</span></div>
+    </div>
+    <div id="at2" class="clip" data-start="21.0" data-duration="6.75" data-track-index="3">
+      <div class="ar-tag"><span id="at2-tag">ARABIC</span></div>
+      <div class="ar-box-row"><span id="at2-box" class="ar-box" dir="rtl">أين محطة القطار؟</span></div>
+    </div>
+    <div id="ct0" class="clip" data-start="33.1" data-duration="3.0" data-track-index="3">
+      <div class="ct-row" data-layout-allow-overlap>
+        <span id="ct0-card" class="ct-card"><span id="ct0-like" class="ct-btn"><span id="ct0-th" class="ct-ic">👍</span> Like</span><span id="ct0-fol" class="ct-btn ct-fol"><span id="ct0-f1">+ Follow</span><span id="ct0-f2" class="ct-f2">✓ Following</span></span></span>
+        <span id="ct0-h0" class="ct-heart" data-layout-ignore>❤</span><span id="ct0-h1" class="ct-heart" data-layout-ignore>❤</span><span id="ct0-h2" class="ct-heart" data-layout-ignore>❤</span><span id="ct0-h3" class="ct-heart" data-layout-ignore>❤</span><span id="ct0-h4" class="ct-heart" data-layout-ignore>❤</span><span id="ct0-h5" class="ct-heart" data-layout-ignore>❤</span>
+        <span id="ct0-hand" class="ct-hand" data-layout-ignore>👆</span>
+      </div>
+    </div>
+    <div id="hook" class="clip" data-start="0.05" data-duration="1.55" data-track-index="4">
+      <div id="hk2-flash"></div>
+      <div id="hk2-tag"><span id="hk2-tag-in">ENGLISH LESSON</span></div>
+      <div id="hk2-title" data-layout-allow-overlap><span id="hk2-box"><span id="hk2-t" style="font-size: 190px">TRAVEL ENGLISH</span><span id="hk2-shine" data-layout-ignore></span></span></div>
     </div>
     <div id="replay-tag" class="clip" data-start="40.0" data-duration="6.05" data-track-index="3">
       <div id="replay-in"><span id="replay-ic">↻</span> REPLAY · say it with me</div>
@@ -270,11 +309,50 @@
     tl.to("#r2t1-in", { opacity: 0, y: -60, duration: 0.18, ease: "power2.in" }, 45.76);
     tl.fromTo("#r2t1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 43.38);
     tl.to("#r2t1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 45.76);
-    tl.fromTo("#hk-kick-in", { opacity: 0, scale: 1.8, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in" }, 0.12);
-    tl.fromTo("#hk-a", { opacity: 0, x: -700, skewX: -14 }, { opacity: 1, x: 0, skewX: 0, duration: 0.36, ease: "expo.out" }, 0.32);
-    tl.to("#hk-a", { scale: 1.08, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.82);
-    tl.fromTo("#hk-q", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.22);
-    tl.to(["#hk-kick-in", "#hk-title", "#hk-q"], { opacity: 0, y: -80, scale: 0.9, duration: 0.2, ease: "power2.in", stagger: 0.04 }, 7.2);
+    tl.fromTo("#at0-tag", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 1.6);
+    tl.fromTo("#at0-box", { opacity: 0, scale: 0.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 1.64);
+    tl.to("#at0-box", { y: -14, duration: 2.625, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.0);
+    tl.to(["#at0-tag", "#at0-box"], { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 7.25);
+    tl.fromTo("#at1-tag", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 11.1);
+    tl.fromTo("#at1-box", { opacity: 0, scale: 0.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 11.14);
+    tl.to("#at1-box", { y: -14, duration: 2.225, ease: "sine.inOut", yoyo: true, repeat: 1 }, 11.5);
+    tl.to(["#at1-tag", "#at1-box"], { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 15.95);
+    tl.fromTo("#at2-tag", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 21.0);
+    tl.fromTo("#at2-box", { opacity: 0, scale: 0.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 21.04);
+    tl.to("#at2-box", { y: -14, duration: 3.075, ease: "sine.inOut", yoyo: true, repeat: 1 }, 21.4);
+    tl.to(["#at2-tag", "#at2-box"], { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 27.55);
+    tl.fromTo("#ct0-card", { opacity: 0, scale: 0.5, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 33.1);
+    tl.fromTo("#ct0-hand", { opacity: 0, x: 120, y: 420 }, { opacity: 1, x: -330, y: 110, duration: 0.4, ease: "power2.out" }, 33.4);
+    tl.to("#ct0-hand", { scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 33.82);
+    tl.to("#ct0-like", { backgroundColor: "#1877f2", color: "#ffffff", duration: 0.1, ease: "none" }, 33.88);
+    tl.fromTo("#ct0-th", { scale: 1 }, { scale: 1.6, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 33.88);
+    tl.to("#ct0-hand", { x: 300, y: 110, duration: 0.35, ease: "power2.inOut" }, 34.25);
+    tl.to("#ct0-hand", { scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 34.62);
+    tl.to("#ct0-fol", { backgroundColor: "#1877f2", color: "#ffffff", duration: 0.1, ease: "none" }, 34.68);
+    tl.to("#ct0-f1", { opacity: 0, duration: 0.08, ease: "none" }, 34.68);
+    tl.fromTo("#ct0-f2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 34.7);
+    tl.to("#ct0-hand", { opacity: 0, y: 360, duration: 0.3, ease: "power2.in" }, 35.1);
+    tl.to("#ct0-card", { opacity: 0, scale: 0.85, y: 40, duration: 0.25, ease: "power2.in" }, 35.8);
+    tl.fromTo("#ct0-h0", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -616, y: -165, scale: 1.2, duration: 0.45, ease: "power2.out" }, 33.9);
+    tl.to("#ct0-h0", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.35);
+    tl.fromTo("#ct0-h1", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -524, y: -267, scale: 1.2, duration: 0.45, ease: "power2.out" }, 33.92);
+    tl.to("#ct0-h1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.37);
+    tl.fromTo("#ct0-h2", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -399, y: -323, scale: 1.2, duration: 0.45, ease: "power2.out" }, 33.94);
+    tl.to("#ct0-h2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.39);
+    tl.fromTo("#ct0-h3", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -261, y: -323, scale: 1.2, duration: 0.45, ease: "power2.out" }, 33.96);
+    tl.to("#ct0-h3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.41);
+    tl.fromTo("#ct0-h4", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -136, y: -267, scale: 1.2, duration: 0.45, ease: "power2.out" }, 33.98);
+    tl.to("#ct0-h4", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.43);
+    tl.fromTo("#ct0-h5", { opacity: 0, x: -330, y: 0, scale: 0.4 }, { opacity: 1, x: -44, y: -165, scale: 1.2, duration: 0.45, ease: "power2.out" }, 34.0);
+    tl.to("#ct0-h5", { opacity: 0, duration: 0.25, ease: "power2.in" }, 34.45);
+    tl.fromTo("#hk2-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "none" }, 0.05);
+    tl.to("#hk2-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.11);
+    tl.fromTo("#hk2-tag-in", { opacity: 0, y: -90, rotation: -8 }, { opacity: 1, y: 0, rotation: -3, duration: 0.28, ease: "back.out(2.6)" }, 0.09);
+    tl.fromTo("#hk2-box", { scaleX: 0, scaleY: 0.6, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 0.15);
+    tl.fromTo("#hk2-t", { opacity: 0, y: 60, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.25);
+    tl.fromTo("#hk2-shine", { x: -1600 }, { x: 1600, duration: 0.5, ease: "power2.inOut" }, 0.5);
+    tl.to("#hk2-box", { scale: 1.06, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.8);
+    tl.to(["#hk2-tag-in", "#hk2-box"], { opacity: 0, scale: 1.15, y: -50, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 1.36);
     tl.fromTo("#replay-in", { opacity: 0, scale: 0.5, y: -60 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 40.0);
     tl.fromTo("#replay-ic", { rotation: 0 }, { rotation: 360, duration: 0.8, ease: "power2.inOut" }, 40.0);
     window.__timelines["captions"] = tl;

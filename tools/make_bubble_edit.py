@@ -183,6 +183,48 @@ for g, is_rep in [(g, False) for g in groups] + [(g, True) for g in rgroups]:
             sfx.append((g["id"] + "-key", "pop2" if g["kind"] == "recv" else "pop", round(t - 0.02, 3), 0.45))
             break
 
+for i, at in enumerate(spec.get("arabic_titles", [])):
+    a0, a1 = at["start"], at["end"]
+    html.append(f'''    <div id="at{i}" class="clip" data-start="{a0}" data-duration="{round(a1 - a0, 3)}" data-track-index="3">
+      <div class="ar-tag"><span id="at{i}-tag">ARABIC</span></div>
+      <div class="ar-box-row"><span id="at{i}-box" class="ar-box" dir="rtl">{at["text"]}</span></div>
+    </div>''')
+    js += [f'    tl.fromTo("#at{i}-tag", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, {a0});',
+           f'    tl.fromTo("#at{i}-box", {{ opacity: 0, scale: 0.4, rotation: -4 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }}, {round(a0+0.04,3)});',
+           f'    tl.to("#at{i}-box", {{ y: -14, duration: {round(max(0.4,(a1-a0-0.6)/2),3)}, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {round(a0+0.4,3)});',
+           f'    tl.to(["#at{i}-tag", "#at{i}-box"], {{ opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }}, {round(a1-0.2,3)});']
+    sfx.append((f"at{i}", "pop2", round(a0 + 0.04, 3), 0.45))
+for i, ct in enumerate(spec.get("cta", [])):
+    c0 = round(ct - 0.1, 3)
+    hearts = "".join(f'<span id="ct{i}-h{k}" class="ct-heart" data-layout-ignore>❤</span>' for k in range(6))
+    html.append(f'''    <div id="ct{i}" class="clip" data-start="{c0}" data-duration="3.0" data-track-index="3">
+      <div class="ct-row" data-layout-allow-overlap>
+        <span id="ct{i}-card" class="ct-card"><span id="ct{i}-like" class="ct-btn"><span id="ct{i}-th" class="ct-ic">👍</span> Like</span><span id="ct{i}-fol" class="ct-btn ct-fol"><span id="ct{i}-f1">+ Follow</span><span id="ct{i}-f2" class="ct-f2">✓ Following</span></span></span>
+        {hearts}
+        <span id="ct{i}-hand" class="ct-hand" data-layout-ignore>👆</span>
+      </div>
+    </div>''')
+    js += [f'    tl.fromTo("#ct{i}-card", {{ opacity: 0, scale: 0.5, y: 80 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.2)" }}, {c0});',
+           f'    tl.fromTo("#ct{i}-hand", {{ opacity: 0, x: 120, y: 420 }}, {{ opacity: 1, x: -330, y: 110, duration: 0.4, ease: "power2.out" }}, {round(c0+0.3,3)});',
+           f'    tl.to("#ct{i}-hand", {{ scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }}, {round(c0+0.72,3)});',
+           f'    tl.to("#ct{i}-like", {{ backgroundColor: "#1877f2", color: "#ffffff", duration: 0.1, ease: "none" }}, {round(c0+0.78,3)});',
+           f'    tl.fromTo("#ct{i}-th", {{ scale: 1 }}, {{ scale: 1.6, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }}, {round(c0+0.78,3)});',
+           f'    tl.to("#ct{i}-hand", {{ x: 300, y: 110, duration: 0.35, ease: "power2.inOut" }}, {round(c0+1.15,3)});',
+           f'    tl.to("#ct{i}-hand", {{ scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }}, {round(c0+1.52,3)});',
+           f'    tl.to("#ct{i}-fol", {{ backgroundColor: "#1877f2", color: "#ffffff", duration: 0.1, ease: "none" }}, {round(c0+1.58,3)});',
+           f'    tl.to("#ct{i}-f1", {{ opacity: 0, duration: 0.08, ease: "none" }}, {round(c0+1.58,3)});',
+           f'    tl.fromTo("#ct{i}-f2", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }}, {round(c0+1.6,3)});',
+           f'    tl.to("#ct{i}-hand", {{ opacity: 0, y: 360, duration: 0.3, ease: "power2.in" }}, {round(c0+2.0,3)});',
+           f'    tl.to("#ct{i}-card", {{ opacity: 0, scale: 0.85, y: 40, duration: 0.25, ease: "power2.in" }}, {round(c0+2.7,3)});']
+    for k in range(6):
+        ang = -150 + k * 24
+        import math
+        dx, dy = round(math.cos(math.radians(ang)) * 330), round(math.sin(math.radians(ang)) * 330)
+        js.append(f'    tl.fromTo("#ct{i}-h{k}", {{ opacity: 0, x: -330, y: 0, scale: 0.4 }}, {{ opacity: 1, x: {-330 + dx}, y: {dy}, scale: 1.2, duration: 0.45, ease: "power2.out" }}, {round(c0+0.8+k*0.02,3)});')
+        js.append(f'    tl.to("#ct{i}-h{k}", {{ opacity: 0, duration: 0.25, ease: "power2.in" }}, {round(c0+1.25+k*0.02,3)});')
+    sfx += [(f"ct{i}-pop", "pop", c0, 0.5), (f"ct{i}-c1", "click", round(c0 + 0.76, 3), 0.8), (f"ct{i}-p1", "pop2", round(c0 + 0.8, 3), 0.45),
+            (f"ct{i}-c2", "click", round(c0 + 1.56, 3), 0.8), (f"ct{i}-ding", "ding", round(c0 + 1.62, 3), 0.45)]
+
 # Section badges (01/02/03) with meaning cards, plus light-streak cuts.
 sections = spec.get("sections", [])
 if sections:
@@ -227,7 +269,27 @@ if sections:
 
 # Hook: kicker tag, big "A vs B" title, and a question - the first thing people see.
 hook = spec.get("hook")
-if hook:
+if hook and hook.get("fast"):
+    hs, he = hook.get("start", 0.05), hook["end"]
+    title = hook["a"] + (f' vs {hook["b"]}' if hook.get("b") else "")
+    tfs = min(190, int(1700 / (0.62 * max(1, len(title)))))
+    html.append(f'''    <div id="hook" class="clip" data-start="{hs}" data-duration="{round(he - hs, 3)}" data-track-index="4">
+      <div id="hk2-flash"></div>
+      <div id="hk2-tag"><span id="hk2-tag-in">ENGLISH LESSON</span></div>
+      <div id="hk2-title" data-layout-allow-overlap><span id="hk2-box"><span id="hk2-t" style="font-size: {tfs}px">{title}</span><span id="hk2-shine" data-layout-ignore></span></span></div>
+    </div>''')
+    js += [
+        f'    tl.fromTo("#hk2-flash", {{ opacity: 0 }}, {{ opacity: 0.55, duration: 0.06, ease: "none" }}, {hs});',
+        f'    tl.to("#hk2-flash", {{ opacity: 0, duration: 0.3, ease: "power2.out" }}, {round(hs+0.06,3)});',
+        f'    tl.fromTo("#hk2-tag-in", {{ opacity: 0, y: -90, rotation: -8 }}, {{ opacity: 1, y: 0, rotation: -3, duration: 0.28, ease: "back.out(2.6)" }}, {round(hs+0.04,3)});',
+        f'    tl.fromTo("#hk2-box", {{ scaleX: 0, scaleY: 0.6, opacity: 0 }}, {{ scaleX: 1, scaleY: 1, opacity: 1, duration: 0.3, ease: "expo.out" }}, {round(hs+0.1,3)});',
+        f'    tl.fromTo("#hk2-t", {{ opacity: 0, y: 60, scale: 1.4 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }}, {round(hs+0.2,3)});',
+        f'    tl.fromTo("#hk2-shine", {{ x: -1600 }}, {{ x: 1600, duration: 0.5, ease: "power2.inOut" }}, {round(hs+0.45,3)});',
+        f'    tl.to("#hk2-box", {{ scale: 1.06, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {round(hs+0.75,3)});',
+        f'    tl.to(["#hk2-tag-in", "#hk2-box"], {{ opacity: 0, scale: 1.15, y: -50, duration: 0.2, ease: "power2.in", stagger: 0.03 }}, {round(he-0.24,3)});',
+    ]
+    sfx += [("hk-whoosh", "whoosh", round(hs, 3), 0.35), ("hk-pop-a", "pop", round(hs + 0.1, 3), 0.5)]
+elif hook:
     hs, he = hook.get("start", 0.12), hook["end"]
     a_word, b_word = hook["a"], hook.get("b")
     c_word = hook.get("c")
@@ -277,6 +339,26 @@ cap = f'''<template>
     .cap-in.fast {{ top: 1900px; }}
     .cap-in.fast .cline {{ font-size: 104px; font-weight: 800; line-height: 1.3; }}
     .cw {{ position: relative; display: inline-block; margin: 0 6px; }}
+    @font-face {{ font-family: "Cairo"; src: url("assets/fonts/cairo-900.woff2") format("woff2"); font-weight: 900; }}
+    #hk2-flash {{ position: absolute; inset: 0; background: #ffffff; opacity: 0; }}
+    #hk2-tag {{ position: absolute; left: 0; right: 0; top: 1560px; text-align: center; }}
+    #hk2-tag-in {{ display: inline-block; padding: 20px 60px; border-radius: 999px; background: #141018; color: #ffd23f; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; letter-spacing: 12px; line-height: 1; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }}
+    #hk2-title {{ position: absolute; left: 0; right: 0; top: 1730px; text-align: center; white-space: nowrap; }}
+    #hk2-box {{ position: relative; display: inline-block; overflow: hidden; padding: 34px 70px 38px; border-radius: 48px; background: #ffd23f; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }}
+    #hk2-t {{ position: relative; display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -2px; color: #141018; }}
+    #hk2-shine {{ position: absolute; top: -40px; bottom: -40px; left: 50%; width: 260px; margin-left: -130px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); }}
+    .ar-tag {{ position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }}
+    .ar-tag span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(20, 16, 24, 0.85); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; }}
+    .ar-box-row {{ position: absolute; left: 0; right: 0; top: 1950px; text-align: center; }}
+    .ar-box {{ display: inline-block; padding: 18px 64px 36px; border-radius: 40px; background: #ffd23f; color: #141018; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 170px; line-height: 1.3; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }}
+    .ct-row {{ position: absolute; left: 0; right: 0; top: 2380px; text-align: center; }}
+    .ct-card {{ display: inline-block; padding: 34px 40px; border-radius: 60px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); white-space: nowrap; }}
+    .ct-btn {{ position: relative; display: inline-block; margin: 0 18px; padding: 30px 64px; border-radius: 40px; background: #e7ecf3; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 92px; line-height: 1; vertical-align: middle; }}
+    .ct-ic {{ display: inline-block; }}
+    .ct-fol {{ min-width: 620px; text-align: center; }}
+    .ct-f2 {{ position: absolute; left: 0; right: 0; top: 30px; text-align: center; opacity: 0; }}
+    .ct-heart {{ position: absolute; left: 50%; top: 40px; margin-left: -40px; font-size: 90px; color: #ff3d7f; opacity: 0; }}
+    .ct-hand {{ position: absolute; left: 50%; top: 120px; margin-left: -70px; font-size: 170px; opacity: 0; }}
     .ltag {{ position: absolute; left: 0; right: 0; top: 1830px; text-align: center; }}
     .ltag span {{ display: inline-block; padding: 14px 44px; border-radius: 999px; background: #ffd23f; color: #141018; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }}
     .pill {{ position: absolute; left: -24px; right: -24px; top: 14px; bottom: 6px; border-radius: 34px; background: #ffd23f; }}

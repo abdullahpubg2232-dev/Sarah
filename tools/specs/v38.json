@@ -4,7 +4,8 @@
  "hook": {
   "a": "I'M NOT SURE",
   "question": "Not sure? Say it in English!",
-  "end": 6.7
+  "end": 1.6,
+  "fast": true
  },
  "groups": [
   {
@@ -148,5 +149,20 @@
  ],
  "watermark": "English Mastery with Sara",
  "followers": 494,
- "caption_style": "karaoke"
+ "caption_style": "karaoke",
+ "arabic_titles": [
+  {
+   "start": 1.6,
+   "end": 6.65,
+   "text": "لست متأكدا"
+  },
+  {
+   "start": 15.2,
+   "end": 19.5,
+   "text": "تحدي اليوم"
+  }
+ ],
+ "cta": [
+  20.5
+ ]
 }

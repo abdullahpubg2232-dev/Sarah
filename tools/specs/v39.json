@@ -5,7 +5,8 @@
  "hook": {
   "a": "THE OWNER OF THE SHOP",
   "question": "Who runs the shop? Say it in English!",
-  "end": 5.3
+  "end": 1.6,
+  "fast": true
  },
  "groups": [
   {
@@ -106,5 +107,20 @@
   }
  ],
  "watermark": "English Mastery with Sara",
- "followers": 494
+ "followers": 494,
+ "arabic_titles": [
+  {
+   "start": 1.6,
+   "end": 5.3,
+   "text": "صاحب المحل"
+  },
+  {
+   "start": 7.5,
+   "end": 14.85,
+   "text": "مجانا"
+  }
+ ],
+ "cta": [
+  20.8
+ ]
 }

@@ -3,8 +3,9 @@
  "footage_duration": 40.0,
  "hook": {
   "a": "TRAVEL ENGLISH",
-  "question": "3 phrases you need abroad \u2708\ufe0f",
-  "end": 7.5
+  "question": "3 phrases you need abroad ✈️",
+  "end": 1.6,
+  "fast": true
  },
  "groups": [
   {
@@ -183,5 +184,25 @@
  ],
  "watermark": "English Mastery with Sara",
  "followers": 494,
- "caption_style": "karaoke"
+ "caption_style": "karaoke",
+ "arabic_titles": [
+  {
+   "start": 1.6,
+   "end": 7.45,
+   "text": "أين الحمام؟"
+  },
+  {
+   "start": 11.1,
+   "end": 16.15,
+   "text": "الحساب من فضلك"
+  },
+  {
+   "start": 21.0,
+   "end": 27.75,
+   "text": "أين محطة القطار؟"
+  }
+ ],
+ "cta": [
+  33.2
+ ]
 }
