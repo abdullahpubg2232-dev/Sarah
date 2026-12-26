@@ -633,7 +633,17 @@ THEMES = {
              "#d81b60": "#6d3cff", "#e8590c": "#14b88a", "#fff1c9": "#dcfff2",
              "#141018": "#0d1533", "20, 16, 24": "13, 21, 51", "20,16,24": "13,21,51"},
 }
-th = THEMES.get(spec.get("theme", ""))
+def palette_map(pl):
+    """Build a colour swap from {accent, second, third, dark, cream, replay1, replay2} hex values."""
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    m = {}
+    for src, key in [("#ffd23f", "accent"), ("#ff3d7f", "second"), ("#ff9f43", "third"), ("#141018", "dark")]:
+        r, g, b = rgb(pl[key]); sr, sg, sb = rgb(src)
+        m[src] = pl[key]; m[f"{sr},{sg},{sb}"] = f"{r},{g},{b}"; m[f"{sr}, {sg}, {sb}"] = f"{r}, {g}, {b}"
+    m.update({"#fff1c9": pl["cream"], "#d81b60": pl["replay1"], "#e8590c": pl["replay2"],
+              "#ffe066": pl.get("light", pl["accent"]), "#ff9f1c": pl["third"], "#fff1a8": pl["cream"], "#ff8a00": pl["third"]})
+    return m
+th = palette_map(spec["theme"]) if isinstance(spec.get("theme"), dict) else THEMES.get(spec.get("theme", ""))
 if th:
     import re
     pat = re.compile("|".join(re.escape(k) for k in sorted(th, key=len, reverse=True)), re.I)

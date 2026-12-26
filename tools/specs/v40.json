@@ -173,7 +173,7 @@
    "end": 7.3,
    "label": "I DESERVE",
    "meaning": "I have the right to get it",
-   "color": "#4da3ff"
+   "color": "#6fa8dc"
   },
   {
    "num": "02",
@@ -181,7 +181,7 @@
    "end": 11.0,
    "label": "SALARY",
    "meaning": "the money you earn every month",
-   "color": "#2ecc71"
+   "color": "#ffb07a"
   },
   {
    "num": "03",
@@ -189,11 +189,11 @@
    "end": 25.6,
    "label": "QUIZ",
    "meaning": "answer in the comments",
-   "color": "#ff3d7f"
+   "color": "#e0875a"
   }
  ],
  "watermark": "English Mastery with Sara",
- "followers": 494,
+ "followers": 514,
  "caption_style": "karaoke",
  "arabic_titles": [
   {
@@ -225,7 +225,16 @@
  "cta": [
   17.4
  ],
- "theme": "mint",
+ "theme": {
+  "accent": "#ffb07a",
+  "second": "#6fa8dc",
+  "third": "#e0875a",
+  "dark": "#2a2020",
+  "cream": "#fbe8da",
+  "replay1": "#c96a43",
+  "replay2": "#5f8fb8",
+  "light": "#ffd3b0"
+ },
  "broll": [
   {
    "start": 5.5,
