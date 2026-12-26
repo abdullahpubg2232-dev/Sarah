@@ -343,6 +343,95 @@ js.append(f'    tl.fromTo("#replay-in", {{ opacity: 0, scale: 0.5, y: -60 }}, {{
 js.append(f'    tl.fromTo("#replay-ic", {{ rotation: 0 }}, {{ rotation: 360, duration: 0.8, ease: "power2.inOut" }}, {R0});')
 sfx.append(("replay", "whoosh", round(R0, 3), 0.35))
 
+# B-roll motion-graphic cutaways (spec "broll": [{start, end, kind, ...}]), shown over the
+# lower half while she explains in Darija (no captions then).
+BR_CSS = """
+    .br { position: absolute; left: 0; right: 0; top: 0; height: 3840px; }
+    .br-card { position: absolute; left: 260px; right: 260px; top: 2230px; padding: 60px 70px 70px; border-radius: 80px; text-align: center;
+      background: linear-gradient(160deg, rgba(20, 16, 24, 0.92), rgba(20, 16, 24, 0.82)); border: 8px solid #ffd23f;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 210, 63, 0.25); overflow: hidden; }
+    .br-lab { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 70px; letter-spacing: 14px; color: #ffd23f; line-height: 1; }
+    .br-ic { display: inline-block; font-size: 220px; line-height: 1.1; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5)); }
+    .br-num { position: relative; height: 230px; margin-top: 10px; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 210px; line-height: 230px; color: #ffffff; }
+    .br-num span { position: absolute; left: 0; right: 0; top: 0; }
+    .br-sub { margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 70px; color: rgba(255, 255, 255, 0.85); line-height: 1.2; }
+    .br-coin { position: absolute; top: 2050px; font-size: 130px; line-height: 1; }
+    .br-bars { position: relative; height: 720px; margin-top: 40px; }
+    .br-bar { position: absolute; bottom: 110px; width: 360px; border-radius: 40px 40px 14px 14px; transform-origin: 50% 100%; }
+    .br-b1 { left: 120px; height: 300px; background: rgba(255, 255, 255, 0.35); }
+    .br-b2 { right: 120px; height: 600px; background: linear-gradient(0deg, #ff9f43, #ffd23f); box-shadow: 0 0 60px rgba(255, 210, 63, 0.45); }
+    .br-bl { position: absolute; bottom: 0; width: 360px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; letter-spacing: 6px; color: #ffffff; line-height: 90px; }
+    .br-arrow { position: absolute; left: 50%; top: 40px; margin-left: -110px; font-size: 220px; line-height: 1; }
+    .br-rays { position: absolute; left: 50%; top: 50%; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; opacity: 0.22;
+      background: repeating-conic-gradient(#ffd23f 0deg 10deg, rgba(0, 0, 0, 0) 10deg 30deg); border-radius: 50%; }
+    .br-big { position: relative; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.1; color: #ffffff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+    .br-cm { position: relative; text-align: left; padding: 46px 50px; border-radius: 50px; background: rgba(255, 255, 255, 0.97); }
+    .br-av { display: inline-block; width: 120px; height: 120px; border-radius: 50%; vertical-align: middle; background: linear-gradient(135deg, #ffd23f, #ff3d7f); }
+    .br-nm { display: inline-block; margin-left: 30px; vertical-align: middle; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 60px; color: #141018; }
+    .br-tx { margin-top: 30px; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 84px; color: #141018; line-height: 1.25; white-space: nowrap; }
+    .br-tx span { opacity: 0; }
+    .br-cur { display: inline-block; width: 10px; height: 84px; margin-left: 6px; vertical-align: -10px; background: #ff3d7f; }
+    .br-down { display: inline-block; margin-top: 40px; font-size: 150px; line-height: 1; }
+    .br-tv { position: relative; margin: 20px auto 0; width: 900px; height: 560px; border-radius: 50px; border: 26px solid #141018; overflow: hidden;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 6px, rgba(0, 0, 0, 0.18) 6px 12px), linear-gradient(135deg, #4da3ff, #ff3d7f); }
+    .br-q { position: absolute; left: 0; right: 0; top: 70px; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 330px; line-height: 1; color: #ffffff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+    .br-rm { position: absolute; font-size: 200px; line-height: 1; }
+"""
+for i, b in enumerate(spec.get("broll", [])):
+    a0, a1, kind, bid = b["start"], b["end"], b["kind"], f"br{i}"
+    out = round(a1 - 0.25, 3)
+    inner, bj = "", []
+    if kind == "count":
+        steps = b["steps"]
+        nums = "".join(f'<span id="{bid}-n{k}">{v}</span>' for k, v in enumerate(steps))
+        coins = "".join(f'<span id="{bid}-c{k}" class="br-coin" style="left: {300 + k * 280}px" data-layout-ignore>{b.get("coin", "🪙")}</span>' for k in range(6))
+        inner = f'''<div id="{bid}-card" class="br-card"><div class="br-lab">{b["label"]}</div><div id="{bid}-ic" class="br-ic">{b["icon"]}</div><div class="br-num">{nums}</div><div class="br-sub">{b["sub"]}</div></div>{coins}'''
+        bj.append(f'    tl.set("#{bid} .br-num span", {{ opacity: 0 }}, {a0});')
+        dt = min(0.45, (a1 - a0 - 1.2) / max(1, len(steps)))
+        for k in range(len(steps)):
+            t = round(a0 + 0.45 + k * dt, 3)
+            bj.append(f'    tl.fromTo("#{bid}-n{k}", {{ opacity: 0, y: 120, scale: 0.7 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.5)" }}, {t});')
+            if k < len(steps) - 1:
+                bj.append(f'    tl.to("#{bid}-n{k}", {{ opacity: 0, y: -120, duration: 0.18, ease: "power2.in" }}, {round(t + dt - 0.05, 3)});')
+            sfx.append((f"{bid}-t{k}", "pop2" if k < len(steps) - 1 else "ding", round(t, 3), 0.35))
+        for k in range(6):
+            t = round(a0 + 0.3 + k * 0.12, 3)
+            bj.append(f'    tl.fromTo("#{bid}-c{k}", {{ opacity: 0, y: -500, rotation: -40 }}, {{ opacity: 1, y: {930 + (k % 3) * 50}, rotation: {30 * (1 if k % 2 else -1)}, duration: 0.6, ease: "bounce.out" }}, {t});')
+            bj.append(f'    tl.to("#{bid}-c{k}", {{ opacity: 0, y: 1500, duration: 0.5, ease: "power2.in" }}, {round(out - 0.3, 3)});')
+        bj.append(f'    tl.to("#{bid}-ic", {{ rotation: 8, scale: 1.08, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: {int((a1 - a0) / 0.3) - 2} }}, {round(a0 + 0.4, 3)});')
+    elif kind == "bars":
+        inner = f'''<div id="{bid}-card" class="br-card"><div class="br-lab">{b["label"]}</div><div class="br-bars"><div id="{bid}-b1" class="br-bar br-b1"></div><div id="{bid}-b2" class="br-bar br-b2"></div><div class="br-bl" style="left: 120px">{b["l1"]}</div><div class="br-bl" style="right: 120px">{b["l2"]}</div><div id="{bid}-ar" class="br-arrow">📈</div></div><div class="br-sub">{b["sub"]}</div></div>'''
+        bj += [f'    tl.fromTo("#{bid}-b1", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.5, ease: "power3.out" }}, {round(a0 + 0.35, 3)});',
+               f'    tl.fromTo("#{bid}-b2", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.6)" }}, {round(a0 + 0.8, 3)});',
+               f'    tl.fromTo("#{bid}-ar", {{ opacity: 0, scale: 0, rotation: -30 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(3)" }}, {round(a0 + 1.4, 3)});',
+               f'    tl.to("#{bid}-ar", {{ y: -30, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: {max(1, int((a1 - a0 - 2) / 0.35))} }}, {round(a0 + 1.8, 3)});']
+        sfx += [(f"{bid}-w", "whoosh", round(a0 + 0.75, 3), 0.3), (f"{bid}-d", "ding", round(a0 + 1.4, 3), 0.35)]
+    elif kind == "badge":
+        inner = f'''<div id="{bid}-card" class="br-card"><div id="{bid}-rays" class="br-rays"></div><div id="{bid}-ic" class="br-ic">{b["icon"]}</div><div class="br-big">{b["text"]}</div><div class="br-sub">{b["sub"]}</div></div>'''
+        bj += [f'    tl.fromTo("#{bid}-rays", {{ rotation: 0 }}, {{ rotation: 90, duration: {round(a1 - a0, 3)}, ease: "none" }}, {a0});',
+               f'    tl.fromTo("#{bid}-ic", {{ scale: 0, rotation: -30 }}, {{ scale: 1, rotation: 0, duration: 0.45, ease: "back.out(3)" }}, {round(a0 + 0.2, 3)});']
+        sfx.append((f"{bid}-d", "ding", round(a0 + 0.25, 3), 0.35))
+    elif kind == "comment":
+        chars = "".join(f'<span id="{bid}-k{k}">{"&nbsp;" if ch == " " else ch}</span>' for k, ch in enumerate(b["text"]))
+        inner = f'''<div id="{bid}-card" class="br-card"><div class="br-lab">{b["label"]}</div><div class="br-cm" style="margin-top: 40px"><span class="br-av"></span><span class="br-nm">{b.get("name", "You")}</span><div class="br-tx">{chars}<span id="{bid}-cur" class="br-cur" style="opacity: 1"></span></div></div><div id="{bid}-dn" class="br-down">👇</div></div>'''
+        n = len(b["text"]); ty = min(0.06, (a1 - a0 - 1.5) / max(1, n))
+        for k in range(n):
+            bj.append(f'    tl.set("#{bid}-k{k}", {{ opacity: 1 }}, {round(a0 + 0.5 + k * ty, 3)});')
+        bj += [f'    tl.to("#{bid}-cur", {{ opacity: 0, duration: 0.01, yoyo: true, repeat: {int((a1 - a0) / 0.25)}, repeatDelay: 0.24 }}, {a0});',
+               f'    tl.fromTo("#{bid}-dn", {{ y: -20 }}, {{ y: 30, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: {int((a1 - a0) / 0.3)} }}, {a0});']
+        sfx.append((f"{bid}-c", "click", round(a0 + 0.5, 3), 0.4))
+    elif kind == "tv":
+        inner = f'''<div id="{bid}-card" class="br-card"><div class="br-lab">{b["label"]}</div><div class="br-tv"><div id="{bid}-q" class="br-q">?</div></div><span id="{bid}-rm" class="br-rm" style="left: 120px; top: 560px" data-layout-ignore>{b.get("icon", "🔍")}</span><div class="br-sub">{b["sub"]}</div></div>'''
+        bj += [f'    tl.fromTo("#{bid}-q", {{ scale: 0.6, rotation: -15 }}, {{ scale: 1.1, rotation: 15, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: {int((a1 - a0) / 0.4)} }}, {a0});',
+               f'    tl.fromTo("#{bid}-rm", {{ x: 0, y: 0 }}, {{ x: 1100, y: -120, duration: {round((a1 - a0) / 2, 3)}, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {a0});']
+    html.append(f'''    <div id="{bid}" class="clip br" data-start="{a0}" data-duration="{round(a1 - a0, 3)}" data-track-index="4">
+      {inner}
+    </div>''')
+    js.append(f'    tl.fromTo("#{bid}-card", {{ opacity: 0, y: 500, scale: 0.8, rotation: -4 }}, {{ opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }}, {a0});')
+    js += bj
+    js.append(f'    tl.to("#{bid}-card", {{ opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }}, {out});')
+    sfx.append((f"{bid}-in", "whoosh", round(a0 - 0.05, 3), 0.3))
+
 cap = f'''<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
@@ -421,6 +510,7 @@ cap = f'''<template>
     }}
     .gsw {{ position: absolute; left: 50%; margin-left: -500px; bottom: -70px; }}
     .gstar {{ position: absolute; left: 50%; top: 50%; margin-left: -36px; margin-top: -36px; width: 72px; height: 72px; background: #ffd23f; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; }}
+{BR_CSS}
   </style>
   <div id="root" data-composition-id="captions" data-width="2160" data-height="3840">
     <svg width="0" height="0" style="position: absolute"><defs><linearGradient id="gGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#ffd23f" /><stop offset="55%" stop-color="#ff9f43" /><stop offset="100%" stop-color="#ff3d7f" /></linearGradient></defs></svg>
@@ -534,3 +624,20 @@ idx = f'''<!doctype html>
 '''
 open(f"{P}/index.html", "w").write(idx)
 print(json.dumps({"total": TOTAL, "replay_start": R0, "follow": round(FOLLOW, 3), "groups": len(groups), "replay_groups": len(rgroups)}))
+
+# Colour theme: swap the default palette (fonts untouched) in every generated file.
+THEMES = {
+    "mint": {"#ffd23f": "#3ef0b4", "255,210,63": "62,240,180", "255, 210, 63": "62, 240, 180",
+             "#ff3d7f": "#8b5cff", "255,61,127": "139,92,255", "255, 61, 127": "139, 92, 255",
+             "#ff9f43": "#ffb020", "255,159,67": "255,176,32", "255, 159, 67": "255, 176, 32",
+             "#d81b60": "#6d3cff", "#e8590c": "#14b88a", "#fff1c9": "#dcfff2",
+             "#141018": "#0d1533", "20, 16, 24": "13, 21, 51", "20,16,24": "13,21,51"},
+}
+th = THEMES.get(spec.get("theme", ""))
+if th:
+    import re
+    pat = re.compile("|".join(re.escape(k) for k in sorted(th, key=len, reverse=True)), re.I)
+    for fp in [f"{P}/index.html"] + [f"{P}/compositions/{f}" for f in os.listdir(f"{P}/compositions")]:
+        txt = open(fp).read()
+        open(fp, "w").write(pat.sub(lambda m: th[m.group(0).lower()], txt))
+
