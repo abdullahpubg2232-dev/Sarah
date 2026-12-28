@@ -2,7 +2,7 @@
  "project": "/home/user/Sarah/hf-moles-video",
  "footage_duration": 29.3,
  "hook": {
-  "a": "I HAVE MOLES ON MY FACE",
+  "a": "I HAVE MOLES IN MY FACE",
   "start": 1.2,
   "end": 2.8,
   "fast": true,
@@ -72,7 +72,7 @@
      10.35
     ],
     [
-     "on",
+     "in",
      11.4
     ],
     [
@@ -130,7 +130,7 @@
    ],
    "words": [
     [
-     "on",
+     "in",
      17.45
     ],
     [
@@ -169,7 +169,7 @@
    "num": "02",
    "start": 10.2,
    "end": 18.5,
-   "label": "ON MY FACE",
+   "label": "IN MY FACE",
    "meaning": "where they are",
    "color": "#d98a9b"
   },
