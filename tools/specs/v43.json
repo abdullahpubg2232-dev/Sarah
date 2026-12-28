@@ -1,0 +1,278 @@
+{
+ "project": "/home/user/Sarah/hf-moles-video",
+ "footage_duration": 29.3,
+ "hook": {
+  "a": "I HAVE MOLES ON MY FACE",
+  "start": 1.2,
+  "end": 2.8,
+  "fast": true,
+  "question": ""
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "kind": "sent",
+   "key": [
+    "have"
+   ],
+   "words": [
+    [
+     "I",
+     4.5
+    ],
+    [
+     "have",
+     4.75
+    ]
+   ],
+   "end": 5.15,
+   "emoji": "🙋‍♀️"
+  },
+  {
+   "id": "m1",
+   "kind": "sent",
+   "key": [
+    "moles"
+   ],
+   "words": [
+    [
+     "moles",
+     6.3
+    ]
+   ],
+   "end": 6.85,
+   "emoji": "🟤"
+  },
+  {
+   "id": "m2",
+   "kind": "sent",
+   "key": [
+    "moles"
+   ],
+   "words": [
+    [
+     "moles",
+     7.45
+    ]
+   ],
+   "end": 7.9,
+   "emoji": "🟤",
+   "big": true
+  },
+  {
+   "id": "m3",
+   "kind": "sent",
+   "key": [
+    "moles",
+    "face"
+   ],
+   "words": [
+    [
+     "moles",
+     10.35
+    ],
+    [
+     "on",
+     11.4
+    ],
+    [
+     "my",
+     11.66
+    ],
+    [
+     "face.",
+     11.86
+    ]
+   ],
+   "end": 12.2,
+   "emoji": "😊"
+  },
+  {
+   "id": "g2",
+   "kind": "sent",
+   "key": [
+    "have"
+   ],
+   "words": [
+    [
+     "I",
+     14.1
+    ],
+    [
+     "have",
+     14.4
+    ]
+   ],
+   "end": 14.75,
+   "emoji": "🙋‍♀️"
+  },
+  {
+   "id": "m4",
+   "kind": "sent",
+   "key": [
+    "moles"
+   ],
+   "words": [
+    [
+     "moles",
+     15.85
+    ]
+   ],
+   "end": 16.4,
+   "emoji": "🟤",
+   "big": true
+  },
+  {
+   "id": "f1",
+   "kind": "sent",
+   "key": [
+    "face"
+   ],
+   "words": [
+    [
+     "on",
+     17.45
+    ],
+    [
+     "my",
+     17.68
+    ],
+    [
+     "face.",
+     17.88
+    ]
+   ],
+   "end": 18.15,
+   "emoji": "😊"
+  }
+ ],
+ "replay": [
+  [
+   4.4,
+   5.2
+  ],
+  [
+   10.3,
+   12.2
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 4.35,
+   "end": 9.9,
+   "label": "MOLES",
+   "meaning": "small dark spots on the skin",
+   "color": "#f2b35e"
+  },
+  {
+   "num": "02",
+   "start": 10.2,
+   "end": 18.5,
+   "label": "ON MY FACE",
+   "meaning": "where they are",
+   "color": "#d98a9b"
+  },
+  {
+   "num": "03",
+   "start": 19.2,
+   "end": 26.2,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#c9743f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 514,
+ "caption_style": "karaoke",
+ "theme": {
+  "accent": "#f2b35e",
+  "second": "#d98a9b",
+  "third": "#c9743f",
+  "dark": "#0e1626",
+  "cream": "#f4ead9",
+  "light": "#ffdca3",
+  "replay1": "#b8622f",
+  "replay2": "#d99a45"
+ },
+ "cap_shift": 420,
+ "no_vignette": true,
+ "broll": [
+  {
+   "start": 2.85,
+   "end": 4.25,
+   "kind": "art",
+   "art": "moles",
+   "label": "HOW DO YOU SAY IT?",
+   "sub": "in English 🤔"
+  },
+  {
+   "start": 8.25,
+   "end": 10.1,
+   "kind": "art",
+   "art": "moles",
+   "label": "MOLES",
+   "sub": "small dark spots on the skin"
+  },
+  {
+   "start": 20.6,
+   "end": 24.4,
+   "kind": "art",
+   "art": "nomoles",
+   "label": "QUIZ TIME",
+   "sub": "How do you say it with NO moles?"
+  },
+  {
+   "start": 24.5,
+   "end": 26.25,
+   "kind": "comment",
+   "label": "YOUR TURN",
+   "name": "You",
+   "text": "My answer... ✍️"
+  }
+ ],
+ "cta": [
+  26.45
+ ],
+ "salam": {
+  "start": 0.6,
+  "end": 1.2
+ },
+ "arabic_titles": [
+  {
+   "start": 2.8,
+   "end": 4.35,
+   "text": ""
+  },
+  {
+   "start": 5.4,
+   "end": 6.15,
+   "text": ""
+  },
+  {
+   "start": 8.15,
+   "end": 10.2,
+   "text": ""
+  },
+  {
+   "start": 12.45,
+   "end": 13.95,
+   "text": ""
+  },
+  {
+   "start": 15.0,
+   "end": 15.7,
+   "text": ""
+  },
+  {
+   "start": 16.65,
+   "end": 17.3,
+   "text": ""
+  },
+  {
+   "start": 18.4,
+   "end": 29.25,
+   "text": ""
+  }
+ ]
+}

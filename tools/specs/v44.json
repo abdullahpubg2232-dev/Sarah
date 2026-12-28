@@ -1,0 +1,150 @@
+{
+ "project": "/home/user/Sarah/hf-browneyes-video",
+ "footage_duration": 15.1,
+ "hook": {
+  "a": "MY EYES ARE BROWN",
+  "start": 0.05,
+  "end": 1.65,
+  "fast": true,
+  "question": ""
+ },
+ "groups": [
+  {
+   "id": "e1",
+   "kind": "sent",
+   "key": [
+    "eyes",
+    "brown"
+   ],
+   "words": [
+    [
+     "My",
+     2.7
+    ],
+    [
+     "eyes",
+     3.05
+    ],
+    [
+     "are",
+     3.38
+    ],
+    [
+     "brown.",
+     3.66
+    ]
+   ],
+   "end": 3.92,
+   "emoji": "👁️"
+  },
+  {
+   "id": "e2",
+   "kind": "sent",
+   "key": [
+    "eyes",
+    "brown"
+   ],
+   "words": [
+    [
+     "My",
+     4.38
+    ],
+    [
+     "eyes",
+     4.8
+    ],
+    [
+     "are",
+     5.3
+    ],
+    [
+     "brown.",
+     5.68
+    ]
+   ],
+   "end": 6.05,
+   "emoji": "🤎",
+   "big": true
+  }
+ ],
+ "replay": [
+  [
+   2.6,
+   4.0
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 2.5,
+   "end": 6.25,
+   "label": "MY EYES",
+   "meaning": "the color is brown",
+   "color": "#f2b35e"
+  },
+  {
+   "num": "02",
+   "start": 8.05,
+   "end": 11.2,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#c9743f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 514,
+ "caption_style": "karaoke",
+ "theme": {
+  "accent": "#f2b35e",
+  "second": "#d98a9b",
+  "third": "#c9743f",
+  "dark": "#0e1626",
+  "cream": "#f4ead9",
+  "light": "#ffdca3",
+  "replay1": "#b8622f",
+  "replay2": "#d99a45"
+ },
+ "cap_shift": 420,
+ "no_vignette": true,
+ "broll": [
+  {
+   "start": 6.35,
+   "end": 8.0,
+   "kind": "art",
+   "art": "eye",
+   "label": "BROWN EYES",
+   "sub": "brown = the color of coffee ☕"
+  },
+  {
+   "start": 8.1,
+   "end": 10.05,
+   "kind": "art",
+   "art": "brows",
+   "label": "QUIZ TIME",
+   "sub": "What about my eyebrows?"
+  },
+  {
+   "start": 10.1,
+   "end": 11.3,
+   "kind": "comment",
+   "label": "YOUR TURN",
+   "name": "You",
+   "text": "My... ✍️"
+  }
+ ],
+ "cta": [
+  11.48
+ ],
+ "arabic_titles": [
+  {
+   "start": 1.65,
+   "end": 2.55,
+   "text": ""
+  },
+  {
+   "start": 6.3,
+   "end": 15.05,
+   "text": ""
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "project": "/home/user/Sarah/hf-beanie-video",
+ "footage_duration": 25.2,
+ "hook": {
+  "a": "I'M WEARING A SKULL BEANIE",
+  "start": 1.7,
+  "end": 3.3,
+  "fast": true,
+  "question": ""
+ },
+ "groups": [
+  {
+   "id": "w1",
+   "kind": "sent",
+   "key": [
+    "wearing"
+   ],
+   "words": [
+    [
+     "I'm",
+     5.8
+    ],
+    [
+     "wearing",
+     6.08
+    ]
+   ],
+   "end": 6.6,
+   "emoji": "🧥"
+  },
+  {
+   "id": "w2",
+   "kind": "sent",
+   "key": [
+    "skull"
+   ],
+   "words": [
+    [
+     "I'm",
+     7.64
+    ],
+    [
+     "wearing",
+     8.08
+    ],
+    [
+     "a",
+     9.38
+    ],
+    [
+     "skull",
+     9.66
+    ]
+   ],
+   "end": 10.15,
+   "emoji": "💀"
+  },
+  {
+   "id": "k1",
+   "kind": "sent",
+   "key": [
+    "skull"
+   ],
+   "words": [
+    [
+     "skull",
+     10.6
+    ]
+   ],
+   "end": 11.0,
+   "emoji": "💀"
+  },
+  {
+   "id": "b1",
+   "kind": "sent",
+   "key": [
+    "beanie"
+   ],
+   "words": [
+    [
+     "beanie",
+     12.62
+    ]
+   ],
+   "end": 13.15,
+   "emoji": "❄️"
+  },
+  {
+   "id": "s1",
+   "kind": "sent",
+   "key": [
+    "beanie"
+   ],
+   "words": [
+    [
+     "skull",
+     14.65
+    ],
+    [
+     "beanie",
+     15.8
+    ]
+   ],
+   "end": 16.12,
+   "emoji": "💀"
+  },
+  {
+   "id": "s2",
+   "kind": "sent",
+   "key": [
+    "beanie"
+   ],
+   "words": [
+    [
+     "skull",
+     16.55
+    ],
+    [
+     "beanie",
+     17.15
+    ]
+   ],
+   "end": 17.7,
+   "emoji": "💀",
+   "big": true
+  }
+ ],
+ "replay": [
+  [
+   7.55,
+   10.2
+  ],
+  [
+   12.55,
+   13.1
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 5.65,
+   "end": 10.4,
+   "label": "I'M WEARING",
+   "meaning": "I have it on my body now",
+   "color": "#f2b35e"
+  },
+  {
+   "num": "02",
+   "start": 10.5,
+   "end": 17.9,
+   "label": "SKULL BEANIE",
+   "meaning": "a warm hat with a skull",
+   "color": "#d98a9b"
+  },
+  {
+   "num": "03",
+   "start": 18.2,
+   "end": 23.9,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#c9743f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 514,
+ "caption_style": "karaoke",
+ "theme": {
+  "accent": "#f2b35e",
+  "second": "#d98a9b",
+  "third": "#c9743f",
+  "dark": "#0e1626",
+  "cream": "#f4ead9",
+  "light": "#ffdca3",
+  "replay1": "#b8622f",
+  "replay2": "#d99a45"
+ },
+ "cap_shift": 420,
+ "no_vignette": true,
+ "broll": [
+  {
+   "start": 3.4,
+   "end": 5.5,
+   "kind": "art",
+   "art": "beanie",
+   "label": "HOW DO YOU SAY IT?",
+   "sub": "in English 🤔"
+  },
+  {
+   "start": 11.3,
+   "end": 12.42,
+   "kind": "art",
+   "art": "skull",
+   "label": "SKULL",
+   "sub": "the bones of the head"
+  },
+  {
+   "start": 13.45,
+   "end": 14.48,
+   "kind": "art",
+   "art": "beanie",
+   "label": "BEANIE",
+   "sub": "a soft, warm hat"
+  },
+  {
+   "start": 18.4,
+   "end": 22.0,
+   "kind": "art",
+   "art": "cap",
+   "label": "QUIZ TIME",
+   "sub": "How do you say it in English?"
+  },
+  {
+   "start": 22.1,
+   "end": 24.9,
+   "kind": "comment",
+   "label": "YOUR TURN",
+   "name": "You",
+   "text": "I'm wearing a ____ 🧢"
+  }
+ ],
+ "salam": {
+  "start": 1.05,
+  "end": 1.7
+ },
+ "arabic_titles": [
+  {
+   "start": 3.3,
+   "end": 5.65,
+   "text": ""
+  },
+  {
+   "start": 6.85,
+   "end": 7.49,
+   "text": ""
+  },
+  {
+   "start": 11.25,
+   "end": 12.47,
+   "text": ""
+  },
+  {
+   "start": 13.4,
+   "end": 14.5,
+   "text": ""
+  },
+  {
+   "start": 17.95,
+   "end": 25.15,
+   "text": ""
+  }
+ ]
+}

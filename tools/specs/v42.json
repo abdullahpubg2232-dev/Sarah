@@ -1,0 +1,183 @@
+{
+ "project": "/home/user/Sarah/hf-curlyhair-video",
+ "footage_duration": 18.35,
+ "hook": {
+  "a": "I HAVE CURLY HAIR",
+  "start": 0.05,
+  "end": 1.65,
+  "fast": true,
+  "question": ""
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "kind": "sent",
+   "key": [
+    "curly",
+    "hair"
+   ],
+   "words": [
+    [
+     "I",
+     3.35
+    ],
+    [
+     "have",
+     3.65
+    ],
+    [
+     "curly",
+     4.28
+    ],
+    [
+     "hair.",
+     4.6
+    ]
+   ],
+   "end": 5.05,
+   "emoji": "👩‍🦱"
+  },
+  {
+   "id": "g2",
+   "kind": "sent",
+   "key": [
+    "have"
+   ],
+   "words": [
+    [
+     "I",
+     5.6
+    ],
+    [
+     "have",
+     5.82
+    ]
+   ],
+   "end": 6.1,
+   "emoji": "🙋‍♀️"
+  },
+  {
+   "id": "c1",
+   "kind": "sent",
+   "key": [
+    "curly"
+   ],
+   "words": [
+    [
+     "curly",
+     7.08
+    ]
+   ],
+   "end": 7.5,
+   "emoji": "➰"
+  },
+  {
+   "id": "h1",
+   "kind": "sent",
+   "key": [
+    "hair"
+   ],
+   "words": [
+    [
+     "hair",
+     8.35
+    ]
+   ],
+   "end": 8.75,
+   "emoji": "💇‍♀️"
+  }
+ ],
+ "replay": [
+  [
+   3.25,
+   5.1
+  ]
+ ],
+ "sections": [
+  {
+   "num": "01",
+   "start": 3.2,
+   "end": 6.4,
+   "label": "I HAVE",
+   "meaning": "it is mine",
+   "color": "#f2b35e"
+  },
+  {
+   "num": "02",
+   "start": 6.9,
+   "end": 9.1,
+   "label": "CURLY HAIR",
+   "meaning": "hair full of curls",
+   "color": "#d98a9b"
+  },
+  {
+   "num": "03",
+   "start": 9.3,
+   "end": 12.9,
+   "label": "QUIZ",
+   "meaning": "answer in the comments",
+   "color": "#c9743f"
+  }
+ ],
+ "watermark": "English Mastery with Sara",
+ "followers": 514,
+ "caption_style": "karaoke",
+ "theme": {
+  "accent": "#f2b35e",
+  "second": "#d98a9b",
+  "third": "#c9743f",
+  "dark": "#0e1626",
+  "cream": "#f4ead9",
+  "light": "#ffdca3",
+  "replay1": "#b8622f",
+  "replay2": "#d99a45"
+ },
+ "cap_shift": 420,
+ "no_vignette": true,
+ "broll": [
+  {
+   "start": 1.7,
+   "end": 3.1,
+   "kind": "art",
+   "art": "curls",
+   "label": "HOW DO YOU SAY IT?",
+   "sub": "in English 🤔"
+  },
+  {
+   "start": 9.35,
+   "end": 12.85,
+   "kind": "art",
+   "art": "straight",
+   "label": "QUIZ TIME",
+   "sub": "How do you say this hair?"
+  },
+  {
+   "start": 16.15,
+   "end": 18.2,
+   "kind": "comment",
+   "label": "YOUR TURN",
+   "name": "You",
+   "text": "I have ____ hair ✍️"
+  }
+ ],
+ "cta": [
+  13.1
+ ],
+ "arabic_titles": [
+  {
+   "start": 1.65,
+   "end": 3.2,
+   "text": ""
+  },
+  {
+   "start": 6.35,
+   "end": 6.93,
+   "text": ""
+  },
+  {
+   "start": 9.0,
+   "end": 18.3,
+   "text": ""
+  }
+ ]
+}

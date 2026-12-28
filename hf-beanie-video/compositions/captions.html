@@ -1,0 +1,391 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; top: 0; height: 3840px; overflow: visible; }
+    .cap-in { position: absolute; left: 160px; right: 160px; top: 2500px; text-align: center; }
+    .cline { position: relative; display: inline; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.34; }
+    .cap-in.fast { top: 1900px; }
+    .cap-in.fast .cline { font-size: 104px; font-weight: 800; line-height: 1.3; }
+    .cw { position: relative; display: inline-block; margin: 0 6px; }
+    @font-face { font-family: "Cairo"; src: url("assets/fonts/cairo-900.woff2") format("woff2"); font-weight: 900; }
+    #hk2-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    #hk2-tag { position: absolute; left: 0; right: 0; top: 1980px; text-align: center; }
+    #hk2-tag-in { display: inline-block; padding: 20px 60px; border-radius: 999px; background: #0e1626; color: #f2b35e; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; letter-spacing: 12px; line-height: 1; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+    #hk2-title { position: absolute; left: 0; right: 0; top: 2150px; text-align: center; white-space: nowrap; }
+    #hk2-box { position: relative; display: inline-block; overflow: hidden; padding: 34px 70px 38px; border-radius: 48px; background: #f2b35e; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+    #hk2-t { position: relative; display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -2px; color: #0e1626; }
+    #hk2-shine { position: absolute; top: -40px; bottom: -40px; left: 50%; width: 260px; margin-left: -130px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); }
+    .ar-head { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
+    .ar-h { display: inline-block; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.35; color: #ffffff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 14px 40px rgba(0, 0, 0, 0.65); }
+    .ar-line { width: 520px; height: 18px; margin: 4px auto 0; border-radius: 9px; background: #f2b35e; transform-origin: 50% 50%; }
+    .ar-tag-old { display: none; }
+    .ar-tag-old span { display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(14, 22, 38, 0.85); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; }
+    .ar-box-row { position: absolute; left: 0; right: 0; top: 2370px; text-align: center; }
+    .ar-box { display: inline-block; padding: 18px 64px 36px; border-radius: 40px; background: #f2b35e; color: #0e1626; font-family: "Cairo", sans-serif; font-weight: 900; font-size: 170px; line-height: 1.3; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .ct-row { position: absolute; left: 0; right: 0; top: 2380px; text-align: center; }
+    .ct-card { display: inline-block; padding: 34px 40px; border-radius: 60px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+    .ct-btn { position: relative; display: inline-block; margin: 0 18px; padding: 30px 64px; border-radius: 40px; background: #e7ecf3; color: #0e1626; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 92px; line-height: 1; vertical-align: middle; }
+    .ct-ic { display: inline-block; }
+    .ct-fol { min-width: 620px; text-align: center; }
+    .ct-f2 { position: absolute; left: 0; right: 0; top: 30px; text-align: center; opacity: 0; }
+    .ct-heart { position: absolute; left: 50%; top: 40px; margin-left: -40px; font-size: 90px; color: #d98a9b; opacity: 0; }
+    .ct-hand { position: absolute; left: 50%; top: 120px; margin-left: -70px; font-size: 170px; opacity: 0; }
+    .sl-sub { margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 56px; letter-spacing: 14px; color: #ffffff; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6); }
+    .cemo-row { position: absolute; left: 0; right: 0; top: 2220px; text-align: center; }
+    .cemo { display: inline-block; font-size: 190px; line-height: 1; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45)); }
+    .lang-top { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+    .lang-ar { display: inline-block; padding: 14px 44px; border-radius: 999px; background: rgba(14, 22, 38, 0.82); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+    .ltag { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+    .ltag span { display: inline-block; padding: 14px 44px; border-radius: 999px; background: #f2b35e; color: #0e1626; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; letter-spacing: 8px; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+    .pill { position: absolute; left: -24px; right: -24px; top: 14px; bottom: 6px; border-radius: 34px; background: #f2b35e; }
+    .pill.key { background: linear-gradient(135deg, #ffdca3, #c9743f); }
+    .ct { position: relative; color: #ffffff; text-shadow: 0 8px 34px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.5); }
+    .cstrike { position: absolute; left: -30px; right: -30px; top: 50%; height: 30px; margin-top: -15px; border-radius: 15px; background: #ff3b30; transform-origin: 0 50%; }
+    .clab { position: absolute; left: 0; right: 0; top: 1540px; width: fit-content; margin: 0 auto; padding: 18px 50px; border-radius: 999px; background: #e0241b; text-align: center; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 76px; letter-spacing: 6px; line-height: 1.2; color: #ffffff; }
+    .big-in { position: absolute; left: 0; right: 0; top: 0; height: 3840px; }
+    .bigw { position: absolute; left: 0; right: 0; top: 2420px; text-align: center; font-family: "Poppins", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -4px; opacity: 0; }
+    .bigw span { color: #ffffff; text-shadow: 0 14px 50px rgba(0, 0, 0, 0.6), 0 3px 6px rgba(0, 0, 0, 0.45); }
+    .bigw.key span { background: linear-gradient(180deg, #f4ead9 0%, #f2b35e 45%, #c9743f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.55)); }
+    .kara-row { position: absolute; left: 0; right: 0; top: 2860px; text-align: center; }
+    .kara { display: inline-block; max-width: 1840px; padding: 26px 56px; border-radius: 60px; background: rgba(11, 11, 11, 0.6); font-family: "Poppins", sans-serif; font-weight: 800; font-size: 84px; line-height: 1.3; }
+    .kw { display: inline-block; color: rgba(255, 255, 255, 0.45); }
+    #hook { position: absolute; left: 0; right: 0; top: 0; height: 3840px; }
+    #hk-kick { position: absolute; left: 0; right: 0; top: 1480px; text-align: center; }
+    #hk-kick-in { display: inline-block; padding: 22px 64px; background: #f2b35e; color: #0b0b0b; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 74px; letter-spacing: 12px; line-height: 1; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    #hk-title { position: absolute; left: 0; right: 0; top: 1700px; text-align: center; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; }
+    .hk-w { display: inline-block; font-size: 260px; letter-spacing: -6px; color: #ffffff; text-shadow: 0 16px 50px rgba(0, 0, 0, 0.6); }
+    #hk-vs { display: inline-block; margin: 0 40px; font-family: "Playfair Display", serif; font-style: italic; font-size: 200px; background: linear-gradient(100deg, #f2b35e, #c9743f 50%, #d98a9b); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(0, 0, 0, 0.8)); }
+    #hk-l2 { position: absolute; left: 0; right: 0; top: 1990px; text-align: center; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 1; }
+    #hk-vs2 { display: inline-block; margin: 0 40px; font-family: "Playfair Display", serif; font-style: italic; font-size: 200px; background: linear-gradient(100deg, #f2b35e, #c9743f 50%, #d98a9b); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(0, 0, 0, 0.8)); }
+    #hk-q { position: absolute; left: 0; right: 0; top: 2030px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 96px; line-height: 1.2; color: #f2b35e; text-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 8px 30px rgba(0, 0, 0, 0.7); }
+    #replay-tag { position: absolute; left: 0; right: 0; top: 0; height: 3840px; }
+    #replay-in {
+      position: absolute; left: 0; right: 0; top: 520px; margin: 0 auto; width: 1500px; padding: 34px 0; border-radius: 999px; text-align: center;
+      background: linear-gradient(100deg, #b8622f, #d99a45); font-family: "Poppins", sans-serif; font-weight: 900; font-size: 92px; line-height: 1; color: #fff;
+      box-shadow: 0 30px 80px rgba(217, 138, 155, 0.45);
+    }
+    #replay-ic { display: inline-block; }
+    .g-in { position: absolute; left: 140px; right: 140px; top: 1720px; text-align: center; }
+    .gline { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.25; color: #ffffff; }
+    .gl { display: inline-block; text-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+    .gk {
+      display: inline-block; padding: 0 24px 20px; font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: 250px; line-height: 1.05;
+      background: linear-gradient(100deg, #f4ead9 0%, #f2b35e 25%, #c9743f 50%, #d98a9b 75%, #f2b35e 100%); background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(0, 0, 0, 0.8)) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.6));
+    }
+    .gsw { position: absolute; left: 50%; margin-left: -500px; bottom: -70px; }
+    .gstar { position: absolute; left: 50%; top: 50%; margin-left: -36px; margin-top: -36px; width: 72px; height: 72px; background: #f2b35e; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; }
+
+    .br { position: absolute; left: 0; right: 0; top: 0; height: 3840px; }
+    .br-card { position: absolute; left: 260px; right: 260px; top: 2430px; padding: 60px 70px 70px; border-radius: 80px; text-align: center;
+      background: linear-gradient(160deg, rgba(14, 22, 38, 0.92), rgba(14, 22, 38, 0.82)); border: 8px solid #f2b35e;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 80px rgba(242, 179, 94, 0.25); overflow: hidden; }
+    .br-lab { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 70px; letter-spacing: 14px; color: #f2b35e; line-height: 1; }
+    .br-ic { display: inline-block; font-size: 220px; line-height: 1.1; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5)); }
+    .br-num { position: relative; height: 230px; margin-top: 10px; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 210px; line-height: 230px; color: #ffffff; }
+    .br-num span { position: absolute; left: 0; right: 0; top: 0; }
+    .br-sub { margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 70px; color: rgba(255, 255, 255, 0.85); line-height: 1.2; }
+    .br-coin { position: absolute; top: 2250px; font-size: 130px; line-height: 1; }
+    .br-bars { position: relative; height: 720px; margin-top: 40px; }
+    .br-bar { position: absolute; bottom: 110px; width: 360px; border-radius: 40px 40px 14px 14px; transform-origin: 50% 100%; }
+    .br-b1 { left: 120px; height: 300px; background: rgba(255, 255, 255, 0.35); }
+    .br-b2 { right: 120px; height: 600px; background: linear-gradient(0deg, #c9743f, #f2b35e); box-shadow: 0 0 60px rgba(242, 179, 94, 0.45); }
+    .br-bl { position: absolute; bottom: 0; width: 360px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; letter-spacing: 6px; color: #ffffff; line-height: 90px; }
+    .br-arrow { position: absolute; left: 50%; top: 40px; margin-left: -110px; font-size: 220px; line-height: 1; }
+    .br-rays { position: absolute; left: 50%; top: 50%; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; opacity: 0.22;
+      background: repeating-conic-gradient(#f2b35e 0deg 10deg, rgba(0, 0, 0, 0) 10deg 30deg); border-radius: 50%; }
+    .br-big { position: relative; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.1; color: #ffffff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+    .br-cm { position: relative; text-align: left; padding: 46px 50px; border-radius: 50px; background: rgba(255, 255, 255, 0.97); }
+    .br-av { display: inline-block; width: 120px; height: 120px; border-radius: 50%; vertical-align: middle; background: linear-gradient(135deg, #f2b35e, #d98a9b); }
+    .br-nm { display: inline-block; margin-left: 30px; vertical-align: middle; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 60px; color: #0e1626; }
+    .br-tx { margin-top: 30px; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 84px; color: #0e1626; line-height: 1.25; white-space: nowrap; }
+    .br-tx span { opacity: 0; }
+    .br-cur { display: inline-block; width: 10px; height: 84px; margin-left: 6px; vertical-align: -10px; background: #d98a9b; }
+    .br-down { display: inline-block; margin-top: 40px; font-size: 150px; line-height: 1; }
+    .br-tv { position: relative; margin: 20px auto 0; width: 900px; height: 560px; border-radius: 50px; border: 26px solid #0e1626; overflow: hidden;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 6px, rgba(0, 0, 0, 0.18) 6px 12px), linear-gradient(135deg, #4da3ff, #d98a9b); }
+    .br-q { position: absolute; left: 0; right: 0; top: 70px; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 330px; line-height: 1; color: #ffffff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+    .br-artc { padding: 50px 60px 54px; }
+    .br-art { display: block; width: 1300px; height: 728px; margin: 24px auto 0; overflow: visible; }
+    .br-rm { position: absolute; font-size: 200px; line-height: 1; }
+
+  </style>
+  <div id="root" data-composition-id="captions" data-width="2160" data-height="3840">
+    <svg width="0" height="0" style="position: absolute"><defs><linearGradient id="gGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#f2b35e" /><stop offset="55%" stop-color="#c9743f" /><stop offset="100%" stop-color="#d98a9b" /></linearGradient></defs></svg>
+    <div id="w1" class="clip cap" data-start="5.65" data-duration="1.2" data-track-index="0">
+      
+      <div id="w1-in" class="cap-in" data-layout-allow-overlap><span id="w1-line" class="cline"><span id="w1-w0" class="cw"><span id="w1-p0" class="pill"></span><span id="w1-t0" class="ct">I'm</span></span> <span id="w1-w1" class="cw"><span id="w1-p1" class="pill key"></span><span id="w1-t1" class="ct">wearing</span></span></span></div>
+      <div id="w1-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="w1-emo" class="cemo">🧥</span></div>
+    </div>
+    <div id="w2" class="clip cap" data-start="7.49" data-duration="2.91" data-track-index="0">
+      
+      <div id="w2-in" class="cap-in" data-layout-allow-overlap><span id="w2-line" class="cline"><span id="w2-w0" class="cw"><span id="w2-p0" class="pill"></span><span id="w2-t0" class="ct">I'm</span></span> <span id="w2-w1" class="cw"><span id="w2-p1" class="pill"></span><span id="w2-t1" class="ct">wearing</span></span> <span id="w2-w2" class="cw"><span id="w2-p2" class="pill"></span><span id="w2-t2" class="ct">a</span></span> <span id="w2-w3" class="cw"><span id="w2-p3" class="pill key"></span><span id="w2-t3" class="ct">skull</span></span></span></div>
+      <div id="w2-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="w2-emo" class="cemo">💀</span></div>
+    </div>
+    <div id="k1" class="clip cap" data-start="10.45" data-duration="0.8" data-track-index="0">
+      
+      <div id="k1-in" class="cap-in" data-layout-allow-overlap><span id="k1-line" class="cline"><span id="k1-w0" class="cw"><span id="k1-p0" class="pill key"></span><span id="k1-t0" class="ct">skull</span></span></span></div>
+      <div id="k1-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="k1-emo" class="cemo">💀</span></div>
+    </div>
+    <div id="b1" class="clip cap" data-start="12.47" data-duration="0.93" data-track-index="0">
+      
+      <div id="b1-in" class="cap-in" data-layout-allow-overlap><span id="b1-line" class="cline"><span id="b1-w0" class="cw"><span id="b1-p0" class="pill key"></span><span id="b1-t0" class="ct">beanie</span></span></span></div>
+      <div id="b1-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="b1-emo" class="cemo">❄️</span></div>
+    </div>
+    <div id="s1" class="clip cap" data-start="14.5" data-duration="1.87" data-track-index="0">
+      
+      <div id="s1-in" class="cap-in" data-layout-allow-overlap><span id="s1-line" class="cline"><span id="s1-w0" class="cw"><span id="s1-p0" class="pill"></span><span id="s1-t0" class="ct">skull</span></span> <span id="s1-w1" class="cw"><span id="s1-p1" class="pill key"></span><span id="s1-t1" class="ct">beanie</span></span></span></div>
+      <div id="s1-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="s1-emo" class="cemo">💀</span></div>
+    </div>
+    <div id="s2" class="clip cap" data-start="16.43" data-duration="1.52" data-track-index="2">
+      <div id="s2-in" class="big-in" data-layout-allow-overlap>
+        <div id="s2-b0" class="bigw" style="font-size: 330px"><span>SKULL</span></div><div id="s2-b1" class="bigw key" style="font-size: 330px"><span>BEANIE</span></div>
+        <div class="kara-row"><div id="s2-kara" class="kara"><span id="s2-k0" class="kw">skull</span> <span id="s2-k1" class="kw">beanie</span></div></div>
+      </div>
+      <div id="s2-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="s2-emo" class="cemo">💀</span></div>
+    </div>
+    <div id="r0w2" class="clip cap" data-start="25.17" data-duration="2.63" data-track-index="2">
+      <div id="r0w2-in" class="big-in" data-layout-allow-overlap>
+        <div id="r0w2-b0" class="bigw" style="font-size: 330px"><span>I'M</span></div><div id="r0w2-b1" class="bigw" style="font-size: 330px"><span>WEARING</span></div><div id="r0w2-b2" class="bigw" style="font-size: 330px"><span>A</span></div><div id="r0w2-b3" class="bigw key" style="font-size: 330px"><span>SKULL</span></div>
+        <div class="kara-row"><div id="r0w2-kara" class="kara"><span id="r0w2-k0" class="kw">I'm</span> <span id="r0w2-k1" class="kw">wearing</span> <span id="r0w2-k2" class="kw">a</span> <span id="r0w2-k3" class="kw">skull</span></div></div>
+      </div>
+      <div id="r0w2-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="r0w2-emo" class="cemo">💀</span></div>
+    </div>
+    <div id="r1b1" class="clip cap" data-start="27.85" data-duration="0.85" data-track-index="2">
+      <div id="r1b1-in" class="big-in" data-layout-allow-overlap>
+        <div id="r1b1-b0" class="bigw key" style="font-size: 330px"><span>BEANIE</span></div>
+        <div class="kara-row"><div id="r1b1-kara" class="kara"><span id="r1b1-k0" class="kw">beanie</span></div></div>
+      </div>
+      <div id="r1b1-tag" class="ltag"><span>ENGLISH</span></div>
+      <div class="cemo-row" data-layout-allow-overlap><span id="r1b1-emo" class="cemo">❄️</span></div>
+    </div>
+    <div id="salam" class="clip" data-start="1.05" data-duration="0.65" data-track-index="3">
+      <div class="lang-top"><span id="sl-tag" class="lang-ar">ARABIC</span></div>
+      <div class="ar-box-row" data-layout-allow-overlap><span id="sl-box" class="ar-box" dir="rtl">سلام</span><div id="sl-sub" class="sl-sub">SALAM</div></div>
+    </div>
+    <div id="at0" class="clip" data-start="3.3" data-duration="2.35" data-track-index="3">
+      <div class="lang-top"><span id="at0-box" class="lang-ar">ARABIC</span></div>
+    </div>
+    <div id="at1" class="clip" data-start="6.85" data-duration="0.64" data-track-index="3">
+      <div class="lang-top"><span id="at1-box" class="lang-ar">ARABIC</span></div>
+    </div>
+    <div id="at2" class="clip" data-start="11.25" data-duration="1.22" data-track-index="3">
+      <div class="lang-top"><span id="at2-box" class="lang-ar">ARABIC</span></div>
+    </div>
+    <div id="at3" class="clip" data-start="13.4" data-duration="1.1" data-track-index="3">
+      <div class="lang-top"><span id="at3-box" class="lang-ar">ARABIC</span></div>
+    </div>
+    <div id="at4" class="clip" data-start="17.95" data-duration="7.2" data-track-index="3">
+      <div class="lang-top"><span id="at4-box" class="lang-ar">ARABIC</span></div>
+    </div>
+    <div id="hook" class="clip" data-start="1.7" data-duration="1.6" data-track-index="4">
+      <div id="hk2-flash"></div>
+      <div id="hk2-tag"><span id="hk2-tag-in">ENGLISH LESSON</span></div>
+      <div id="hk2-title" data-layout-allow-overlap><span id="hk2-box"><span id="hk2-t" style="font-size: 93px">I'M WEARING A SKULL BEANIE</span><span id="hk2-shine" data-layout-ignore></span></span></div>
+    </div>
+    <div id="replay-tag" class="clip" data-start="25.2" data-duration="3.6" data-track-index="3">
+      <div id="replay-in"><span id="replay-ic">↻</span> REPLAY · say it with me</div>
+    </div>
+    <div id="br0" class="clip br" data-start="3.4" data-duration="2.1" data-track-index="4">
+      <div id="br0-card" class="br-card br-artc"><div class="br-lab">HOW DO YOU SAY IT?</div><svg class="br-art" viewBox="0 0 1000 560"><g id="br0-art"><g id="br0-hat"><path d="M260,400 C250,170 350,60 500,60 C650,60 750,170 740,400 Z" fill="#33415f"/><path d="M400,75 C350,170 340,280 345,390 M600,75 C650,170 660,280 655,390" stroke="#26324b" stroke-width="10" fill="none"/><rect x="236" y="376" width="528" height="124" rx="40" fill="#455577"/><path d="M300,388 V488 M340,388 V488 M380,388 V488 M420,388 V488 M460,388 V488 M500,388 V488 M540,388 V488 M580,388 V488 M620,388 V488 M660,388 V488 M700,388 V488" stroke="#33415f" stroke-width="10"/></g><g transform="translate(500 262) scale(1.05)"><g id="br0-sk"><path d="M-80,-20 C-80,-120 80,-120 80,-20 C80,20 60,36 52,50 L52,74 L-52,74 L-52,50 C-60,36 -80,20 -80,-20 Z" fill="#f4ead9"/><ellipse cx="-34" cy="-8" rx="23" ry="27" fill="#0e1626"/><ellipse cx="34" cy="-8" rx="23" ry="27" fill="#0e1626"/><path d="M0,18 L-12,40 L12,40 Z" fill="#0e1626"/><g id="br0-sk-jaw"><rect x="-46" y="78" width="92" height="30" rx="12" fill="#f4ead9"/><path d="M-22,78 V104 M0,78 V104 M22,78 V104" stroke="#0e1626" stroke-width="6"/></g></g></g></g></svg><div class="br-sub">in English 🤔</div></div>
+    </div>
+    <div id="br1" class="clip br" data-start="11.3" data-duration="1.12" data-track-index="4">
+      <div id="br1-card" class="br-card br-artc"><div class="br-lab">SKULL</div><svg class="br-art" viewBox="0 0 1000 560"><g id="br1-art"><g transform="translate(500 270) scale(2.3)"><g id="br1-sk"><path d="M-80,-20 C-80,-120 80,-120 80,-20 C80,20 60,36 52,50 L52,74 L-52,74 L-52,50 C-60,36 -80,20 -80,-20 Z" fill="#f4ead9"/><ellipse cx="-34" cy="-8" rx="23" ry="27" fill="#0e1626"/><ellipse cx="34" cy="-8" rx="23" ry="27" fill="#0e1626"/><path d="M0,18 L-12,40 L12,40 Z" fill="#0e1626"/><g id="br1-sk-jaw"><rect x="-46" y="78" width="92" height="30" rx="12" fill="#f4ead9"/><path d="M-22,78 V104 M0,78 V104 M22,78 V104" stroke="#0e1626" stroke-width="6"/></g></g></g></g></svg><div class="br-sub">the bones of the head</div></div>
+    </div>
+    <div id="br2" class="clip br" data-start="13.45" data-duration="1.03" data-track-index="4">
+      <div id="br2-card" class="br-card br-artc"><div class="br-lab">BEANIE</div><svg class="br-art" viewBox="0 0 1000 560"><g id="br2-art"><g id="br2-hat"><path d="M260,400 C250,170 350,60 500,60 C650,60 750,170 740,400 Z" fill="#33415f"/><path d="M400,75 C350,170 340,280 345,390 M600,75 C650,170 660,280 655,390" stroke="#26324b" stroke-width="10" fill="none"/><rect x="236" y="376" width="528" height="124" rx="40" fill="#455577"/><path d="M300,388 V488 M340,388 V488 M380,388 V488 M420,388 V488 M460,388 V488 M500,388 V488 M540,388 V488 M580,388 V488 M620,388 V488 M660,388 V488 M700,388 V488" stroke="#33415f" stroke-width="10"/></g><g transform="translate(500 262) scale(1.05)"><g id="br2-sk"><path d="M-80,-20 C-80,-120 80,-120 80,-20 C80,20 60,36 52,50 L52,74 L-52,74 L-52,50 C-60,36 -80,20 -80,-20 Z" fill="#f4ead9"/><ellipse cx="-34" cy="-8" rx="23" ry="27" fill="#0e1626"/><ellipse cx="34" cy="-8" rx="23" ry="27" fill="#0e1626"/><path d="M0,18 L-12,40 L12,40 Z" fill="#0e1626"/><g id="br2-sk-jaw"><rect x="-46" y="78" width="92" height="30" rx="12" fill="#f4ead9"/><path d="M-22,78 V104 M0,78 V104 M22,78 V104" stroke="#0e1626" stroke-width="6"/></g></g></g></g></svg><div class="br-sub">a soft, warm hat</div></div>
+    </div>
+    <div id="br3" class="clip br" data-start="18.4" data-duration="3.6" data-track-index="4">
+      <div id="br3-card" class="br-card br-artc"><div class="br-lab">QUIZ TIME</div><svg class="br-art" viewBox="0 0 1000 560"><g id="br3-art"><g id="br3-hat"><path d="M200,390 C200,190 320,110 440,110 C580,110 660,220 660,390 Z" fill="#c9743f"/><circle cx="440" cy="106" r="18" fill="#f2b35e"/><path d="M440,112 C400,200 395,300 400,390" stroke="#f2b35e" stroke-width="8" fill="none"/><path d="M430,360 C620,340 800,360 880,440 C760,440 600,425 430,415 Z" fill="#f2b35e"/></g><g transform="translate(850 280)"><text id="br3-q" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="900" font-size="230" fill="#f2b35e">?</text></g></g></svg><div class="br-sub">How do you say it in English?</div></div>
+    </div>
+    <div id="br4" class="clip br" data-start="22.1" data-duration="2.8" data-track-index="4">
+      <div id="br4-card" class="br-card"><div class="br-lab">YOUR TURN</div><div class="br-cm" style="margin-top: 40px"><span class="br-av"></span><span class="br-nm">You</span><div class="br-tx"><span id="br4-k0">I</span><span id="br4-k1">'</span><span id="br4-k2">m</span><span id="br4-k3">&nbsp;</span><span id="br4-k4">w</span><span id="br4-k5">e</span><span id="br4-k6">a</span><span id="br4-k7">r</span><span id="br4-k8">i</span><span id="br4-k9">n</span><span id="br4-k10">g</span><span id="br4-k11">&nbsp;</span><span id="br4-k12">a</span><span id="br4-k13">&nbsp;</span><span id="br4-k14">_</span><span id="br4-k15">_</span><span id="br4-k16">_</span><span id="br4-k17">_</span><span id="br4-k18">&nbsp;</span><span id="br4-k19">🧢</span><span id="br4-cur" class="br-cur" style="opacity: 1"></span></div></div><div id="br4-dn" class="br-down">👇</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#w1-w0", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 5.77);
+    tl.fromTo("#w1-p0", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 5.8);
+    tl.fromTo("#w1-t0", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 5.8);
+    tl.to("#w1-p0", { scale: 0, duration: 0.1, ease: "power2.in" }, 6.08);
+    tl.to("#w1-t0", { color: "#ffffff", duration: 0.06, ease: "none" }, 6.08);
+    tl.fromTo("#w1-w1", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 6.05);
+    tl.fromTo("#w1-p1", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 6.08);
+    tl.fromTo("#w1-t1", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 6.08);
+    tl.to("#w1-in", { opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }, 6.66);
+    tl.fromTo("#w1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 5.65);
+    tl.to("#w1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 6.66);
+    tl.fromTo("#w1-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 5.7);
+    tl.to("#w1-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.1);
+    tl.to("#w1-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 6.66);
+    tl.fromTo("#w2-w0", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 7.61);
+    tl.fromTo("#w2-p0", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 7.64);
+    tl.fromTo("#w2-t0", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 7.64);
+    tl.to("#w2-p0", { scale: 0, duration: 0.1, ease: "power2.in" }, 8.08);
+    tl.to("#w2-t0", { color: "#ffffff", duration: 0.06, ease: "none" }, 8.08);
+    tl.fromTo("#w2-w1", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 8.05);
+    tl.fromTo("#w2-p1", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 8.08);
+    tl.fromTo("#w2-t1", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 8.08);
+    tl.to("#w2-p1", { scale: 0, duration: 0.1, ease: "power2.in" }, 9.38);
+    tl.to("#w2-t1", { color: "#ffffff", duration: 0.06, ease: "none" }, 9.38);
+    tl.fromTo("#w2-w2", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 9.35);
+    tl.fromTo("#w2-p2", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 9.38);
+    tl.fromTo("#w2-t2", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 9.38);
+    tl.to("#w2-p2", { scale: 0, duration: 0.1, ease: "power2.in" }, 9.66);
+    tl.to("#w2-t2", { color: "#ffffff", duration: 0.06, ease: "none" }, 9.66);
+    tl.fromTo("#w2-w3", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 9.63);
+    tl.fromTo("#w2-p3", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 9.66);
+    tl.fromTo("#w2-t3", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 9.66);
+    tl.to("#w2-in", { opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }, 10.21);
+    tl.fromTo("#w2-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 7.49);
+    tl.to("#w2-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 10.21);
+    tl.fromTo("#w2-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 7.54);
+    tl.to("#w2-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 7.94);
+    tl.to("#w2-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 10.21);
+    tl.fromTo("#k1-w0", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 10.57);
+    tl.fromTo("#k1-p0", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 10.6);
+    tl.fromTo("#k1-t0", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 10.6);
+    tl.to("#k1-in", { opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }, 11.06);
+    tl.fromTo("#k1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 10.45);
+    tl.to("#k1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 11.06);
+    tl.fromTo("#k1-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 10.5);
+    tl.to("#k1-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 10.9);
+    tl.to("#k1-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 11.06);
+    tl.fromTo("#b1-w0", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 12.59);
+    tl.fromTo("#b1-p0", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 12.62);
+    tl.fromTo("#b1-t0", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 12.62);
+    tl.to("#b1-in", { opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }, 13.21);
+    tl.fromTo("#b1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 12.47);
+    tl.to("#b1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 13.21);
+    tl.fromTo("#b1-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 12.52);
+    tl.to("#b1-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 12.92);
+    tl.to("#b1-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 13.21);
+    tl.fromTo("#s1-w0", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 14.62);
+    tl.fromTo("#s1-p0", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 14.65);
+    tl.fromTo("#s1-t0", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 14.65);
+    tl.to("#s1-p0", { scale: 0, duration: 0.1, ease: "power2.in" }, 15.8);
+    tl.to("#s1-t0", { color: "#ffffff", duration: 0.06, ease: "none" }, 15.8);
+    tl.fromTo("#s1-w1", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }, 15.77);
+    tl.fromTo("#s1-p1", { scale: 0 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, 15.8);
+    tl.fromTo("#s1-t1", { color: "#ffffff" }, { color: "#0b0b0b", duration: 0.06, ease: "none" }, 15.8);
+    tl.to("#s1-in", { opacity: 0, y: -60, scale: 0.94, duration: 0.18, ease: "power2.in" }, 16.18);
+    tl.fromTo("#s1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 14.5);
+    tl.to("#s1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 16.18);
+    tl.fromTo("#s1-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 14.55);
+    tl.to("#s1-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 14.95);
+    tl.to("#s1-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 16.18);
+    tl.fromTo("#s2-kara", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 16.43);
+    tl.fromTo("#s2-b0", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 16.52);
+    tl.to("#s2-b0", { opacity: 0, scale: 1.12, y: -90, duration: 0.06, ease: "power2.in" }, 17.12);
+    tl.fromTo("#s2-k0", { color: "rgba(255,255,255,0.45)" }, { color: "#ffffff", duration: 0.08, ease: "none" }, 16.55);
+    tl.fromTo("#s2-b1", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 17.12);
+    tl.fromTo("#s2-k1", { color: "rgba(255,255,255,0.45)" }, { color: "#f2b35e", duration: 0.08, ease: "none" }, 17.15);
+    tl.to("#s2-in", { opacity: 0, y: -60, duration: 0.18, ease: "power2.in" }, 17.76);
+    tl.fromTo("#s2-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 16.43);
+    tl.to("#s2-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 17.76);
+    tl.fromTo("#s2-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 16.48);
+    tl.to("#s2-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 16.88);
+    tl.to("#s2-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 17.76);
+    tl.fromTo("#r0w2-kara", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 25.17);
+    tl.fromTo("#r0w2-b0", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 25.26);
+    tl.to("#r0w2-b0", { opacity: 0, scale: 1.12, y: -90, duration: 0.06, ease: "power2.in" }, 25.7);
+    tl.fromTo("#r0w2-k0", { color: "rgba(255,255,255,0.45)" }, { color: "#ffffff", duration: 0.08, ease: "none" }, 25.29);
+    tl.fromTo("#r0w2-b1", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 25.7);
+    tl.to("#r0w2-b1", { opacity: 0, scale: 1.12, y: -90, duration: 0.06, ease: "power2.in" }, 27.0);
+    tl.fromTo("#r0w2-k1", { color: "rgba(255,255,255,0.45)" }, { color: "#ffffff", duration: 0.08, ease: "none" }, 25.73);
+    tl.fromTo("#r0w2-b2", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 27.0);
+    tl.to("#r0w2-b2", { opacity: 0, scale: 1.12, y: -90, duration: 0.06, ease: "power2.in" }, 27.28);
+    tl.fromTo("#r0w2-k2", { color: "rgba(255,255,255,0.45)" }, { color: "#ffffff", duration: 0.08, ease: "none" }, 27.03);
+    tl.fromTo("#r0w2-b3", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 27.28);
+    tl.fromTo("#r0w2-k3", { color: "rgba(255,255,255,0.45)" }, { color: "#f2b35e", duration: 0.08, ease: "none" }, 27.31);
+    tl.to("#r0w2-in", { opacity: 0, y: -60, duration: 0.18, ease: "power2.in" }, 27.61);
+    tl.fromTo("#r0w2-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 25.17);
+    tl.to("#r0w2-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 27.61);
+    tl.fromTo("#r0w2-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 25.22);
+    tl.to("#r0w2-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 25.62);
+    tl.to("#r0w2-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 27.61);
+    tl.fromTo("#r1b1-kara", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 27.85);
+    tl.fromTo("#r1b1-b0", { opacity: 0, scale: 0.55, y: 110 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.8)" }, 27.94);
+    tl.fromTo("#r1b1-k0", { color: "rgba(255,255,255,0.45)" }, { color: "#f2b35e", duration: 0.08, ease: "none" }, 27.97);
+    tl.to("#r1b1-in", { opacity: 0, y: -60, duration: 0.18, ease: "power2.in" }, 28.51);
+    tl.fromTo("#r1b1-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 27.85);
+    tl.to("#r1b1-tag", { opacity: 0, duration: 0.15, ease: "power2.in" }, 28.51);
+    tl.fromTo("#r1b1-emo", { opacity: 0, scale: 0, rotation: -25, y: 60 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.35, ease: "back.out(3)" }, 27.9);
+    tl.to("#r1b1-emo", { rotation: 10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 28.3);
+    tl.to("#r1b1-emo", { opacity: 0, scale: 0.5, duration: 0.15, ease: "power2.in" }, 28.51);
+    tl.fromTo("#sl-tag", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.05);
+    tl.fromTo("#sl-box", { opacity: 0, scale: 0.3, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.6)" }, 1.08);
+    tl.fromTo("#sl-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.25);
+    tl.to(["#sl-tag", "#sl-box", "#sl-sub"], { opacity: 0, scale: 0.85, duration: 0.16, ease: "power2.in" }, 1.52);
+    tl.fromTo("#at0-box", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 3.3);
+    tl.to("#at0-box", { opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }, 5.48);
+    tl.fromTo("#at1-box", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 6.85);
+    tl.to("#at1-box", { opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }, 7.32);
+    tl.fromTo("#at2-box", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 11.25);
+    tl.to("#at2-box", { opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }, 12.3);
+    tl.fromTo("#at3-box", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 13.4);
+    tl.to("#at3-box", { opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }, 14.33);
+    tl.fromTo("#at4-box", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 17.95);
+    tl.to("#at4-box", { opacity: 0, scale: 0.85, duration: 0.15, ease: "power2.in" }, 24.98);
+    tl.fromTo("#hk2-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "none" }, 1.7);
+    tl.to("#hk2-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 1.76);
+    tl.fromTo("#hk2-tag-in", { opacity: 0, y: -90, rotation: -8 }, { opacity: 1, y: 0, rotation: -3, duration: 0.28, ease: "back.out(2.6)" }, 1.74);
+    tl.fromTo("#hk2-box", { scaleX: 0, scaleY: 0.6, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 1.8);
+    tl.fromTo("#hk2-t", { opacity: 0, y: 60, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.9);
+    tl.fromTo("#hk2-shine", { x: -1600 }, { x: 1600, duration: 0.5, ease: "power2.inOut" }, 2.15);
+    tl.to("#hk2-box", { scale: 1.06, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.45);
+    tl.to(["#hk2-tag-in", "#hk2-box"], { opacity: 0, scale: 1.15, y: -50, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.06);
+    tl.fromTo("#replay-in", { opacity: 0, scale: 0.5, y: -60 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 25.2);
+    tl.fromTo("#replay-ic", { rotation: 0 }, { rotation: 360, duration: 0.8, ease: "power2.inOut" }, 25.2);
+    tl.fromTo("#br0-card", { opacity: 0, y: 500, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 3.4);
+    tl.fromTo("#br0-hat", { opacity: 0, y: -420 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, 3.5);
+    tl.fromTo("#br0-sk", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 3.82);
+    tl.to("#br0-card", { opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }, 5.25);
+    tl.fromTo("#br1-card", { opacity: 0, y: 500, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 11.3);
+    tl.fromTo("#br1-sk", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 11.42);
+    tl.fromTo("#br1-sk-jaw", { y: 0 }, { y: 16, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 3 }, 11.8);
+    tl.to("#br1-card", { opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }, 12.17);
+    tl.fromTo("#br2-card", { opacity: 0, y: 500, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 13.45);
+    tl.fromTo("#br2-hat", { opacity: 0, y: -420 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, 13.55);
+    tl.fromTo("#br2-sk", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 13.87);
+    tl.to("#br2-card", { opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }, 14.23);
+    tl.fromTo("#br3-card", { opacity: 0, y: 500, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 18.4);
+    tl.fromTo("#br3-hat", { opacity: 0, y: -400, rotation: -20, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "bounce.out" }, 18.52);
+    tl.to("#br3-hat", { rotation: 6, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 4 }, 19.2);
+    tl.fromTo("#br3-q", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 19.0);
+    tl.to("#br3-card", { opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }, 21.75);
+    tl.fromTo("#br4-card", { opacity: 0, y: 500, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 22.1);
+    tl.set("#br4-k0", { opacity: 1 }, 22.6);
+    tl.set("#br4-k1", { opacity: 1 }, 22.66);
+    tl.set("#br4-k2", { opacity: 1 }, 22.72);
+    tl.set("#br4-k3", { opacity: 1 }, 22.78);
+    tl.set("#br4-k4", { opacity: 1 }, 22.84);
+    tl.set("#br4-k5", { opacity: 1 }, 22.9);
+    tl.set("#br4-k6", { opacity: 1 }, 22.96);
+    tl.set("#br4-k7", { opacity: 1 }, 23.02);
+    tl.set("#br4-k8", { opacity: 1 }, 23.08);
+    tl.set("#br4-k9", { opacity: 1 }, 23.14);
+    tl.set("#br4-k10", { opacity: 1 }, 23.2);
+    tl.set("#br4-k11", { opacity: 1 }, 23.26);
+    tl.set("#br4-k12", { opacity: 1 }, 23.32);
+    tl.set("#br4-k13", { opacity: 1 }, 23.38);
+    tl.set("#br4-k14", { opacity: 1 }, 23.44);
+    tl.set("#br4-k15", { opacity: 1 }, 23.5);
+    tl.set("#br4-k16", { opacity: 1 }, 23.56);
+    tl.set("#br4-k17", { opacity: 1 }, 23.62);
+    tl.set("#br4-k18", { opacity: 1 }, 23.68);
+    tl.set("#br4-k19", { opacity: 1 }, 23.74);
+    tl.to("#br4-cur", { opacity: 0, duration: 0.01, yoyo: true, repeat: 11, repeatDelay: 0.24 }, 22.1);
+    tl.fromTo("#br4-dn", { y: -20 }, { y: 30, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 9 }, 22.1);
+    tl.to("#br4-card", { opacity: 0, y: 300, scale: 0.85, duration: 0.22, ease: "power2.in" }, 24.65);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

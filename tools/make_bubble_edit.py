@@ -37,6 +37,7 @@ REND = t + 0.3
 FOLLOW = REND
 TOTAL = round(FOLLOW + 3.8, 2)
 
+CLEAR = 0.3  # replay captions leave before the next replay clip
 # Replay caption groups: copy every group whose words fall inside a replay clip.
 rgroups = []
 for k, (ts, a, b) in enumerate(rclips):
@@ -48,7 +49,7 @@ for k, (ts, a, b) in enumerate(rclips):
             off = ts - a
             rgroups.append(dict(g, id=f"r{k}{g['id']}", kind="sent",
                                 words=[[w, round(x + off, 3)] for w, x in g["words"]],
-                                end=round(min(g["end"], b) + off, 3), start=round(ts, 3)))
+                                end=round(min(g["end"], b - (CLEAR if k < len(rclips) - 1 else 0)) + off, 3), start=round(ts, 3)))
             break
 
 def clean(w):
@@ -248,7 +249,7 @@ if sections:
       <div id="{sid}-num" class="sc-num" data-layout-allow-overlap><span class="sc-num-o">{sec["num"]}</span><span class="sc-num-f" data-layout-allow-occlusion>{sec["num"]}</span></div>
       <div id="{sid}-card" class="sc-card" style="--accent: {sec.get("color", "#ffd23f")}">
         <div class="sc-lab">{sec["label"]}</div>
-        <div class="sc-mean">{sec["meaning"]}</div>
+        <div class="sc-mean" style="font-size: {min(76, int(1040 / (0.62 * len(sec["meaning"]))))}px">{sec["meaning"]}</div>
       </div>
     </div>''')
         sj.append(f'    tl.fromTo("#{sid}-num", {{ opacity: 0, x: -520, skewX: -18, scaleX: 1.5 }}, {{ opacity: 1, x: 0, skewX: 0, scaleX: 1, duration: 0.42, ease: "expo.out" }}, {a});')
@@ -285,7 +286,7 @@ hook = spec.get("hook")
 if hook and hook.get("fast"):
     hs, he = hook.get("start", 0.05), hook["end"]
     title = hook["a"] + (f' vs {hook["b"]}' if hook.get("b") else "")
-    tfs = min(190, int(1700 / (0.62 * max(1, len(title)))))
+    tfs = min(190, int(1700 / (0.7 * max(1, len(title)))))
     html.append(f'''    <div id="hook" class="clip" data-start="{hs}" data-duration="{round(he - hs, 3)}" data-track-index="4">
       <div id="hk2-flash"></div>
       <div id="hk2-tag"><span id="hk2-tag-in">ENGLISH LESSON</span></div>
@@ -375,6 +376,8 @@ BR_CSS = """
     .br-tv { position: relative; margin: 20px auto 0; width: 900px; height: 560px; border-radius: 50px; border: 26px solid #141018; overflow: hidden;
       background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 6px, rgba(0, 0, 0, 0.18) 6px 12px), linear-gradient(135deg, #4da3ff, #ff3d7f); }
     .br-q { position: absolute; left: 0; right: 0; top: 70px; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 330px; line-height: 1; color: #ffffff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+    .br-artc { padding: 50px 60px 54px; }
+    .br-art { display: block; width: 1300px; height: 728px; margin: 24px auto 0; overflow: visible; }
     .br-rm { position: absolute; font-size: 200px; line-height: 1; }
 """
 for i, b in enumerate(spec.get("broll", [])):
@@ -420,6 +423,12 @@ for i, b in enumerate(spec.get("broll", [])):
         bj += [f'    tl.to("#{bid}-cur", {{ opacity: 0, duration: 0.01, yoyo: true, repeat: {int((a1 - a0) / 0.25)}, repeatDelay: 0.24 }}, {a0});',
                f'    tl.fromTo("#{bid}-dn", {{ y: -20 }}, {{ y: 30, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: {int((a1 - a0) / 0.3)} }}, {a0});']
         sfx.append((f"{bid}-c", "click", round(a0 + 0.5, 3), 0.4))
+    elif kind == "art":
+        from broll_art import art
+        svg, aj, afx = art(b["art"], bid, a0, a1)
+        inner = f'''<div id="{bid}-card" class="br-card br-artc"><div class="br-lab">{b["label"]}</div>{svg}<div class="br-sub">{b["sub"]}</div></div>'''
+        bj += aj
+        sfx += [(f"{bid}-a{k}", f, t, 0.35) for k, (f, t) in enumerate(afx)]
     elif kind == "tv":
         inner = f'''<div id="{bid}-card" class="br-card"><div class="br-lab">{b["label"]}</div><div class="br-tv"><div id="{bid}-q" class="br-q">?</div></div><span id="{bid}-rm" class="br-rm" style="left: 120px; top: 560px" data-layout-ignore>{b.get("icon", "🔍")}</span><div class="br-sub">{b["sub"]}</div></div>'''
         bj += [f'    tl.fromTo("#{bid}-q", {{ scale: 0.6, rotation: -15 }}, {{ scale: 1.1, rotation: 15, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: {int((a1 - a0) / 0.4)} }}, {a0});',
@@ -539,12 +548,12 @@ for (i, f, s, v) in sfx:
     aud.append(f'      <audio id="sfx-{i}" class="clip" src="assets/sfx/{f}.ogg" data-start="{s}" data-duration="{lens[f]}" data-track-index="{10+ti}" data-volume="{v}"></audio>')
 
 rvid = "\n".join(
-    f'''      <video id="rp{k}" class="clip rp" src="assets/footage.mp4" data-start="{round(ts,3)}" data-duration="{round(b-a,3)}" data-media-start="{a}" data-track-index="{2 + k%2}" data-has-audio="true" data-volume="1" playsinline></video>'''
+    f'''      <video id="rp{k}" class="clip rp" src="assets/footage.mp4" data-start="{round(ts,3)}" data-duration="{round(b - a + (REND - ts - (b - a) if k == len(rclips) - 1 else 0),3)}" data-media-start="{a}" data-track-index="{2 + k%2}" data-has-audio="true" data-volume="1" playsinline></video>'''
     for k, (ts, a, b) in enumerate(rclips))
 punches = ",\n        ".join(f"[{g['words'][0][1]}, 1.045]" for g in groups if g["kind"] == "sent")
 sec_host = ""
 streak_js = ""
-vig_html = (f'      <div id="vignette" class="clip" data-start="0" data-duration="{round(REND,3)}" data-track-index="14" data-layout-ignore></div>' if spec.get("caption_style") == "karaoke" else "")
+vig_html = (f'      <div id="vignette" class="clip" data-start="0" data-duration="{round(REND,3)}" data-track-index="14" data-layout-ignore></div>' if spec.get("caption_style") == "karaoke" and not spec.get("no_vignette") else "")
 wm = spec.get("watermark")
 wm_html = (f'      <div id="watermark" class="clip" data-layout-ignore data-start="0" data-duration="{round(REND,3)}" data-track-index="3">{wm}</div>' if wm else "")
 if sections:
@@ -651,3 +660,15 @@ if th:
         txt = open(fp).read()
         open(fp, "w").write(pat.sub(lambda m: th[m.group(0).lower()], txt))
 
+# Move the caption stack down when the face sits low in the frame.
+if spec.get("cap_shift"):
+    import re
+    fp = f"{P}/compositions/captions.html"
+    txt = open(fp).read()
+    for sel in [".cap-in", ".bigw", ".kara-row", ".cemo-row", ".ar-box-row", "#hk2-tag", "#hk2-title"]:
+        txt, n = re.subn(rf"(\n    {re.escape(sel)} {{[^}}]*?top: )(\d+)px", lambda m: f"{m[1]}{int(m[2]) + spec['cap_shift']}px", txt, count=1)
+        assert n, sel
+    txt, n = re.subn(r"(\n    \.br-card \{[^}]*?top: )2230px", r"\g<1>2430px", txt, count=1)
+    assert n, ".br-card"
+    txt = txt.replace("top: 2050px; font-size: 130px", "top: 2250px; font-size: 130px")
+    open(fp, "w").write(txt)
